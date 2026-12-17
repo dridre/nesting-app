@@ -249,7 +249,20 @@
     "engraveSpeed": "Engraving speed",
     "engravePower": "Engraving power",
     "laserMaxPower": "Maximum S value",
-    "laserMaxPowerHelp": "The S value that means full power on your controller: GRBL setting $30, 1000 by default."
+    "laserMaxPowerHelp": "The S value that means full power on your controller: GRBL setting $30, 1000 by default.",
+    "laserPresets": "Machine and material presets",
+    "laserPresetSearch": "Search machine, material or thickness…",
+    "laserCutting": "Cutting",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "Used when the export format is G-code (Export tab).",
+    "presetCut": "Cut",
+    "presetEngrave": "Engrave",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} mm/min · {{passes}}×",
+    "laserPresetSource": "{{count}} presets from your LaserGRBL material database. Starting values: test on scrap first.",
+    "laserPresetMissing": "LaserGRBL is not installed on this computer, so there are no presets. Install LaserGRBL to search its material database.",
+    "laserPresetNone": "No presets match.",
+    "laserPresetAppliedCut": "Applied to cutting: {{name}}. Press Apply to save.",
+    "laserPresetAppliedEngrave": "Applied to engraving: {{name}}. Press Apply to save."
   },
   "sheet": {
     "add": "Add Sheet",

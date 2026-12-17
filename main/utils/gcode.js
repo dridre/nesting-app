@@ -15,6 +15,9 @@ function gcodeFromPaths(paths, {
   const lines = [
     `; ${String(name).replace(/[\r\n]+/g, ' ')} - Kenzap Nesting`,
     `; ${n(bbox.maxX - bbox.minX)} x ${n(bbox.maxY - bbox.minY)} mm, origin bottom-left`,
+    // Readable settings: senders show the file as is, so open it in a text editor.
+    `; Cut: ${Math.round(cutSpeed)} mm/min (F), power ${cutPower}% = S${power(cutPower)} of ${maxPower}, ${passes} pass(es)`,
+    `; Engrave: ${Math.round(engraveSpeed)} mm/min (F), power ${engravePower}% = S${power(engravePower)} of ${maxPower}`,
     'G21',
     'G90',
     'M5',

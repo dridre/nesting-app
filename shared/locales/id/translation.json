@@ -249,7 +249,20 @@
     "engraveSpeed": "Kecepatan grafir",
     "engravePower": "Daya grafir",
     "laserMaxPower": "Nilai S maksimum",
-    "laserMaxPowerHelp": "Nilai S yang berarti daya penuh pada kontroler: pengaturan GRBL $30, default 1000."
+    "laserMaxPowerHelp": "Nilai S yang berarti daya penuh pada kontroler: pengaturan GRBL $30, default 1000.",
+    "laserPresets": "Preset mesin dan bahan",
+    "laserPresetSearch": "Cari mesin, bahan, atau ketebalan…",
+    "laserCutting": "Pemotongan",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "Dipakai saat format ekspor adalah G-code (tab Ekspor).",
+    "presetCut": "Potong",
+    "presetEngrave": "Ukir",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} mm/mnt · {{passes}}×",
+    "laserPresetSource": "{{count}} preset dari basis data bahan LaserGRBL Anda. Nilai awal: uji dulu pada sisa bahan.",
+    "laserPresetMissing": "LaserGRBL tidak terpasang di komputer ini, jadi tidak ada preset. Pasang LaserGRBL untuk mencari di basis data bahannya.",
+    "laserPresetNone": "Tidak ada preset yang cocok.",
+    "laserPresetAppliedCut": "Diterapkan ke pemotongan: {{name}}. Tekan Terapkan untuk menyimpan.",
+    "laserPresetAppliedEngrave": "Diterapkan ke pengukiran: {{name}}. Tekan Terapkan untuk menyimpan."
   },
   "sheet": {
     "add": "Tambah lembar",

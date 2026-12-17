@@ -253,7 +253,20 @@
     "engraveSpeed": "Prędkość grawerowania",
     "engravePower": "Moc grawerowania",
     "laserMaxPower": "Maksymalna wartość S",
-    "laserMaxPowerHelp": "Wartość S oznaczająca pełną moc w sterowniku: ustawienie GRBL $30, domyślnie 1000."
+    "laserMaxPowerHelp": "Wartość S oznaczająca pełną moc w sterowniku: ustawienie GRBL $30, domyślnie 1000.",
+    "laserPresets": "Ustawienia wg maszyny i materiału",
+    "laserPresetSearch": "Szukaj maszyny, materiału lub grubości…",
+    "laserCutting": "Cięcie",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "Używane, gdy format eksportu to G-code (karta Eksport).",
+    "presetCut": "Cięcie",
+    "presetEngrave": "Grawer",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} mm/min · {{passes}}×",
+    "laserPresetSource": "{{count}} ustawień z bazy materiałów LaserGRBL. To wartości startowe: najpierw przetestuj na odpadzie.",
+    "laserPresetMissing": "LaserGRBL nie jest zainstalowany na tym komputerze, więc brak ustawień. Zainstaluj LaserGRBL, aby przeszukiwać jego bazę materiałów.",
+    "laserPresetNone": "Brak pasujących ustawień.",
+    "laserPresetAppliedCut": "Zastosowano do cięcia: {{name}}. Kliknij Zastosuj, aby zapisać.",
+    "laserPresetAppliedEngrave": "Zastosowano do grawerowania: {{name}}. Kliknij Zastosuj, aby zapisać."
   },
   "sheet": {
     "add": "Dodaj arkusz",

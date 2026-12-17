@@ -16,6 +16,7 @@
     "test:cut-cost": "node scripts/test-cut-cost.js",
     "test:job-file": "node scripts/test-job-file.js",
     "test:laser-output": "node scripts/test-laser-output.js",
+    "test:laser-material-db": "node scripts/test-laser-material-db.js",
     "test:dxf-grouping": "node scripts/test-dxf-grouping.js",
     "test:dxf-units": "node scripts/test-dxf-units.js",
     "test:arc-tessellation": "node scripts/test-arc-tessellation.js",

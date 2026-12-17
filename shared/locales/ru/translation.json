@@ -253,7 +253,20 @@
     "engraveSpeed": "Скорость гравировки",
     "engravePower": "Мощность гравировки",
     "laserMaxPower": "Максимальное значение S",
-    "laserMaxPowerHelp": "Значение S, означающее полную мощность контроллера: параметр GRBL $30, по умолчанию 1000."
+    "laserMaxPowerHelp": "Значение S, означающее полную мощность контроллера: параметр GRBL $30, по умолчанию 1000.",
+    "laserPresets": "Пресеты станка и материала",
+    "laserPresetSearch": "Поиск станка, материала или толщины…",
+    "laserCutting": "Резка",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "Используется, когда формат экспорта — G-code (вкладка «Экспорт»).",
+    "presetCut": "Резка",
+    "presetEngrave": "Гравировка",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} мм/мин · {{passes}}×",
+    "laserPresetSource": "{{count}} пресетов из базы материалов LaserGRBL. Это стартовые значения: сначала проверьте на обрезке.",
+    "laserPresetMissing": "LaserGRBL не установлен на этом компьютере, поэтому пресетов нет. Установите LaserGRBL, чтобы искать в его базе материалов.",
+    "laserPresetNone": "Нет подходящих пресетов.",
+    "laserPresetAppliedCut": "Применено к резке: {{name}}. Нажмите «Применить», чтобы сохранить.",
+    "laserPresetAppliedEngrave": "Применено к гравировке: {{name}}. Нажмите «Применить», чтобы сохранить."
   },
   "sheet": {
     "add": "Добавить лист",

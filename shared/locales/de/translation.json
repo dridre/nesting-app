@@ -249,7 +249,20 @@
     "engraveSpeed": "Graviergeschwindigkeit",
     "engravePower": "Gravierleistung",
     "laserMaxPower": "Maximaler S-Wert",
-    "laserMaxPowerHelp": "Der S-Wert für volle Leistung an Ihrer Steuerung: GRBL-Einstellung $30, standardmäßig 1000."
+    "laserMaxPowerHelp": "Der S-Wert für volle Leistung an Ihrer Steuerung: GRBL-Einstellung $30, standardmäßig 1000.",
+    "laserPresets": "Maschinen- und Materialvorgaben",
+    "laserPresetSearch": "Maschine, Material oder Stärke suchen…",
+    "laserCutting": "Schneiden",
+    "laserGcode": "G-Code",
+    "gcodeOnlyHint": "Wird verwendet, wenn das Exportformat G-Code ist (Tab Export).",
+    "presetCut": "Schneiden",
+    "presetEngrave": "Gravieren",
+    "laserPresetDetail": "{{action}} · {{power}} % · {{speed}} mm/min · {{passes}}×",
+    "laserPresetSource": "{{count}} Vorgaben aus deiner LaserGRBL-Materialdatenbank. Startwerte: zuerst an einem Rest testen.",
+    "laserPresetMissing": "LaserGRBL ist auf diesem Computer nicht installiert, daher gibt es keine Vorgaben. Installiere LaserGRBL, um seine Materialdatenbank zu durchsuchen.",
+    "laserPresetNone": "Keine passenden Vorgaben.",
+    "laserPresetAppliedCut": "Für Schneiden übernommen: {{name}}. Zum Speichern auf Übernehmen klicken.",
+    "laserPresetAppliedEngrave": "Für Gravieren übernommen: {{name}}. Zum Speichern auf Übernehmen klicken."
   },
   "sheet": {
     "add": "Tafel hinzufügen",

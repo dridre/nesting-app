@@ -47,7 +47,9 @@ assert.ok(near(cutOuter.reduce((sum, path) => sum + perimeter(path.points), 0), 
 // the sheet outline never cut.
 const gcode = gcodeFromPaths(laserPaths(dxf, options), { bbox, cutSpeed: 600, cutPower: 80, engraveSpeed: 3000, passes: 2 });
 const lines = gcode.split('\n');
-assert.equal(lines[2], 'G21');
+assert.equal(lines[4], 'G21');
+assert.equal(lines[2], '; Cut: 600 mm/min (F), power 80% = S800 of 1000, 2 pass(es)');
+assert.equal(lines[3], '; Engrave: 3000 mm/min (F), power 20% = S200 of 1000');
 assert.ok(gcode.includes('M4 S800') && gcode.includes(' F600'));
 lines.forEach((line, i) => { if (line.startsWith('G0') && i > 5) assert.equal(lines[i - 1], 'M5', `laser on before ${line}`); });
 assert.equal(lines.filter(line => line.startsWith('M4')).length, 8);

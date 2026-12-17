@@ -249,7 +249,20 @@
     "engraveSpeed": "एनग्रेविंग गति",
     "engravePower": "एनग्रेविंग पावर",
     "laserMaxPower": "अधिकतम S मान",
-    "laserMaxPowerHelp": "आपके कंट्रोलर पर पूरी पावर का S मान: GRBL सेटिंग $30, डिफ़ॉल्ट 1000।"
+    "laserMaxPowerHelp": "आपके कंट्रोलर पर पूरी पावर का S मान: GRBL सेटिंग $30, डिफ़ॉल्ट 1000।",
+    "laserPresets": "मशीन और सामग्री प्रीसेट",
+    "laserPresetSearch": "मशीन, सामग्री या मोटाई खोजें…",
+    "laserCutting": "कटिंग",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "जब एक्सपोर्ट फ़ॉर्मैट G-code हो तब उपयोग होता है (एक्सपोर्ट टैब)।",
+    "presetCut": "काटें",
+    "presetEngrave": "उकेरें",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} mm/min · {{passes}}×",
+    "laserPresetSource": "आपके LaserGRBL सामग्री डेटाबेस से {{count}} प्रीसेट। ये शुरुआती मान हैं: पहले बचे टुकड़े पर जाँचें।",
+    "laserPresetMissing": "इस कंप्यूटर पर LaserGRBL इंस्टॉल नहीं है, इसलिए कोई प्रीसेट नहीं है। इसका सामग्री डेटाबेस खोजने के लिए LaserGRBL इंस्टॉल करें।",
+    "laserPresetNone": "कोई प्रीसेट मेल नहीं खाता।",
+    "laserPresetAppliedCut": "कटिंग पर लागू: {{name}}। सहेजने के लिए लागू करें दबाएँ।",
+    "laserPresetAppliedEngrave": "उकेरने पर लागू: {{name}}। सहेजने के लिए लागू करें दबाएँ।"
   },
   "sheet": {
     "add": "शीट जोड़ें",

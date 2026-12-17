@@ -257,7 +257,20 @@
     "engraveSpeed": "سرعة النقش",
     "engravePower": "قدرة النقش",
     "laserMaxPower": "أقصى قيمة S",
-    "laserMaxPowerHelp": "قيمة S التي تعني القدرة الكاملة في وحدة التحكم: إعداد GRBL ‎$30، افتراضيًا 1000."
+    "laserMaxPowerHelp": "قيمة S التي تعني القدرة الكاملة في وحدة التحكم: إعداد GRBL ‎$30، افتراضيًا 1000.",
+    "laserPresets": "إعدادات حسب الآلة والمادة",
+    "laserPresetSearch": "ابحث عن آلة أو مادة أو سماكة…",
+    "laserCutting": "القطع",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "يُستخدم عندما تكون صيغة التصدير G-code (تبويب التصدير).",
+    "presetCut": "قطع",
+    "presetEngrave": "حفر",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} مم/دقيقة · {{passes}}×",
+    "laserPresetSource": "{{count}} إعدادًا من قاعدة مواد LaserGRBL. قيم مبدئية: جرّب أولًا على قطعة فضلة.",
+    "laserPresetMissing": "برنامج LaserGRBL غير مثبت على هذا الحاسوب، لذا لا توجد إعدادات. ثبّت LaserGRBL للبحث في قاعدة مواده.",
+    "laserPresetNone": "لا توجد إعدادات مطابقة.",
+    "laserPresetAppliedCut": "طُبّق على القطع: {{name}}. اضغط تطبيق للحفظ.",
+    "laserPresetAppliedEngrave": "طُبّق على الحفر: {{name}}. اضغط تطبيق للحفظ."
   },
   "sheet": {
     "add": "إضافة صفيحة",

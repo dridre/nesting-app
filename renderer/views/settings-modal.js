@@ -168,7 +168,14 @@
       const gcode = exportFormatField?.value === 'gcode';
       const show = (selector, visible) => document.querySelectorAll(selector).forEach(row => { row.style.display = visible ? '' : 'none'; });
       show('[data-svg-only]', svg);
-      show('[data-gcode-only]', gcode);
+      // G-code options stay in view, greyed out until G-code is the export format.
+      document.querySelectorAll('[data-gcode-only]').forEach(row => {
+        row.classList.toggle('is-disabled', !gcode);
+        row.querySelectorAll('input, select, button').forEach(control => { control.disabled = !gcode; });
+        row.querySelectorAll('input').forEach(input => input.nestStepper?.refresh());
+      });
+      const gcodeHint = document.getElementById('gcodeOnlyHint');
+      if (gcodeHint) gcodeHint.hidden = gcode;
       show('[data-laser-order]', svg || gcode);
       const laser = (svg && svgStyleField?.value === 'laser') || gcode;
       if (joinLineworkField) joinLineworkField.disabled = laser;
@@ -336,8 +343,19 @@
 
     // Wires open, close, apply, and reset buttons for the settings modal.
     // Apply persists the form values and fires onSettingsApplied so previews refresh immediately.
+    // Fills dialog fields from a laser preset (laser-presets.js); saved on Apply.
+    function applyPresetValues(values) {
+      for (const [key, value] of Object.entries(values)) {
+        const field = settingsFields.find(entry => entry.dataset.settingKey === key);
+        if (!field) continue;
+        applySettingFieldValue(field, value, dialogUnitSystem);
+        field.nestStepper?.refresh();
+      }
+    }
+
     function bind() {
       buildSettingsTabs();
+      globalScope.NestLaserPresets?.createLaserPresets({ apply: applyPresetValues }).bind();
       // Number fields get the same − | + stepper as part quantities.
       settingsFields
         .filter(field => field.type === 'number' && field.parentElement?.classList.contains('input-with-unit'))

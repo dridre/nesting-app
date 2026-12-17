@@ -251,7 +251,20 @@
     "engraveSpeed": "Velocidade de gravação",
     "engravePower": "Potência de gravação",
     "laserMaxPower": "Valor S máximo",
-    "laserMaxPowerHelp": "O valor S que significa potência máxima no seu controlador: configuração GRBL $30, 1000 por padrão."
+    "laserMaxPowerHelp": "O valor S que significa potência máxima no seu controlador: configuração GRBL $30, 1000 por padrão.",
+    "laserPresets": "Predefinições por máquina e material",
+    "laserPresetSearch": "Procurar máquina, material ou espessura…",
+    "laserCutting": "Corte",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "Usado quando o formato de exportação é G-code (separador Exportação).",
+    "presetCut": "Cortar",
+    "presetEngrave": "Gravar",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} mm/min · {{passes}}×",
+    "laserPresetSource": "{{count}} predefinições da base de materiais do LaserGRBL. Valores iniciais: teste primeiro numa sobra.",
+    "laserPresetMissing": "O LaserGRBL não está instalado neste computador, por isso não há predefinições. Instale o LaserGRBL para pesquisar a sua base de materiais.",
+    "laserPresetNone": "Nenhuma predefinição corresponde.",
+    "laserPresetAppliedCut": "Aplicado ao corte: {{name}}. Prima Aplicar para guardar.",
+    "laserPresetAppliedEngrave": "Aplicado à gravação: {{name}}. Prima Aplicar para guardar."
   },
   "sheet": {
     "add": "Adicionar folha",

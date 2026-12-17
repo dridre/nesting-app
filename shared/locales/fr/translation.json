@@ -251,7 +251,20 @@
     "engraveSpeed": "Vitesse de gravure",
     "engravePower": "Puissance de gravure",
     "laserMaxPower": "Valeur S maximale",
-    "laserMaxPowerHelp": "La valeur S qui correspond à la pleine puissance sur votre contrôleur : réglage GRBL $30, 1000 par défaut."
+    "laserMaxPowerHelp": "La valeur S qui correspond à la pleine puissance sur votre contrôleur : réglage GRBL $30, 1000 par défaut.",
+    "laserPresets": "Préréglages machine et matériau",
+    "laserPresetSearch": "Rechercher machine, matériau ou épaisseur…",
+    "laserCutting": "Découpe",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "Utilisé quand le format d’export est G-code (onglet Export).",
+    "presetCut": "Découper",
+    "presetEngrave": "Graver",
+    "laserPresetDetail": "{{action}} · {{power}} % · {{speed}} mm/min · {{passes}}×",
+    "laserPresetSource": "{{count}} préréglages de la base de matériaux LaserGRBL. Valeurs de départ : testez d’abord sur une chute.",
+    "laserPresetMissing": "LaserGRBL n’est pas installé sur cet ordinateur, aucun préréglage disponible. Installez LaserGRBL pour chercher dans sa base de matériaux.",
+    "laserPresetNone": "Aucun préréglage ne correspond.",
+    "laserPresetAppliedCut": "Appliqué à la découpe : {{name}}. Cliquez sur Appliquer pour enregistrer.",
+    "laserPresetAppliedEngrave": "Appliqué à la gravure : {{name}}. Cliquez sur Appliquer pour enregistrer."
   },
   "sheet": {
     "add": "Ajouter une tôle",

@@ -249,7 +249,20 @@
     "engraveSpeed": "雕刻速度",
     "engravePower": "雕刻功率",
     "laserMaxPower": "最大 S 值",
-    "laserMaxPowerHelp": "控制器满功率对应的 S 值：GRBL 设置 $30，默认 1000。"
+    "laserMaxPowerHelp": "控制器满功率对应的 S 值：GRBL 设置 $30，默认 1000。",
+    "laserPresets": "机器和材料预设",
+    "laserPresetSearch": "搜索机器、材料或厚度…",
+    "laserCutting": "切割",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "当导出格式为 G-code 时使用（导出选项卡）。",
+    "presetCut": "切割",
+    "presetEngrave": "雕刻",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} mm/分 · {{passes}}×",
+    "laserPresetSource": "来自 LaserGRBL 材料库的 {{count}} 个预设。仅为起始值：请先在废料上测试。",
+    "laserPresetMissing": "此电脑未安装 LaserGRBL，因此没有预设。安装 LaserGRBL 后即可搜索其材料库。",
+    "laserPresetNone": "没有匹配的预设。",
+    "laserPresetAppliedCut": "已应用到切割：{{name}}。点击“应用”保存。",
+    "laserPresetAppliedEngrave": "已应用到雕刻：{{name}}。点击“应用”保存。"
   },
   "sheet": {
     "add": "添加板材",

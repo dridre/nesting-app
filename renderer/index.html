@@ -516,7 +516,16 @@
 
       <div class="settings-section">
         <div class="settings-section-title" data-i18n="settings.laser">Laser</div>
-        <div class="setting-hint" id="laserSettingsHint" data-i18n="settings.laserHint">Kerf and tabs apply to laser SVG and G-code exports.</div>
+
+        <div class="settings-subtitle" data-i18n="settings.laserPresets">Machine and material presets</div>
+        <div class="laser-presets" id="laserPresets">
+          <input type="search" id="laserPresetSearch" class="laser-preset-search" placeholder="Search machine, material or thickness…" data-i18n-placeholder="settings.laserPresetSearch" autocomplete="off" />
+          <ul class="laser-preset-list" id="laserPresetList" role="listbox" aria-labelledby="laserPresetSearch"></ul>
+          <div class="setting-hint" id="laserPresetHint"></div>
+        </div>
+
+        <div class="settings-subtitle" data-i18n="settings.laserCutting">Cutting</div>
+        <div class="setting-hint" data-i18n="settings.laserHint">Kerf and tabs apply to laser SVG and G-code exports.</div>
         <div class="setting-row">
           <label title="Width of material the beam removes. Outer contours move out and holes move in by half of it, so parts keep their drawn size. 0 turns it off." data-i18n-title="settings.kerfWidthHelp" data-i18n="settings.kerfWidth">Kerf width</label>
           <div class="input-with-unit">
@@ -538,6 +547,9 @@
             <span class="unit" data-length-unit>mm</span>
           </div>
         </div>
+
+        <div class="settings-subtitle" data-i18n="settings.laserGcode">G-code</div>
+        <div class="setting-hint" id="gcodeOnlyHint" data-i18n="settings.gcodeOnlyHint">Used when the export format is G-code (Export tab).</div>
         <div class="setting-row" data-gcode-only>
           <label title="Laser power while cutting, at the cutting speed set in Cut time and cost." data-i18n-title="settings.cutPowerHelp" data-i18n="settings.cutPower">Cutting power</label>
           <div class="input-with-unit">
@@ -1077,7 +1089,7 @@
           <div class="sidebar-actions" id="partsSidebarActions">
             <button class="icon-btn-sm" id="multiplyQtyBtn" title="Repeat order: multiply all quantities" data-i18n-title="parts.multiply" aria-expanded="false" aria-controls="multiplyQtyPopover" disabled>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3.5 3.5l7 7M10.5 3.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M10 1.5l2 2-2 2M2 7v-.5a3 3 0 013-3h7M4 12.5l-2-2 2-2M12 7v.5a3 3 0 01-3 3H2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
             <button class="icon-btn-sm" id="clearFilesBtn" title="Remove all parts" data-i18n-title="parts.removeAll">
@@ -1372,6 +1384,7 @@
 <script src="utils/dxf-preview-state.js"></script>
 <script src="state/store.js"></script>
 <script src="views/theme-manager.js"></script>
+<script src="views/laser-presets.js"></script>
 <script src="views/settings-modal.js"></script>
 <script src="views/onboarding-stage.js"></script>
 <script src="views/onboarding-modal.js"></script>

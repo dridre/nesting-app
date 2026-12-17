@@ -249,7 +249,20 @@
     "engraveSpeed": "Gravür hızı",
     "engravePower": "Gravür gücü",
     "laserMaxPower": "Maksimum S değeri",
-    "laserMaxPowerHelp": "Denetleyicinizde tam gücü ifade eden S değeri: GRBL ayarı $30, varsayılan 1000."
+    "laserMaxPowerHelp": "Denetleyicinizde tam gücü ifade eden S değeri: GRBL ayarı $30, varsayılan 1000.",
+    "laserPresets": "Makine ve malzeme ön ayarları",
+    "laserPresetSearch": "Makine, malzeme veya kalınlık ara…",
+    "laserCutting": "Kesim",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "Dışa aktarma biçimi G-code olduğunda kullanılır (Dışa aktarma sekmesi).",
+    "presetCut": "Kes",
+    "presetEngrave": "Kazı",
+    "laserPresetDetail": "{{action}} · %{{power}} · {{speed}} mm/dk · {{passes}}×",
+    "laserPresetSource": "LaserGRBL malzeme veritabanından {{count}} ön ayar. Başlangıç değerleridir: önce bir artıkta deneyin.",
+    "laserPresetMissing": "Bu bilgisayarda LaserGRBL yüklü değil, bu yüzden ön ayar yok. Malzeme veritabanında aramak için LaserGRBL’i yükleyin.",
+    "laserPresetNone": "Eşleşen ön ayar yok.",
+    "laserPresetAppliedCut": "Kesime uygulandı: {{name}}. Kaydetmek için Uygula’ya basın.",
+    "laserPresetAppliedEngrave": "Kazımaya uygulandı: {{name}}. Kaydetmek için Uygula’ya basın."
   },
   "sheet": {
     "add": "Levha Ekle",

@@ -249,7 +249,20 @@
     "engraveSpeed": "彫刻速度",
     "engravePower": "彫刻出力",
     "laserMaxPower": "最大 S 値",
-    "laserMaxPowerHelp": "コントローラーで最大出力を表す S 値: GRBL 設定 $30、既定は 1000。"
+    "laserMaxPowerHelp": "コントローラーで最大出力を表す S 値: GRBL 設定 $30、既定は 1000。",
+    "laserPresets": "マシンと素材のプリセット",
+    "laserPresetSearch": "マシン、素材、厚さで検索…",
+    "laserCutting": "カット",
+    "laserGcode": "G-code",
+    "gcodeOnlyHint": "エクスポート形式が G-code のときに使用されます（エクスポートタブ）。",
+    "presetCut": "カット",
+    "presetEngrave": "彫刻",
+    "laserPresetDetail": "{{action}} · {{power}}% · {{speed}} mm/分 · {{passes}}×",
+    "laserPresetSource": "LaserGRBL の素材データベースから {{count}} 件のプリセット。初期値です。まず端材で試してください。",
+    "laserPresetMissing": "このコンピューターに LaserGRBL がインストールされていないため、プリセットはありません。素材データベースを検索するには LaserGRBL をインストールしてください。",
+    "laserPresetNone": "一致するプリセットはありません。",
+    "laserPresetAppliedCut": "カットに適用しました: {{name}}。保存するには「適用」を押してください。",
+    "laserPresetAppliedEngrave": "彫刻に適用しました: {{name}}。保存するには「適用」を押してください。"
   },
   "sheet": {
     "add": "シートを追加",

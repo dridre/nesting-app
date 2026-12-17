@@ -3772,3 +3772,56 @@ select optgroup {
   color: var(--text);
   font: inherit;
 }
+
+/* Laser settings: grouped under subtitles, G-code rows greyed out until
+   G-code is the export format, and the LaserGRBL preset search. */
+.settings-subtitle {
+  margin: 18px 0 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.settings-section-title + .settings-subtitle { margin-top: 0; padding-top: 0; border-top: 0; }
+.settings-subtitle + .setting-hint { margin: -4px 0 10px; }
+.setting-row.is-disabled label { opacity: .5; }
+.setting-row.is-disabled .input-with-unit { opacity: .5; }
+.laser-preset-search {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+.laser-preset-search:focus { outline: none; border-color: var(--accent); }
+.laser-preset-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.laser-preset-list:empty { display: none; }
+.laser-preset {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.laser-preset:hover, .laser-preset:focus-visible { background: var(--surface3); outline: none; }
+.laser-preset small { color: var(--text-muted); font-size: 11.5px; }
+#laserPresetHint { margin-top: 6px; }
+#laserPresetHint.applied { color: var(--text); }
