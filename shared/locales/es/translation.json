@@ -428,7 +428,10 @@
     "cutCost": "Coste de corte",
     "noCutSpeed": "Pon la velocidad de corte (Configuración › Tiempo y coste de corte) para exportar G-code.",
     "imageMissing": "No se encuentra la imagen {{name}}. Vuelve a añadirla a su pieza.",
-    "imageTooLarge": "Una imagen es demasiado grande para grabarla con esa densidad. Baja las líneas por mm."
+    "imageTooLarge": "Una imagen es demasiado grande para grabarla con esa densidad. Baja las líneas por mm.",
+    "filesExist": "En la carpeta de exportación ya hay archivos con el mismo nombre. ¿Quieres reemplazarlos?",
+    "replaceFiles": "Reemplazar",
+    "keepBoth": "Conservar ambos"
   },
   "preview": {
     "close": "Cerrar vista previa DXF",

@@ -418,7 +418,10 @@
     "cutCost": "Cut cost",
     "noCutSpeed": "Set the cutting speed (Settings › Cut time & cost) to export G-code.",
     "imageMissing": "The picture {{name}} could not be found. Add it again to its part.",
-    "imageTooLarge": "A picture is too large to engrave at this line density. Lower the lines per mm."
+    "imageTooLarge": "A picture is too large to engrave at this line density. Lower the lines per mm.",
+    "filesExist": "Files with the same names are already in the export folder. Replace them?",
+    "replaceFiles": "Replace",
+    "keepBoth": "Keep both"
   },
   "preview": {
     "close": "Close DXF preview",

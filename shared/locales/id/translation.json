@@ -418,7 +418,10 @@
     "cutCost": "Biaya potong",
     "noCutSpeed": "Atur kecepatan potong (Pengaturan › Waktu & biaya potong) untuk mengekspor G-code.",
     "imageMissing": "Gambar {{name}} tidak ditemukan. Tambahkan lagi ke part-nya.",
-    "imageTooLarge": "Sebuah gambar terlalu besar untuk kepadatan ini. Kurangi baris per mm."
+    "imageTooLarge": "Sebuah gambar terlalu besar untuk kepadatan ini. Kurangi baris per mm.",
+    "filesExist": "Folder ekspor sudah berisi file dengan nama yang sama. Ganti file tersebut?",
+    "replaceFiles": "Ganti",
+    "keepBoth": "Simpan keduanya"
   },
   "preview": {
     "close": "Tutup pratinjau DXF",

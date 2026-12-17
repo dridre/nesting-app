@@ -418,7 +418,10 @@
     "cutCost": "Schneidkosten",
     "noCutSpeed": "Legen Sie die Schneidgeschwindigkeit fest (Einstellungen › Schneidzeit & Kosten), um G-Code zu exportieren.",
     "imageMissing": "Das Bild {{name}} wurde nicht gefunden. Füge es dem Teil erneut hinzu.",
-    "imageTooLarge": "Ein Bild ist für diese Zeilendichte zu groß. Verringere die Zeilen pro mm."
+    "imageTooLarge": "Ein Bild ist für diese Zeilendichte zu groß. Verringere die Zeilen pro mm.",
+    "filesExist": "Im Exportordner gibt es bereits Dateien mit denselben Namen. Ersetzen?",
+    "replaceFiles": "Ersetzen",
+    "keepBoth": "Beide behalten"
   },
   "preview": {
     "close": "DXF-Vorschau schließen",

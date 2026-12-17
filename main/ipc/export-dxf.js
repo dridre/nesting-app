@@ -27,8 +27,53 @@ const SHEET_BOUNDARY_LAYER = Object.freeze({
 // never a path the renderer supplies.
 let lastExport = null;
 
+function roundUpDim(mm) {
+  const numeric = Number(mm);
+  return Number.isFinite(numeric) && numeric > 0 ? Math.ceil(numeric) : 0;
+}
+
+// Files are numbered by the sheet's number in the nest (sheet_number),
+// so exporting a subset keeps the names of the sheets it contains.
+function exportSheetFileBase(strip, orderIndex) {
+  const displayIndex = Number(strip?.sheet_number) >= 1 ? Number(strip.sheet_number)
+    : Number.isFinite(Number(orderIndex)) ? Number(orderIndex) + 1 : 1;
+  const idx = String(displayIndex).padStart(2, '0');
+  const width = roundUpDim(strip.sheet_width ?? strip.strip_width);
+  const height = roundUpDim(strip.strip_height);
+  return `${idx}_sheet_${height}x${width}`;
+}
+
+const exportExtension = format => (format === 'gcode' ? 'nc' : format === 'svg' ? 'svg' : 'dxf');
+
+// Exporting into a folder that already holds sheets with the same names asks
+// first: replace them, keep both (the new ones get " (2)", " (3)"…), or
+// cancel. Resolves to the suffix for the new names, or null to cancel.
+async function confirmOverwrite(window, { outputDir, strips = [], exportFormat = 'dxf' }) {
+  const { dialog } = require('electron');
+  const ext = exportExtension(exportFormat);
+  const names = strips.map((strip, index) => (strip?.json_path && fs.existsSync(strip.json_path)
+    ? exportSheetFileBase(strip, index) : null)).filter(Boolean);
+  const taken = suffix => names.map(name => `${name}${suffix}.${ext}`).filter(file => fs.existsSync(path.join(outputDir, file)));
+  const existing = taken('');
+  // Without a dialog (bare test mocks) files are replaced, as before.
+  if (!existing.length || !dialog?.showMessageBox) return '';
+  const { t } = require('../i18n');
+  const { response } = await dialog.showMessageBox(window, {
+    type: 'warning',
+    buttons: [t('export.replaceFiles'), t('export.keepBoth'), t('common.cancel')],
+    defaultId: 1,
+    cancelId: 2,
+    noLink: true,
+    message: t('export.filesExist'),
+    detail: [...existing.slice(0, 8), ...(existing.length > 8 ? ['…'] : [])].join('\n'),
+  });
+  if (response === 2) return null;
+  if (response === 0) return '';
+  for (let n = 2; ; n++) if (!taken(` (${n})`).length) return ` (${n})`;
+}
+
 function registerExportDxfIpc() {
-  const { ipcMain, shell } = require('electron');
+  const { BrowserWindow, ipcMain, shell } = require('electron');
   const { Worker } = require('node:worker_threads');
   const { withSecurityScopedAccess } = require('../utils/security-scoped-bookmarks');
   ipcMain.handle('estimate-cut-length', (_event, payload) => new Promise((resolve, reject) => {
@@ -37,9 +82,13 @@ function registerExportDxfIpc() {
     worker.once('error', reject);
     worker.once('exit', code => reject(new Error(`Cut length worker exited (${code})`)));
   }));
-  ipcMain.handle('export-sheets-dxf', async (_event, payload) => {
+  ipcMain.handle('export-sheets-dxf', async (event, payload) => {
     try {
-      const result = await withSecurityScopedAccess(payload.outputDirBookmark, () => processSheets(payload, false));
+      const result = await withSecurityScopedAccess(payload.outputDirBookmark, async () => {
+        const nameSuffix = await confirmOverwrite(BrowserWindow?.fromWebContents?.(event?.sender) || null, payload);
+        if (nameSuffix === null) return { success: false, canceled: true };
+        return processSheets({ ...payload, nameSuffix }, false);
+      });
       if (result?.success) lastExport = { dir: result.outputDir, bookmark: payload.outputDirBookmark || null };
       return result;
     } catch (err) {
@@ -71,6 +120,8 @@ function processSheets({
     svgStartCorner = 'top-left',
     // Kerf, tabs and G-code power/speed (laser-paths.js, gcode.js).
     laser = {},
+    // ' (2)' and so on when keeping files of the same name (confirmOverwrite).
+    nameSuffix = '',
   }, estimateOnly) {
     try {
       if (!estimateOnly) fs.mkdirSync(outputDir, { recursive: true });
@@ -140,22 +191,6 @@ function processSheets({
         const numeric = Number(value);
         if (!Number.isFinite(numeric)) return 0;
         return ((numeric % 360) + 360) % 360;
-      }
-
-      function roundUpDim(mm) {
-        const numeric = Number(mm);
-        return Number.isFinite(numeric) && numeric > 0 ? Math.ceil(numeric) : 0;
-      }
-
-      // Files are numbered by the sheet's number in the nest (sheet_number),
-      // so exporting a subset keeps the names of the sheets it contains.
-      function exportSheetFileBase(strip, orderIndex) {
-        const displayIndex = Number(strip?.sheet_number) >= 1 ? Number(strip.sheet_number)
-          : Number.isFinite(Number(orderIndex)) ? Number(orderIndex) + 1 : 1;
-        const idx = String(displayIndex).padStart(2, '0');
-        const width = roundUpDim(strip.sheet_width ?? strip.strip_width);
-        const height = roundUpDim(strip.strip_height);
-        return `${idx}_sheet_${height}x${width}`;
       }
 
       function polylineClosed(entity) {
@@ -1622,10 +1657,10 @@ function processSheets({
           sheetFrame,
           includeSheetOutline,
         );
-        const fileBase = exportSheetFileBase(strip, exportIndex);
+        const fileBase = `${exportSheetFileBase(strip, exportIndex)}${nameSuffix}`;
         const asSvg = exportFormat === 'svg';
         const asGcode = exportFormat === 'gcode';
-        const outPath = path.join(outputDir, `${fileBase}.${asGcode ? 'nc' : asSvg ? 'svg' : 'dxf'}`);
+        const outPath = path.join(outputDir, `${fileBase}.${exportExtension(exportFormat)}`);
         const debugPath = path.join(outputDir, `${fileBase}.debug.json`);
         // The sheet frame keeps SVG and G-code coordinates aligned with the sheet origin.
         const bbox = (asSvg || asGcode) && (sheetFrame || computeSheetBbox(sheetEntities) || { minX: 0, minY: 0, maxX: 0, maxY: 0 });

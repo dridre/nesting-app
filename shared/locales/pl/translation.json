@@ -438,7 +438,10 @@
     "cutCost": "Koszt cięcia",
     "noCutSpeed": "Ustaw prędkość cięcia (Ustawienia › Czas i koszt cięcia), aby eksportować G-code.",
     "imageMissing": "Nie znaleziono obrazu {{name}}. Dodaj go ponownie do części.",
-    "imageTooLarge": "Obraz jest za duży dla tej gęstości. Zmniejsz liczbę linii na mm."
+    "imageTooLarge": "Obraz jest za duży dla tej gęstości. Zmniejsz liczbę linii na mm.",
+    "filesExist": "W folderze eksportu są już pliki o tych samych nazwach. Zastąpić je?",
+    "replaceFiles": "Zastąp",
+    "keepBoth": "Zachowaj oba"
   },
   "preview": {
     "close": "Zamknij podgląd DXF",

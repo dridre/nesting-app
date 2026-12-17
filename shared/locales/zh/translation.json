@@ -418,7 +418,10 @@
     "cutCost": "切割成本",
     "noCutSpeed": "请先设置切割速度（设置 › 切割时间与成本）再导出 G-code。",
     "imageMissing": "找不到图片 {{name}}。请重新为其零件添加。",
-    "imageTooLarge": "图片太大，无法以此密度雕刻。请减少每毫米行数。"
+    "imageTooLarge": "图片太大，无法以此密度雕刻。请减少每毫米行数。",
+    "filesExist": "导出文件夹中已有同名文件。要替换它们吗？",
+    "replaceFiles": "替换",
+    "keepBoth": "保留两者"
   },
   "preview": {
     "close": "关闭 DXF 预览",

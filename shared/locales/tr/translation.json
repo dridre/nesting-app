@@ -418,7 +418,10 @@
     "cutCost": "Kesim maliyeti",
     "noCutSpeed": "G-code dışa aktarmak için kesim hızını ayarlayın (Ayarlar › Kesim süresi ve maliyeti).",
     "imageMissing": "{{name}} resmi bulunamadı. Parçasına yeniden ekleyin.",
-    "imageTooLarge": "Bir resim bu yoğunlukta kazımak için çok büyük. Milimetre başına satırı azaltın."
+    "imageTooLarge": "Bir resim bu yoğunlukta kazımak için çok büyük. Milimetre başına satırı azaltın.",
+    "filesExist": "Dışa aktarma klasöründe aynı adlı dosyalar zaten var. Değiştirilsin mi?",
+    "replaceFiles": "Değiştir",
+    "keepBoth": "İkisini de tut"
   },
   "preview": {
     "close": "DXF önizlemesini kapat",

@@ -428,7 +428,10 @@
     "cutCost": "Coût de découpe",
     "noCutSpeed": "Définissez la vitesse de découpe (Paramètres › Temps et coût de découpe) pour exporter le G-code.",
     "imageMissing": "Image {{name}} introuvable. Ajoutez-la de nouveau à sa pièce.",
-    "imageTooLarge": "Une image est trop grande pour cette densité. Réduisez les lignes par mm."
+    "imageTooLarge": "Une image est trop grande pour cette densité. Réduisez les lignes par mm.",
+    "filesExist": "Le dossier d’export contient déjà des fichiers portant les mêmes noms. Les remplacer ?",
+    "replaceFiles": "Remplacer",
+    "keepBoth": "Garder les deux"
   },
   "preview": {
     "close": "Fermer l'aperçu DXF",
