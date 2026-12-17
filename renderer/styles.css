@@ -3698,7 +3698,7 @@ body.platform-linux .linux-menubar {
   animation: pulse 1s ease-in-out infinite;
 }
 /* Pierce time: a per-material preset, or a typed value under "Custom". */
-.pierce-time-control { display: flex; align-items: center; gap: 8px; }
+.pierce-time-control { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 #pierceTimeCustom[hidden] { display: none; }
 
 /* Open dropdown lists: Windows draws them on white, so the translucent
