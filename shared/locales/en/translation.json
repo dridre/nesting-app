@@ -165,8 +165,7 @@
     "threads": "threads",
     "workersHelp": "CPU threads the nesting engine uses while optimizing. More threads only help large jobs; leave a few free to keep the app responsive.",
     "parallelAttempts": "Parallel attempts",
-    "parallelAttemptsHelp": "Runs the nesting engine several times at once with different random seeds and keeps the best layout. Each run uses the threads set above.",
-    "attempts": "runs",
+    "parallelAttemptsHelp": "Runs the nesting engine several times at once with different random seeds and keeps the best layout. Each run uses the threads set above. Auto runs as many as the free cores allow.",
     "multiSheetStrategy": "Multi-sheet strategy",
     "multiSheetHelp": "Only applies when running placements on multiple sheets. Auto uses the unified packer recommended for most jobs. The other options divide parts between sheets before placement.",
     "byWidth": "By width",
@@ -289,7 +288,8 @@
     "partsPlaced_one": "{{count}} part placed",
     "partsPlaced_other": "{{count}} parts placed",
     "layoutOutdated": "Layout out of date",
-    "renest": "Re-nest"
+    "renest": "Re-nest",
+    "freeOffcut": "Free offcut {{value}}"
   },
   "export": {
     "title": "Export Sheets",
@@ -529,5 +529,11 @@
     "optInUpdatesTitle": "Email me about major updates",
     "optInUpdatesHint": "News about major features and improvements.",
     "privacyNote": "If you opt in, your email, setup choices, app version, and operating system are sent to Kenzap. Your DXF files are not sent."
+  },
+  "insights": {
+    "cutoutsOff": "Some parts would fit inside holes, but nesting in cutouts is off",
+    "enableCutouts": "Turn on",
+    "sheetLimit": "Minimum {{count}} sheets: {{total}} parts of {{size}}, max {{perSheet}} per sheet",
+    "longerSheet": "{{count}} with a {{size}} sheet"
   }
 }

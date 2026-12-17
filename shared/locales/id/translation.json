@@ -165,8 +165,7 @@
     "threads": "utas",
     "workersHelp": "Thread CPU yang digunakan mesin nesting saat mengoptimalkan. Lebih banyak thread hanya membantu pekerjaan besar; sisakan beberapa agar aplikasi tetap responsif.",
     "parallelAttempts": "Percobaan paralel",
-    "parallelAttemptsHelp": "Menjalankan mesin nesting beberapa kali sekaligus dengan seed acak berbeda dan menyimpan tata letak terbaik. Setiap percobaan memakai jumlah thread yang diatur di atas.",
-    "attempts": "percobaan",
+    "parallelAttemptsHelp": "Menjalankan mesin nesting beberapa kali sekaligus dengan seed acak berbeda dan menyimpan tata letak terbaik. Setiap percobaan memakai jumlah thread yang diatur di atas. Otomatis menjalankan sebanyak yang dimungkinkan core yang bebas.",
     "multiSheetStrategy": "Strategi multi-lembar",
     "multiSheetHelp": "Hanya berlaku untuk penempatan pada beberapa lembar. Otomatis menggunakan algoritma terpadu yang direkomendasikan untuk sebagian besar pekerjaan. Opsi lainnya membagi komponen antarlembar sebelum penempatan.",
     "byWidth": "Berdasarkan lebar",
@@ -289,7 +288,8 @@
     "partsPlaced_one": "{{count}} komponen ditempatkan",
     "partsPlaced_other": "{{count}} komponen ditempatkan",
     "layoutOutdated": "Tata letak usang",
-    "renest": "Jalankan ulang"
+    "renest": "Jalankan ulang",
+    "freeOffcut": "Sisa bebas {{value}}"
   },
   "export": {
     "title": "Ekspor lembar",
@@ -529,5 +529,11 @@
     "optInUpdatesTitle": "Kirim kabar pembaruan utama lewat email",
     "optInUpdatesHint": "Kabar tentang fitur dan peningkatan penting.",
     "privacyNote": "Jika Anda setuju, email, pilihan pengaturan, versi aplikasi, dan sistem operasi Anda akan dikirim ke Kenzap. File DXF Anda tidak dikirim."
+  },
+  "insights": {
+    "cutoutsOff": "Beberapa part muat di dalam lubang, tetapi nesting di dalam potongan dimatikan",
+    "enableCutouts": "Aktifkan",
+    "sheetLimit": "Minimal {{count}} lembar: {{total}} part {{size}}, maks. {{perSheet}} per lembar",
+    "longerSheet": "{{count}} dengan lembar {{size}}"
   }
 }

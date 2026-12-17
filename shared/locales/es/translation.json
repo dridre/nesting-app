@@ -165,8 +165,7 @@
     "threads": "hilos",
     "workersHelp": "Hilos de CPU que usa el motor al optimizar. Más hilos solo ayudan en trabajos grandes; deja algunos libres para que la app siga respondiendo.",
     "parallelAttempts": "Intentos en paralelo",
-    "parallelAttemptsHelp": "Ejecuta el motor varias veces a la vez con semillas aleatorias distintas y se queda con la mejor colocación. Cada intento usa los hilos indicados arriba.",
-    "attempts": "intentos",
+    "parallelAttemptsHelp": "Ejecuta el motor varias veces a la vez con semillas aleatorias distintas y se queda con la mejor colocación. Cada intento usa los hilos indicados arriba. Auto lanza tantos como permitan los núcleos libres.",
     "multiSheetStrategy": "Estrategia para varias hojas",
     "multiSheetHelp": "Solo se aplica al distribuir piezas en varias hojas. Auto usa el método unificado, recomendado para la mayoría de los trabajos. Las demás opciones dividen las piezas entre hojas antes de colocarlas.",
     "byWidth": "Por anchura",
@@ -296,7 +295,8 @@
     "partsPlaced_other": "{{count}} piezas colocadas",
     "partsPlaced_many": "{{count}} piezas colocadas",
     "layoutOutdated": "Distribución desactualizada",
-    "renest": "Volver a ejecutar"
+    "renest": "Volver a ejecutar",
+    "freeOffcut": "Retal libre {{value}}"
   },
   "export": {
     "title": "Exportar hojas",
@@ -542,5 +542,11 @@
     "optInUpdatesTitle": "Envíenme las principales novedades",
     "optInUpdatesHint": "Noticias sobre funciones y mejoras importantes.",
     "privacyNote": "Si acepta, su correo, opciones de configuración, versión de la aplicación y sistema operativo se enviarán a Kenzap. Sus archivos DXF no se enviarán."
+  },
+  "insights": {
+    "cutoutsOff": "Algunas piezas cabrían dentro de huecos, pero el anidado en huecos está desactivado",
+    "enableCutouts": "Activar",
+    "sheetLimit": "Mínimo {{count}} chapas: {{total}} piezas de {{size}}, máx. {{perSheet}} por chapa",
+    "longerSheet": "{{count}} con chapa de {{size}}"
   }
 }

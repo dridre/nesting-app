@@ -165,8 +165,7 @@
     "threads": "线程",
     "workersHelp": "嵌套引擎优化时使用的 CPU 线程数。更多线程只对大型任务有帮助；请保留一些空闲线程以保持应用流畅。",
     "parallelAttempts": "并行尝试",
-    "parallelAttemptsHelp": "同时以不同的随机种子多次运行嵌套引擎，并保留最佳排版。每次尝试使用上方设置的线程数。",
-    "attempts": "次",
+    "parallelAttemptsHelp": "同时以不同的随机种子多次运行嵌套引擎，并保留最佳排版。每次尝试使用上方设置的线程数。 自动模式按空闲核心数运行。",
     "multiSheetStrategy": "多板材策略",
     "multiSheetHelp": "仅适用于多板材排料。自动模式使用适合大多数任务的统一排料算法；其他选项会在排料前将零件分配到不同板材。",
     "byWidth": "按宽度",
@@ -289,7 +288,8 @@
     "partsPlaced_one": "已放置 {{count}} 个零件",
     "partsPlaced_other": "已放置 {{count}} 个零件",
     "layoutOutdated": "布局已过期",
-    "renest": "重新运行"
+    "renest": "重新运行",
+    "freeOffcut": "剩余余料 {{value}}"
   },
   "export": {
     "title": "导出板材",
@@ -529,5 +529,11 @@
     "optInUpdatesTitle": "通过邮件接收重要更新",
     "optInUpdatesHint": "有关重要功能和改进的消息。",
     "privacyNote": "如果您同意，您的邮箱、设置选项、应用版本和操作系统将发送给 Kenzap。您的 DXF 文件不会发送。"
+  },
+  "insights": {
+    "cutoutsOff": "部分零件可放入孔内，但孔内排样已关闭",
+    "enableCutouts": "开启",
+    "sheetLimit": "至少 {{count}} 张板：{{total}} 个 {{size}} 零件，每张最多 {{perSheet}} 个",
+    "longerSheet": "使用 {{size}} 板材需 {{count}} 张"
   }
 }

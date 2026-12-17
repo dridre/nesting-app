@@ -165,8 +165,7 @@
     "threads": "スレッド",
     "workersHelp": "最適化中にネスティングエンジンが使用する CPU スレッド数です。スレッドを増やしても効果があるのは大きなジョブだけです。アプリの応答性を保つため、いくつか空けておいてください。",
     "parallelAttempts": "並列試行",
-    "parallelAttemptsHelp": "異なる乱数シードでネスティングエンジンを同時に複数回実行し、最良の配置を残します。各試行は上で設定したスレッド数を使用します。",
-    "attempts": "回",
+    "parallelAttemptsHelp": "異なる乱数シードでネスティングエンジンを同時に複数回実行し、最良の配置を残します。各試行は上で設定したスレッド数を使用します。 自動では空いているコア数に応じて実行します。",
     "multiSheetStrategy": "マルチシート戦略",
     "multiSheetHelp": "複数のシートに配置する場合にのみ適用されます。自動では、多くのジョブに推奨される統合パッカーを使用します。ほかのオプションでは、配置前にパーツをシートごとに分割します。",
     "byWidth": "幅別",
@@ -289,7 +288,8 @@
     "partsPlaced_one": "{{count}} パーツを配置",
     "partsPlaced_other": "{{count}} パーツを配置",
     "layoutOutdated": "レイアウトが古くなっています",
-    "renest": "再実行"
+    "renest": "再実行",
+    "freeOffcut": "空き端材 {{value}}"
   },
   "export": {
     "title": "シートを書き出す",
@@ -529,5 +529,11 @@
     "optInUpdatesTitle": "主要な更新情報をメールで受け取る",
     "optInUpdatesHint": "重要な機能や改善についてのお知らせです。",
     "privacyNote": "同意した場合、メールアドレス、選択した設定、アプリのバージョン、OS 情報が Kenzap に送信されます。DXF ファイルは送信されません。"
+  },
+  "insights": {
+    "cutoutsOff": "一部の部品は穴の中に収まりますが、穴内ネスティングがオフです",
+    "enableCutouts": "オンにする",
+    "sheetLimit": "最少 {{count}} 枚: {{size}} の部品 {{total}} 個、1枚あたり最大 {{perSheet}} 個",
+    "longerSheet": "{{size}} の板なら {{count}} 枚"
   }
 }
