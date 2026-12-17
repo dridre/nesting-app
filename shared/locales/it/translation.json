@@ -582,6 +582,7 @@
     "saveFailed": "Impossibile salvare il lavoro. {{error}}",
     "openFailed": "Impossibile aprire il lavoro. {{error}}",
     "nothingToSave": "Aggiungi pezzi prima di salvare un lavoro.",
-    "busy": "Ferma l’esecuzione prima di aprire un lavoro."
+    "busy": "Ferma l’esecuzione prima di aprire un lavoro.",
+    "browse": "Apri…"
   }
 }

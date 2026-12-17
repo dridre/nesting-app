@@ -582,6 +582,7 @@
     "saveFailed": "No se pudo guardar el trabajo. {{error}}",
     "openFailed": "No se pudo abrir el trabajo. {{error}}",
     "nothingToSave": "Añade piezas antes de guardar un trabajo.",
-    "busy": "Detén el anidado antes de abrir un trabajo."
+    "busy": "Detén el anidado antes de abrir un trabajo.",
+    "browse": "Abrir otro…"
   }
 }

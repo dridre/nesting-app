@@ -26,12 +26,20 @@
       }
     }
 
-    async function open() {
+    // From the button: a menu of recent jobs first. Ctrl/Cmd+O goes
+    // straight to the open dialog.
+    async function open({ fromButton = false } = {}) {
       if (state.status === 'running') {
         showMessage('warning', t('jobs.busy'));
         return;
       }
-      const result = await window.electronAPI.openJobFile();
+      let choice = 'browse';
+      if (fromButton && window.electronAPI.pickRecentJob) {
+        const rect = document.getElementById('openJob').getBoundingClientRect();
+        choice = await window.electronAPI.pickRecentJob({ x: rect.left, y: rect.bottom + 4 });
+        if (!choice) return;
+      }
+      const result = await window.electronAPI.openJobFile(choice === 'browse' ? {} : { path: choice });
       if (result?.canceled) return;
       if (!result?.success) {
         showMessage('error', t('jobs.openFailed', { error: result?.error || '' }));
@@ -44,10 +52,10 @@
 
     function bind() {
       document.getElementById('saveJob')?.addEventListener('click', save);
-      document.getElementById('openJob')?.addEventListener('click', open);
+      document.getElementById('openJob')?.addEventListener('click', () => open({ fromButton: true }));
       document.addEventListener('keydown', event => {
         if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
-        const action = { s: save, o: open }[event.key.toLowerCase()];
+        const action = { s: save, o: () => open() }[event.key.toLowerCase()];
         if (!action || document.querySelector('.modal-overlay.open')) return;
         event.preventDefault();
         action();

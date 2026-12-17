@@ -595,6 +595,7 @@
     "saveFailed": "Nie udało się zapisać zlecenia. {{error}}",
     "openFailed": "Nie udało się otworzyć zlecenia. {{error}}",
     "nothingToSave": "Dodaj części przed zapisaniem zlecenia.",
-    "busy": "Zatrzymaj rozmieszczanie przed otwarciem zlecenia."
+    "busy": "Zatrzymaj rozmieszczanie przed otwarciem zlecenia.",
+    "browse": "Otwórz…"
   }
 }

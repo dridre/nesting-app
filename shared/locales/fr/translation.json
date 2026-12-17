@@ -582,6 +582,7 @@
     "saveFailed": "Impossible d’enregistrer le travail. {{error}}",
     "openFailed": "Impossible d’ouvrir le travail. {{error}}",
     "nothingToSave": "Ajoutez des pièces avant d’enregistrer un travail.",
-    "busy": "Arrêtez l’imbrication avant d’ouvrir un travail."
+    "busy": "Arrêtez l’imbrication avant d’ouvrir un travail.",
+    "browse": "Ouvrir…"
   }
 }

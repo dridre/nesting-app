@@ -569,6 +569,7 @@
     "saveFailed": "İş kaydedilemedi. {{error}}",
     "openFailed": "İş açılamadı. {{error}}",
     "nothingToSave": "İşi kaydetmeden önce parça ekleyin.",
-    "busy": "İş açmadan önce çalışmayı durdurun."
+    "busy": "İş açmadan önce çalışmayı durdurun.",
+    "browse": "Aç…"
   }
 }

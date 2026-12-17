@@ -569,6 +569,7 @@
     "saveFailed": "Tidak dapat menyimpan pekerjaan. {{error}}",
     "openFailed": "Tidak dapat membuka pekerjaan. {{error}}",
     "nothingToSave": "Tambahkan part sebelum menyimpan pekerjaan.",
-    "busy": "Hentikan proses sebelum membuka pekerjaan."
+    "busy": "Hentikan proses sebelum membuka pekerjaan.",
+    "browse": "Buka…"
   }
 }

@@ -569,6 +569,7 @@
     "saveFailed": "无法保存任务。{{error}}",
     "openFailed": "无法打开任务。{{error}}",
     "nothingToSave": "保存任务前请先添加零件。",
-    "busy": "打开任务前请先停止运行。"
+    "busy": "打开任务前请先停止运行。",
+    "browse": "打开…"
   }
 }

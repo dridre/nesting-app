@@ -569,6 +569,7 @@
     "saveFailed": "Could not save the job. {{error}}",
     "openFailed": "Could not open the job. {{error}}",
     "nothingToSave": "Add parts before saving a job.",
-    "busy": "Stop the run before opening a job."
+    "busy": "Stop the run before opening a job.",
+    "browse": "Open…"
   }
 }
