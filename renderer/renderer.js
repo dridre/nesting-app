@@ -502,6 +502,7 @@ const jobFilesApi = window.NestJobFiles.createJobFiles({
   state,
   snapshotJobState,
   getSettings: () => state.settings,
+  getCutouts: () => dxfServiceApi.getPreparedCutouts(),
   showMessage(tone, text) {
     setNestStatsTone(tone);
     dom.nestStats.textContent = text;
@@ -528,6 +529,8 @@ const jobFilesApi = window.NestJobFiles.createJobFiles({
     exportServiceApi.syncExportButton();
     canvasViewApi.showNestResult(0);
     schedulePersistJobState();
+    // Saved hole fills first: preparation then skips every hole it already has.
+    dxfServiceApi.setPreparedCutouts(job.cutouts);
     window.dispatchEvent(new CustomEvent('nest-cutout-input-changed'));
   },
 });

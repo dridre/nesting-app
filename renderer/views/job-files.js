@@ -4,7 +4,7 @@
 // The file format lives in shared/job-file.js; applying an opened job to the
 // app is the caller's (renderer.js), since it touches every pane.
 (function defineJobFiles(globalScope) {
-  function createJobFiles({ state, snapshotJobState, getSettings, applyJob, showMessage }) {
+  function createJobFiles({ state, snapshotJobState, getSettings, getCutouts = () => [], applyJob, showMessage }) {
     const t = (...args) => globalScope.NestI18n.t(...args);
     let jobName = null;
 
@@ -15,7 +15,7 @@
       }
       const { createJobDocument } = globalScope.NestJobFile;
       const result = await window.electronAPI.saveJobFile({
-        document: createJobDocument(snapshotJobState(true), getSettings()),
+        document: createJobDocument(snapshotJobState(true), getSettings(), getCutouts()),
         defaultName: jobName || String(state.files[0].name || '').replace(/\.dxf$/i, ''),
       });
       if (result?.success) {

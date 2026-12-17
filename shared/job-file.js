@@ -24,7 +24,9 @@
       .map(key => [key, settings[key]]));
   }
 
-  function createJobDocument({ files = [], sheets = [] }, settings) {
+  // cutouts: prepared hole fills as [request key, result] pairs, so an
+  // opened job doesn't prepare its holes again.
+  function createJobDocument({ files = [], sheets = [] }, settings, cutouts = []) {
     return {
       ...FORMAT,
       savedAt: new Date().toISOString(),
@@ -34,6 +36,7 @@
         sheets,
       },
       settings: pickSettings(settings),
+      cutouts,
     };
   }
 
@@ -73,6 +76,11 @@
         material: text(sheet.material, 255),
       })),
       settings: pickSettings(doc.settings && typeof doc.settings === 'object' ? doc.settings : {}),
+      // Shape only; each fill is checked geometrically before use (main/ipc/job-files.js).
+      cutouts: (Array.isArray(doc.cutouts) ? doc.cutouts : []).slice(0, 64).filter(entry => Array.isArray(entry)
+        && typeof entry[0] === 'string' && entry[0].length <= 1024 * 1024
+        && Array.isArray(entry[1]?.placements))
+        .map(([key, result]) => [key, { placements: result.placements }]),
     };
   }
 

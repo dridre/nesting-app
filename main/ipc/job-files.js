@@ -5,6 +5,20 @@ const fs = require('fs');
 const path = require('path');
 const { t } = require('../i18n');
 const { EXTENSION, MAX_BYTES, readJobDocument } = require('../../shared/job-file');
+const { validate: validateCutout } = require('../utils/cutout-validate');
+
+// Saved hole fills are used only if they still pass the checks a fresh
+// native result gets: an edited file can't slip in overlapping parts.
+function checkedCutouts(entries) {
+  return entries.filter(([key, result]) => {
+    try {
+      validateCutout(JSON.parse(key), result);
+      return true;
+    } catch {
+      return false;
+    }
+  });
+}
 
 // Save and open nesting jobs (.knest); see shared/job-file.js for the format.
 function registerJobFilesIpc({ getMainWindow }) {
@@ -40,6 +54,7 @@ function registerJobFilesIpc({ getMainWindow }) {
       const stat = await fs.promises.stat(filePath);
       if (!stat.isFile() || stat.size > MAX_BYTES) throw new Error('Job file is too large');
       const job = readJobDocument(JSON.parse(await fs.promises.readFile(filePath, 'utf-8')));
+      job.cutouts = checkedCutouts(job.cutouts);
       return { success: true, job, name: path.basename(filePath, `.${EXTENSION}`) };
     } catch (error) {
       return { success: false, error: error.message };
