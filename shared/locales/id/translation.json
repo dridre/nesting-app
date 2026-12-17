@@ -232,7 +232,24 @@
     "pierceThinMetal": "Logam tipis, hingga 3 mm (0,5 dtk)",
     "pierceMetal": "Logam 3–6 mm (1 dtk)",
     "pierceThickMetal": "Logam tebal, di atas 6 mm (2 dtk)",
-    "pierceCustom": "Kustom…"
+    "pierceCustom": "Kustom…",
+    "laser": "Laser",
+    "laserHint": "Kerf dan tab berlaku untuk ekspor SVG laser dan G-code.",
+    "kerfWidth": "Lebar potong (kerf)",
+    "kerfWidthHelp": "Bahan yang dihilangkan sinar. Kontur luar bergeser keluar dan lubang ke dalam setengahnya, agar part tetap sesuai ukuran. 0 mematikannya.",
+    "tabCount": "Tab per part",
+    "tabCountHelp": "Bagian pendek tak terpotong pada kontur part yang menahannya di lembar sampai Anda melepasnya. 0 mematikannya.",
+    "tabsUnit": "tab",
+    "tabWidth": "Lebar tab",
+    "cutPower": "Daya potong",
+    "cutPowerHelp": "Daya laser saat memotong, pada kecepatan potong di Waktu & biaya potong.",
+    "laserPasses": "Lintasan",
+    "laserPassesHelp": "Berapa kali setiap kontur dipotong. Bahan tebal mungkin perlu lebih dari satu.",
+    "passesUnit": "lintasan",
+    "engraveSpeed": "Kecepatan grafir",
+    "engravePower": "Daya grafir",
+    "laserMaxPower": "Nilai S maksimum",
+    "laserMaxPowerHelp": "Nilai S yang berarti daya penuh pada kontroler: pengaturan GRBL $30, default 1000."
   },
   "sheet": {
     "add": "Tambah lembar",
@@ -354,7 +371,8 @@
     "tooSmallToEngrave_other": "{{count}} komponen terlalu kecil untuk diukir",
     "error": "Kesalahan: {{message}}",
     "cutTime": "Waktu potong",
-    "cutCost": "Biaya potong"
+    "cutCost": "Biaya potong",
+    "noCutSpeed": "Atur kecepatan potong (Pengaturan › Waktu & biaya potong) untuk mengekspor G-code."
   },
   "preview": {
     "close": "Tutup pratinjau DXF",

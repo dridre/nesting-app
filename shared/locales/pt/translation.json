@@ -234,7 +234,24 @@
     "pierceThinMetal": "Metal fino, até 3 mm (0,5 s)",
     "pierceMetal": "Metal de 3 a 6 mm (1 s)",
     "pierceThickMetal": "Metal grosso, acima de 6 mm (2 s)",
-    "pierceCustom": "Personalizado…"
+    "pierceCustom": "Personalizado…",
+    "laser": "Laser",
+    "laserHint": "Kerf e pontes aplicam-se às exportações SVG laser e G-code.",
+    "kerfWidth": "Largura de corte (kerf)",
+    "kerfWidthHelp": "Material removido pelo feixe. Contornos externos deslocam-se para fora e furos para dentro pela metade, para as peças manterem a medida. 0 desativa.",
+    "tabCount": "Pontes por peça",
+    "tabCountHelp": "Pequenos trechos sem corte no contorno de cada peça que a mantêm presa à chapa até você soltá-la. 0 desativa.",
+    "tabsUnit": "pontes",
+    "tabWidth": "Largura da ponte",
+    "cutPower": "Potência de corte",
+    "cutPowerHelp": "Potência do laser ao cortar, na velocidade definida em Tempo e custo de corte.",
+    "laserPasses": "Passadas",
+    "laserPassesHelp": "Quantas vezes cada contorno é cortado. Material grosso pode precisar de mais de uma.",
+    "passesUnit": "passadas",
+    "engraveSpeed": "Velocidade de gravação",
+    "engravePower": "Potência de gravação",
+    "laserMaxPower": "Valor S máximo",
+    "laserMaxPowerHelp": "O valor S que significa potência máxima no seu controlador: configuração GRBL $30, 1000 por padrão."
   },
   "sheet": {
     "add": "Adicionar folha",
@@ -364,7 +381,8 @@
     "tooSmallToEngrave_other": "{{count}} peças pequenas demais para gravar",
     "tooSmallToEngrave_many": "{{count}} peças pequenas demais para gravar",
     "cutTime": "Tempo de corte",
-    "cutCost": "Custo de corte"
+    "cutCost": "Custo de corte",
+    "noCutSpeed": "Defina a velocidade de corte (Configurações › Tempo e custo de corte) para exportar G-code."
   },
   "preview": {
     "close": "Fechar pré-visualização DXF",

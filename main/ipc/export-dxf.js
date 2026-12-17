@@ -5,7 +5,9 @@ const { normalizeSettings } = require('../../shared/settings');
 const { sheetCutLength, sheetPierceCount } = require('../utils/cut-length');
 const { removeSharedEdges: removeDuplicateSharedEdges } = require('../utils/dxf-shared-edges');
 const { expandPlacements } = require('../../shared/cutout-packages');
-const { dxfToSvg } = require('../utils/dxf-to-svg');
+const { dxfToSvg, svgFromPaths, orderForLaser } = require('../utils/dxf-to-svg');
+const { laserPaths } = require('../utils/laser-paths');
+const { gcodeFromPaths } = require('../utils/gcode');
 const {
   layoutEngravingLabel,
   DEFAULT_LAYOUT: ENGRAVING_LAYOUT_DEFAULTS,
@@ -66,6 +68,8 @@ function processSheets({
     exportFormat = 'dxf',
     svgStyle = 'laser',
     svgStartCorner = 'top-left',
+    // Kerf, tabs and G-code power/speed (laser-paths.js, gcode.js).
+    laser = {},
   }, estimateOnly) {
     try {
       if (!estimateOnly) fs.mkdirSync(outputDir, { recursive: true });
@@ -87,7 +91,13 @@ function processSheets({
       if (typeof joinConnectedLinework === 'boolean') exportSettings.joinConnectedLinework = joinConnectedLinework;
       if (typeof removeSharedEdges === 'boolean') exportSettings.removeSharedEdges = removeSharedEdges;
       // Laser SVGs cut each connected outline as one continuous path.
-      if (exportFormat === 'svg' && svgStyle === 'laser') exportSettings.joinConnectedLinework = true;
+      if ((exportFormat === 'svg' && svgStyle === 'laser') || exportFormat === 'gcode') exportSettings.joinConnectedLinework = true;
+      const kerf = Math.max(0, Number(laser.kerfWidth) || 0);
+      const tabCount = Math.max(0, Math.trunc(Number(laser.tabCount) || 0));
+      const tabWidth = Math.max(0, Number(laser.tabWidth) || 0);
+      if (!estimateOnly && exportFormat === 'gcode' && !(Number(laser.cutSpeed) > 0)) {
+        throw Object.assign(new Error('Set the cutting speed in Settings to export G-code'), { code: 'NO_CUT_SPEED' });
+      }
 
       const RAD = Math.PI / 180;
       const DEG = 180 / Math.PI;
@@ -1587,16 +1597,34 @@ function processSheets({
         );
         const fileBase = exportSheetFileBase(strip, exportIndex);
         const asSvg = exportFormat === 'svg';
-        const outPath = path.join(outputDir, `${fileBase}.${asSvg ? 'svg' : 'dxf'}`);
+        const asGcode = exportFormat === 'gcode';
+        const outPath = path.join(outputDir, `${fileBase}.${asGcode ? 'nc' : asSvg ? 'svg' : 'dxf'}`);
         const debugPath = path.join(outputDir, `${fileBase}.debug.json`);
-        // The sheet frame keeps SVG coordinates aligned with the sheet origin.
-        const bbox = asSvg && (sheetFrame || computeSheetBbox(sheetEntities) || { minX: 0, minY: 0, maxX: 0, maxY: 0 });
-        overwriteTextFile(outPath, asSvg ? dxfToSvg(dxf, bbox, {
-          style: svgStyle,
-          startCorner: svgStartCorner,
-          engravingLayers: engravings.map(engraving => engraving.engravingLayer).filter(Boolean),
-          sheetLayer: SHEET_BOUNDARY_LAYER.name,
-        }) : dxf);
+        // The sheet frame keeps SVG and G-code coordinates aligned with the sheet origin.
+        const bbox = (asSvg || asGcode) && (sheetFrame || computeSheetBbox(sheetEntities) || { minX: 0, minY: 0, maxX: 0, maxY: 0 });
+        const engravingLayers = engravings.map(engraving => engraving.engravingLayer).filter(Boolean);
+        const pathOptions = {
+          engravingLayers, sheetLayer: SHEET_BOUNDARY_LAYER.name, startCorner: svgStartCorner, bbox,
+          kerf, tabCount, tabWidth, orderForLaser,
+        };
+        let output = dxf;
+        if (asGcode) {
+          output = gcodeFromPaths(laserPaths(dxf, pathOptions), {
+            bbox, name: fileBase, cutSpeed: Number(laser.cutSpeed), cutPower: Number(laser.cutPower),
+            engraveSpeed: Number(laser.engraveSpeed), engravePower: Number(laser.engravePower),
+            passes: Math.max(1, Math.trunc(Number(laser.passes) || 1)), maxPower: Number(laser.maxPower) || 1000,
+          });
+        } else if (asSvg && svgStyle === 'laser' && (kerf > 0 || (tabCount > 0 && tabWidth > 0))) {
+          output = svgFromPaths(laserPaths(dxf, pathOptions), bbox);
+        } else if (asSvg) {
+          output = dxfToSvg(dxf, bbox, {
+            style: svgStyle,
+            startCorner: svgStartCorner,
+            engravingLayers,
+            sheetLayer: SHEET_BOUNDARY_LAYER.name,
+          });
+        }
+        overwriteTextFile(outPath, output);
         if (exportSettings.exportDebug) {
           overwriteTextFile(debugPath, JSON.stringify({
             strip_index: strip.index,

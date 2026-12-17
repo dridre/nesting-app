@@ -232,7 +232,24 @@
     "pierceThinMetal": "İnce metal, 3 mm’ye kadar (0,5 sn)",
     "pierceMetal": "Metal 3–6 mm (1 sn)",
     "pierceThickMetal": "Kalın metal, 6 mm üzeri (2 sn)",
-    "pierceCustom": "Özel…"
+    "pierceCustom": "Özel…",
+    "laser": "Lazer",
+    "laserHint": "Kesim genişliği ve köprüler lazer SVG ve G-code dışa aktarımlarına uygulanır.",
+    "kerfWidth": "Kesim genişliği (kerf)",
+    "kerfWidthHelp": "Işının kaldırdığı malzeme. Dış konturlar dışa, delikler içe yarısı kadar kaydırılır; parçalar çizim ölçüsünde kalır. 0 kapatır.",
+    "tabCount": "Parça başına köprü",
+    "tabCountHelp": "Parça konturunda, siz koparana kadar parçayı sacda tutan kısa kesilmemiş bölümler. 0 kapatır.",
+    "tabsUnit": "köprü",
+    "tabWidth": "Köprü genişliği",
+    "cutPower": "Kesim gücü",
+    "cutPowerHelp": "Kesim sırasında lazer gücü; Kesim süresi ve maliyeti bölümündeki hızda.",
+    "laserPasses": "Geçişler",
+    "laserPassesHelp": "Her konturun kaç kez kesileceği. Kalın malzeme birden fazla gerektirebilir.",
+    "passesUnit": "geçiş",
+    "engraveSpeed": "Gravür hızı",
+    "engravePower": "Gravür gücü",
+    "laserMaxPower": "Maksimum S değeri",
+    "laserMaxPowerHelp": "Denetleyicinizde tam gücü ifade eden S değeri: GRBL ayarı $30, varsayılan 1000."
   },
   "sheet": {
     "add": "Levha Ekle",
@@ -354,7 +371,8 @@
     "tooSmallToEngrave_other": "{{count}} parça kazımak için çok küçük",
     "error": "Hata: {{message}}",
     "cutTime": "Kesim süresi",
-    "cutCost": "Kesim maliyeti"
+    "cutCost": "Kesim maliyeti",
+    "noCutSpeed": "G-code dışa aktarmak için kesim hızını ayarlayın (Ayarlar › Kesim süresi ve maliyeti)."
   },
   "preview": {
     "close": "DXF önizlemesini kapat",

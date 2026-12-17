@@ -232,7 +232,24 @@
     "pierceThinMetal": "薄い金属 3 mm まで (0.5 秒)",
     "pierceMetal": "金属 3–6 mm (1 秒)",
     "pierceThickMetal": "厚い金属 6 mm 超 (2 秒)",
-    "pierceCustom": "カスタム…"
+    "pierceCustom": "カスタム…",
+    "laser": "レーザー",
+    "laserHint": "カーフとタブはレーザーSVGとG-codeの書き出しに適用されます。",
+    "kerfWidth": "カーフ幅",
+    "kerfWidthHelp": "ビームが取り除く幅。外形は外側へ、穴は内側へその半分ずらし、部品を図面寸法に保ちます。0 でオフ。",
+    "tabCount": "部品あたりのタブ数",
+    "tabCountHelp": "部品を外すまで板に保持する、輪郭上の短い未切断部分。0 でオフ。",
+    "tabsUnit": "個",
+    "tabWidth": "タブ幅",
+    "cutPower": "切断出力",
+    "cutPowerHelp": "切断時のレーザー出力。切断速度は「切断時間とコスト」の値です。",
+    "laserPasses": "パス数",
+    "laserPassesHelp": "各輪郭を何回切断するか。厚い材料では複数回必要な場合があります。",
+    "passesUnit": "回",
+    "engraveSpeed": "彫刻速度",
+    "engravePower": "彫刻出力",
+    "laserMaxPower": "最大 S 値",
+    "laserMaxPowerHelp": "コントローラーで最大出力を表す S 値: GRBL 設定 $30、既定は 1000。"
   },
   "sheet": {
     "add": "シートを追加",
@@ -354,7 +371,8 @@
     "tooSmallToEngrave_other": "{{count}} 個の部品は小さすぎて刻印できません",
     "error": "エラー: {{message}}",
     "cutTime": "切断時間",
-    "cutCost": "切断コスト"
+    "cutCost": "切断コスト",
+    "noCutSpeed": "G-code を書き出すには切断速度を設定してください (設定 › 切断時間とコスト)。"
   },
   "preview": {
     "close": "DXF プレビューを閉じる",

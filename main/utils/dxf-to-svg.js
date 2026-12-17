@@ -120,4 +120,19 @@ ${body}
 `;
 }
 
-module.exports = { dxfToSvg, polylinePath, orderForLaser };
+// Laser SVG from laser-paths.js output (kerf-compensated, tabbed, ordered):
+// straight segments only, in the given order.
+function svgFromPaths(paths, bbox) {
+  const width = Math.max(0, bbox.maxX - bbox.minX), height = Math.max(0, bbox.maxY - bbox.minY);
+  const body = paths.map(({ kind, points, closed }) => {
+    const d = points.map(([x, y], i) => `${i ? 'L' : 'M'}${f(x - bbox.minX)},${f(bbox.maxY - y)}`).join(' ') + (closed ? ' Z' : '');
+    return `<path d="${d}" stroke="${LASER_COLORS[kind]}" stroke-width="0.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${width}mm" height="${height}mm" viewBox="0 0 ${width} ${height}">
+${body}
+</svg>
+`;
+}
+
+module.exports = { dxfToSvg, svgFromPaths, polylinePath, orderForLaser };

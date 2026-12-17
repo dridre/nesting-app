@@ -232,7 +232,24 @@
     "pierceThinMetal": "Dünnes Metall, bis 3 mm (0,5 s)",
     "pierceMetal": "Metall 3–6 mm (1 s)",
     "pierceThickMetal": "Dickes Metall, über 6 mm (2 s)",
-    "pierceCustom": "Benutzerdefiniert…"
+    "pierceCustom": "Benutzerdefiniert…",
+    "laser": "Laser",
+    "laserHint": "Schnittbreite und Haltestege gelten für Laser-SVG- und G-Code-Exporte.",
+    "kerfWidth": "Schnittbreite (Kerf)",
+    "kerfWidthHelp": "Vom Strahl abgetragenes Material. Außenkonturen wandern um die Hälfte nach außen, Löcher nach innen, damit Teile maßhaltig bleiben. 0 schaltet es aus.",
+    "tabCount": "Haltestege pro Teil",
+    "tabCountHelp": "Kurze ungeschnittene Stellen an jeder Teilkontur, die das Teil in der Tafel halten, bis Sie es heraustrennen. 0 schaltet sie aus.",
+    "tabsUnit": "Stege",
+    "tabWidth": "Stegbreite",
+    "cutPower": "Schneidleistung",
+    "cutPowerHelp": "Laserleistung beim Schneiden, bei der Schneidgeschwindigkeit aus Schneidzeit & Kosten.",
+    "laserPasses": "Durchgänge",
+    "laserPassesHelp": "Wie oft jede Kontur geschnitten wird. Dickes Material braucht eventuell mehrere.",
+    "passesUnit": "Durchgänge",
+    "engraveSpeed": "Graviergeschwindigkeit",
+    "engravePower": "Gravierleistung",
+    "laserMaxPower": "Maximaler S-Wert",
+    "laserMaxPowerHelp": "Der S-Wert für volle Leistung an Ihrer Steuerung: GRBL-Einstellung $30, standardmäßig 1000."
   },
   "sheet": {
     "add": "Tafel hinzufügen",
@@ -354,7 +371,8 @@
     "tooSmallToEngrave_other": "{{count}} Teile zu klein zum Gravieren",
     "error": "Fehler: {{message}}",
     "cutTime": "Schneidzeit",
-    "cutCost": "Schneidkosten"
+    "cutCost": "Schneidkosten",
+    "noCutSpeed": "Legen Sie die Schneidgeschwindigkeit fest (Einstellungen › Schneidzeit & Kosten), um G-Code zu exportieren."
   },
   "preview": {
     "close": "DXF-Vorschau schließen",

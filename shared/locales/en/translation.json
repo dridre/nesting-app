@@ -232,7 +232,24 @@
     "pierceThinMetal": "Thin metal, up to 3 mm (0.5 s)",
     "pierceMetal": "Metal 3–6 mm (1 s)",
     "pierceThickMetal": "Thick metal, over 6 mm (2 s)",
-    "pierceCustom": "Custom…"
+    "pierceCustom": "Custom…",
+    "laser": "Laser",
+    "laserHint": "Kerf and tabs apply to laser SVG and G-code exports.",
+    "kerfWidth": "Kerf width",
+    "kerfWidthHelp": "Width of material the beam removes. Outer contours move out and holes move in by half of it, so parts keep their drawn size. 0 turns it off.",
+    "tabCount": "Tabs per part",
+    "tabCountHelp": "Short uncut gaps on each part outline that keep it held in the sheet until you snap it out. 0 turns them off.",
+    "tabsUnit": "tabs",
+    "tabWidth": "Tab width",
+    "cutPower": "Cutting power",
+    "cutPowerHelp": "Laser power while cutting, at the cutting speed set in Cut time & cost.",
+    "laserPasses": "Passes",
+    "laserPassesHelp": "How many times each outline is cut. Thick material may need more than one.",
+    "passesUnit": "passes",
+    "engraveSpeed": "Engraving speed",
+    "engravePower": "Engraving power",
+    "laserMaxPower": "Maximum S value",
+    "laserMaxPowerHelp": "The S value that means full power on your controller: GRBL setting $30, 1000 by default."
   },
   "sheet": {
     "add": "Add Sheet",
@@ -354,7 +371,8 @@
     "tooSmallToEngrave_other": "{{count}} parts too small to engrave",
     "error": "Error: {{message}}",
     "cutTime": "Cut time",
-    "cutCost": "Cut cost"
+    "cutCost": "Cut cost",
+    "noCutSpeed": "Set the cutting speed (Settings › Cut time & cost) to export G-code."
   },
   "preview": {
     "close": "Close DXF preview",

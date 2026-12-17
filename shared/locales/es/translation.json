@@ -234,7 +234,24 @@
     "pierceThinMetal": "Metal fino, hasta 3 mm (0,5 s)",
     "pierceMetal": "Metal de 3 a 6 mm (1 s)",
     "pierceThickMetal": "Metal grueso, más de 6 mm (2 s)",
-    "pierceCustom": "Personalizado…"
+    "pierceCustom": "Personalizado…",
+    "laser": "Láser",
+    "laserHint": "El ancho de corte y los puentes se aplican al exportar SVG láser y G-code.",
+    "kerfWidth": "Ancho de corte (kerf)",
+    "kerfWidthHelp": "Material que se come el haz. Los contornos exteriores se desplazan hacia fuera y los agujeros hacia dentro la mitad de este ancho, para que las piezas salgan a su medida. 0 lo desactiva.",
+    "tabCount": "Puentes por pieza",
+    "tabCountHelp": "Pequeños tramos sin cortar en el contorno de cada pieza que la mantienen sujeta a la chapa hasta que la sueltas. 0 los desactiva.",
+    "tabsUnit": "puentes",
+    "tabWidth": "Ancho del puente",
+    "cutPower": "Potencia de corte",
+    "cutPowerHelp": "Potencia del láser al cortar, a la velocidad de corte de Tiempo y coste de corte.",
+    "laserPasses": "Pasadas",
+    "laserPassesHelp": "Cuántas veces se corta cada contorno. Un material grueso puede necesitar más de una.",
+    "passesUnit": "pasadas",
+    "engraveSpeed": "Velocidad de grabado",
+    "engravePower": "Potencia de grabado",
+    "laserMaxPower": "Valor S máximo",
+    "laserMaxPowerHelp": "El valor S que significa potencia máxima en tu controlador: ajuste $30 de GRBL, 1000 por defecto."
   },
   "sheet": {
     "add": "Añadir hoja",
@@ -364,7 +381,8 @@
     "tooSmallToEngrave_other": "{{count}} piezas demasiado pequeñas para grabar",
     "tooSmallToEngrave_many": "{{count}} piezas demasiado pequeñas para grabar",
     "cutTime": "Tiempo de corte",
-    "cutCost": "Coste de corte"
+    "cutCost": "Coste de corte",
+    "noCutSpeed": "Pon la velocidad de corte (Configuración › Tiempo y coste de corte) para exportar G-code."
   },
   "preview": {
     "close": "Cerrar vista previa DXF",

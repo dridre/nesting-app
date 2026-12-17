@@ -440,6 +440,7 @@
           <select data-setting-key="exportFormat">
             <option value="dxf">DXF</option>
             <option value="svg">SVG</option>
+            <option value="gcode">G-code (GRBL)</option>
           </select>
         </div>
         <div class="setting-row" data-svg-only>
@@ -449,7 +450,7 @@
             <option value="layers" data-i18n="settings.svgStyleLayers">Layer colors</option>
           </select>
         </div>
-        <div class="setting-row" data-svg-only>
+        <div class="setting-row" data-laser-order>
           <label title="The laser path starts at this sheet corner and moves to the nearest next path." data-i18n="settings.svgStartCorner" data-i18n-title="settings.svgStartCornerHelp">Start from</label>
           <select data-setting-key="svgStartCorner">
             <option value="top-left" data-i18n="settings.cornerTopLeft">Top left</option>
@@ -513,6 +514,66 @@
         </div>
       </div>
 
+      <div class="settings-section">
+        <div class="settings-section-title" data-i18n="settings.laser">Laser</div>
+        <div class="setting-hint" id="laserSettingsHint" data-i18n="settings.laserHint">Kerf and tabs apply to laser SVG and G-code exports.</div>
+        <div class="setting-row">
+          <label title="Width of material the beam removes. Outer contours move out and holes move in by half of it, so parts keep their drawn size. 0 turns it off." data-i18n-title="settings.kerfWidthHelp" data-i18n="settings.kerfWidth">Kerf width</label>
+          <div class="input-with-unit">
+            <input type="number" value="0" min="0" step="0.05" data-setting-key="kerfWidth" />
+            <span class="unit" data-length-unit>mm</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label title="Short uncut gaps on each part outline that keep it held in the sheet until you snap it out. 0 turns them off." data-i18n-title="settings.tabCountHelp" data-i18n="settings.tabCount">Tabs per part</label>
+          <div class="input-with-unit">
+            <input type="number" value="0" min="0" max="8" step="1" data-setting-key="tabCount" />
+            <span class="unit" data-i18n="settings.tabsUnit">tabs</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label data-i18n="settings.tabWidth">Tab width</label>
+          <div class="input-with-unit">
+            <input type="number" value="1" min="0" step="0.5" data-setting-key="tabWidth" />
+            <span class="unit" data-length-unit>mm</span>
+          </div>
+        </div>
+        <div class="setting-row" data-gcode-only>
+          <label title="Laser power while cutting, at the cutting speed set in Cut time and cost." data-i18n-title="settings.cutPowerHelp" data-i18n="settings.cutPower">Cutting power</label>
+          <div class="input-with-unit">
+            <input type="number" value="100" min="0" max="100" step="5" data-setting-key="cutPower" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="setting-row" data-gcode-only>
+          <label title="How many times each outline is cut. Thick material may need more than one." data-i18n-title="settings.laserPassesHelp" data-i18n="settings.laserPasses">Passes</label>
+          <div class="input-with-unit">
+            <input type="number" value="1" min="1" max="20" step="1" data-setting-key="laserPasses" />
+            <span class="unit" data-i18n="settings.passesUnit">passes</span>
+          </div>
+        </div>
+        <div class="setting-row" data-gcode-only>
+          <label data-i18n="settings.engraveSpeed">Engraving speed</label>
+          <div class="input-with-unit">
+            <input type="number" value="3000" min="0" step="100" data-setting-key="engraveSpeed" />
+            <span class="unit"><span data-length-unit>mm</span>/min</span>
+          </div>
+        </div>
+        <div class="setting-row" data-gcode-only>
+          <label data-i18n="settings.engravePower">Engraving power</label>
+          <div class="input-with-unit">
+            <input type="number" value="20" min="0" max="100" step="5" data-setting-key="engravePower" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="setting-row" data-gcode-only>
+          <label title="The S value that means full power on your controller: GRBL setting $30, 1000 by default." data-i18n-title="settings.laserMaxPowerHelp" data-i18n="settings.laserMaxPower">Maximum S value</label>
+          <div class="input-with-unit">
+            <input type="number" value="1000" min="1" step="1" data-setting-key="laserMaxPower" />
+            <span class="unit">S</span>
+          </div>
+        </div>
+      </div>
       <div class="settings-section">
         <div class="settings-section-title" data-i18n="settings.privacy">Privacy</div>
         <div class="setting-row">

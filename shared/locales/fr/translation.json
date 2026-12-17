@@ -234,7 +234,24 @@
     "pierceThinMetal": "Métal fin, jusqu’à 3 mm (0,5 s)",
     "pierceMetal": "Métal 3–6 mm (1 s)",
     "pierceThickMetal": "Métal épais, plus de 6 mm (2 s)",
-    "pierceCustom": "Personnalisé…"
+    "pierceCustom": "Personnalisé…",
+    "laser": "Laser",
+    "laserHint": "La saignée et les attaches s’appliquent aux exports SVG laser et G-code.",
+    "kerfWidth": "Largeur de saignée",
+    "kerfWidthHelp": "Matière retirée par le faisceau. Les contours extérieurs s’écartent et les trous se resserrent de la moitié, pour que les pièces gardent leur cote. 0 la désactive.",
+    "tabCount": "Attaches par pièce",
+    "tabCountHelp": "Courts tronçons non coupés sur le contour de chaque pièce qui la retiennent dans la tôle jusqu’à ce que vous la détachiez. 0 les désactive.",
+    "tabsUnit": "attaches",
+    "tabWidth": "Largeur d’attache",
+    "cutPower": "Puissance de découpe",
+    "cutPowerHelp": "Puissance du laser en découpe, à la vitesse définie dans Temps et coût de découpe.",
+    "laserPasses": "Passes",
+    "laserPassesHelp": "Nombre de fois que chaque contour est découpé. Une matière épaisse peut en demander plusieurs.",
+    "passesUnit": "passes",
+    "engraveSpeed": "Vitesse de gravure",
+    "engravePower": "Puissance de gravure",
+    "laserMaxPower": "Valeur S maximale",
+    "laserMaxPowerHelp": "La valeur S qui correspond à la pleine puissance sur votre contrôleur : réglage GRBL $30, 1000 par défaut."
   },
   "sheet": {
     "add": "Ajouter une tôle",
@@ -364,7 +381,8 @@
     "tooSmallToEngrave_other": "{{count}} pièces trop petites pour la gravure",
     "tooSmallToEngrave_many": "{{count}} pièces trop petites pour la gravure",
     "cutTime": "Temps de découpe",
-    "cutCost": "Coût de découpe"
+    "cutCost": "Coût de découpe",
+    "noCutSpeed": "Définissez la vitesse de découpe (Paramètres › Temps et coût de découpe) pour exporter le G-code."
   },
   "preview": {
     "close": "Fermer l'aperçu DXF",

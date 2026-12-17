@@ -11,7 +11,7 @@
     } = globalScope.NestUnits;
     const settingsFields = dom.settingsFields;
     // cutSpeed is mm/min, so it converts like a length (in/min in imperial).
-    const lengthSettingKeys = new Set(['partSpacing', 'sheetMargin', 'cutSpeed']);
+    const lengthSettingKeys = new Set(['partSpacing', 'sheetMargin', 'cutSpeed', 'kerfWidth', 'tabWidth', 'engraveSpeed']);
     const measurementSystemField = settingsFields.find(field => field.dataset.settingKey === 'measurementSystem');
     const pierceTimeField = settingsFields.find(field => field.dataset.settingKey === 'pierceTime');
     const pierceTimePreset = document.getElementById('pierceTimePreset');
@@ -111,7 +111,8 @@
         node.textContent = label;
       });
       settingsFields.forEach(field => {
-        if (!lengthSettingKeys.has(field.dataset.settingKey) || field.dataset.settingKey === 'cutSpeed') return;
+        // Only the spacing fields share this step; the others keep their own.
+        if (!['partSpacing', 'sheetMargin'].includes(field.dataset.settingKey)) return;
         field.step = dialogUnitSystem === 'imperial' ? '0.001' : '0.5';
         // Inches are typed to 0.001 but stepped by 0.01 with − / +.
         field.dataset.stepperStep = dialogUnitSystem === 'imperial' ? '0.01' : '';
@@ -164,8 +165,12 @@
     // without changing its saved value, which still applies to DXF.
     function updateSvgRows() {
       const svg = exportFormatField?.value === 'svg';
-      document.querySelectorAll('[data-svg-only]').forEach(row => { row.style.display = svg ? '' : 'none'; });
-      const laser = svg && svgStyleField?.value === 'laser';
+      const gcode = exportFormatField?.value === 'gcode';
+      const show = (selector, visible) => document.querySelectorAll(selector).forEach(row => { row.style.display = visible ? '' : 'none'; });
+      show('[data-svg-only]', svg);
+      show('[data-gcode-only]', gcode);
+      show('[data-laser-order]', svg || gcode);
+      const laser = (svg && svgStyleField?.value === 'laser') || gcode;
       if (joinLineworkField) joinLineworkField.disabled = laser;
       const hint = document.getElementById('joinLineworkLaserHint');
       if (hint) hint.hidden = !laser;

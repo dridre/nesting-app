@@ -190,6 +190,24 @@ function inspect(text) {
     const lineDxf = await write([{ type: 'LINE', layer: '0', start: { x: 0, y: 0 }, end: { x: 5, y: 0 } }]);
     const layerSvg = svgModule.dxfToSvg(lineDxf, { minX: 0, minY: 0, maxX: 10, maxY: 10 }, { style: 'layers' });
     assert.match(layerSvg, /stroke="#000000"/, 'layer colors keep DXF color 7 visible as black');
+    const gcodeRequest = { outputDir: dir, inputPath, exportFormat: 'gcode',
+      exportItems: { 0: { polygon, entities: [
+        { type: 'CIRCLE', layer: '0', center: { x: 20, y: 20 }, radius: 5 },
+        { type: 'LWPOLYLINE', layer: '0', shape: true, vertices: [{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 100 }] },
+      ] } }, joinConnectedLinework: false, removeSharedEdges: false, includeSheetOutline: true,
+      strips: [{ index: 1, json_path: jsonPath, sheet_width: 1000, strip_height: 1000 }] };
+    const noSpeed = await exportDxf(null, { ...gcodeRequest, laser: {} });
+    assert.equal(noSpeed.success, false);
+    assert.equal(noSpeed.errorCode, 'NO_CUT_SPEED', 'G-code needs a cutting speed');
+    const gcodeResult = await exportDxf(null, { ...gcodeRequest, laser: { cutSpeed: 600, cutPower: 50, kerfWidth: 0.2, tabCount: 2, tabWidth: 1 } });
+    assert.equal(gcodeResult.success, true, gcodeResult.error);
+    const gcode = fs.readFileSync(path.join(dir, '01_sheet_1000x1000.nc'), 'utf8');
+    assert.match(gcode, /^; 01_sheet_1000x1000 - Kenzap Nesting/);
+    assert.match(gcode, /M4 S500\nG1 X[\d.]+ Y[\d.]+ F600/, 'half power at the set speed');
+    assert.ok(!/X1000/.test(gcode), 'the sheet outline is never cut');
+    // The circle (a hole) first, then the outline in three pieces around its two tabs.
+    assert.equal(gcode.split('\n').filter(line => line.startsWith('M4')).length, 4);
+    assert.ok(/X-0\.1 Y-0\.1|X-0\.1 Y/.test(gcode) || gcode.includes('X100.1'), 'outline grown by half the kerf');
     console.log('SVG export: millimetre sizing, Y flip, lines, arcs and circles, laser colors, arcs in joined paths and cut order passed.');
     console.log('DXF structure: polyline types, geometry, small/large handle counters, ownership links, and linetype records passed.');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

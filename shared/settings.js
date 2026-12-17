@@ -92,6 +92,16 @@
     exportFormat: 'dxf',
     svgStyle: 'laser',
     svgStartCorner: 'top-left',
+    // Laser output (SVG laser style and G-code): kerf compensation and
+    // holding tabs, both off at 0; G-code power, engraving and passes.
+    kerfWidth: 0,
+    tabCount: 0,
+    tabWidth: 1,
+    cutPower: 100,
+    engraveSpeed: 3000,
+    engravePower: 20,
+    laserPasses: 1,
+    laserMaxPower: 1000,
     exportDebug: false,
     joinConnectedLinework: false,
     removeSharedEdges: false,
@@ -206,7 +216,12 @@
       normalized.preferredAlignment = SETTINGS_DEFAULTS.preferredAlignment;
     }
 
-    if (!['svg', 'dxf', 'pdf'].includes(normalized.exportFormat)) {
+    for (const key of ['kerfWidth', 'tabWidth', 'engraveSpeed']) normalized[key] = Math.max(0, Number(normalized[key]) || 0);
+    normalized.tabCount = Math.min(8, Math.max(0, Math.trunc(Number(normalized.tabCount) || 0)));
+    for (const key of ['cutPower', 'engravePower']) normalized[key] = Math.min(100, Math.max(0, Number(normalized[key]) || 0));
+    normalized.laserPasses = Math.min(20, Math.max(1, Math.trunc(Number(normalized.laserPasses) || 1)));
+    normalized.laserMaxPower = Math.max(1, Math.trunc(Number(normalized.laserMaxPower) || SETTINGS_DEFAULTS.laserMaxPower));
+    if (!['svg', 'dxf', 'pdf', 'gcode'].includes(normalized.exportFormat)) {
       normalized.exportFormat = SETTINGS_DEFAULTS.exportFormat;
     }
     if (!['laser', 'layers'].includes(normalized.svgStyle)) normalized.svgStyle = SETTINGS_DEFAULTS.svgStyle;

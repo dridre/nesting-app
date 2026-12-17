@@ -236,7 +236,24 @@
     "pierceThinMetal": "Cienki metal, do 3 mm (0,5 s)",
     "pierceMetal": "Metal 3–6 mm (1 s)",
     "pierceThickMetal": "Gruby metal, ponad 6 mm (2 s)",
-    "pierceCustom": "Własny…"
+    "pierceCustom": "Własny…",
+    "laser": "Laser",
+    "laserHint": "Szerokość cięcia i mostki dotyczą eksportu SVG laser i G-code.",
+    "kerfWidth": "Szerokość cięcia (kerf)",
+    "kerfWidthHelp": "Materiał usuwany przez wiązkę. Kontury zewnętrzne przesuwają się na zewnątrz, a otwory do środka o połowę, by części miały wymiar z rysunku. 0 wyłącza.",
+    "tabCount": "Mostki na część",
+    "tabCountHelp": "Krótkie niecięte odcinki na konturze części, które trzymają ją w arkuszu, aż ją wyłamiesz. 0 wyłącza.",
+    "tabsUnit": "mostki",
+    "tabWidth": "Szerokość mostka",
+    "cutPower": "Moc cięcia",
+    "cutPowerHelp": "Moc lasera przy cięciu, przy prędkości z sekcji Czas i koszt cięcia.",
+    "laserPasses": "Przejścia",
+    "laserPassesHelp": "Ile razy ciąć każdy kontur. Gruby materiał może wymagać kilku.",
+    "passesUnit": "przejścia",
+    "engraveSpeed": "Prędkość grawerowania",
+    "engravePower": "Moc grawerowania",
+    "laserMaxPower": "Maksymalna wartość S",
+    "laserMaxPowerHelp": "Wartość S oznaczająca pełną moc w sterowniku: ustawienie GRBL $30, domyślnie 1000."
   },
   "sheet": {
     "add": "Dodaj arkusz",
@@ -374,7 +391,8 @@
     "tooSmallToEngrave_other": "{{count}} części za małe do grawerowania",
     "error": "Błąd: {{message}}",
     "cutTime": "Czas cięcia",
-    "cutCost": "Koszt cięcia"
+    "cutCost": "Koszt cięcia",
+    "noCutSpeed": "Ustaw prędkość cięcia (Ustawienia › Czas i koszt cięcia), aby eksportować G-code."
   },
   "preview": {
     "close": "Zamknij podgląd DXF",

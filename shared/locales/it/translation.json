@@ -234,7 +234,24 @@
     "pierceThinMetal": "Metallo sottile, fino a 3 mm (0,5 s)",
     "pierceMetal": "Metallo 3–6 mm (1 s)",
     "pierceThickMetal": "Metallo spesso, oltre 6 mm (2 s)",
-    "pierceCustom": "Personalizzato…"
+    "pierceCustom": "Personalizzato…",
+    "laser": "Laser",
+    "laserHint": "Kerf e ponticelli si applicano agli export SVG laser e G-code.",
+    "kerfWidth": "Larghezza di taglio (kerf)",
+    "kerfWidthHelp": "Materiale rimosso dal raggio. I contorni esterni si spostano in fuori e i fori in dentro della metà, così i pezzi mantengono la misura. 0 lo disattiva.",
+    "tabCount": "Ponticelli per pezzo",
+    "tabCountHelp": "Brevi tratti non tagliati sul contorno di ogni pezzo che lo tengono nella lastra finché non lo stacchi. 0 li disattiva.",
+    "tabsUnit": "ponticelli",
+    "tabWidth": "Larghezza ponticello",
+    "cutPower": "Potenza di taglio",
+    "cutPowerHelp": "Potenza del laser in taglio, alla velocità impostata in Tempo e costo di taglio.",
+    "laserPasses": "Passate",
+    "laserPassesHelp": "Quante volte viene tagliato ogni contorno. Materiali spessi possono richiederne più di una.",
+    "passesUnit": "passate",
+    "engraveSpeed": "Velocità di incisione",
+    "engravePower": "Potenza di incisione",
+    "laserMaxPower": "Valore S massimo",
+    "laserMaxPowerHelp": "Il valore S che indica la piena potenza sul controller: impostazione GRBL $30, 1000 di default."
   },
   "sheet": {
     "add": "Aggiungi foglio",
@@ -364,7 +381,8 @@
     "tooSmallToEngrave_other": "{{count}} pezzi troppo piccoli da incidere",
     "error": "Errore: {{message}}",
     "cutTime": "Tempo di taglio",
-    "cutCost": "Costo di taglio"
+    "cutCost": "Costo di taglio",
+    "noCutSpeed": "Imposta la velocità di taglio (Impostazioni › Tempo e costo di taglio) per esportare il G-code."
   },
   "preview": {
     "close": "Chiudi anteprima DXF",

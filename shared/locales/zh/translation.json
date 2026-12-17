@@ -232,7 +232,24 @@
     "pierceThinMetal": "薄金属，3 mm 以内 (0.5 秒)",
     "pierceMetal": "金属 3–6 mm (1 秒)",
     "pierceThickMetal": "厚金属，超过 6 mm (2 秒)",
-    "pierceCustom": "自定义…"
+    "pierceCustom": "自定义…",
+    "laser": "激光",
+    "laserHint": "切缝补偿和连接点适用于激光 SVG 和 G-code 导出。",
+    "kerfWidth": "切缝宽度",
+    "kerfWidthHelp": "光束去除的材料宽度。外轮廓向外、孔向内偏移其一半，使零件保持图纸尺寸。0 表示关闭。",
+    "tabCount": "每个零件的连接点",
+    "tabCountHelp": "零件轮廓上不切断的短段，使零件在取下前固定在板上。0 表示关闭。",
+    "tabsUnit": "个",
+    "tabWidth": "连接点宽度",
+    "cutPower": "切割功率",
+    "cutPowerHelp": "切割时的激光功率，速度取自“切割时间与成本”。",
+    "laserPasses": "切割次数",
+    "laserPassesHelp": "每个轮廓切割的次数。厚材料可能需要多次。",
+    "passesUnit": "次",
+    "engraveSpeed": "雕刻速度",
+    "engravePower": "雕刻功率",
+    "laserMaxPower": "最大 S 值",
+    "laserMaxPowerHelp": "控制器满功率对应的 S 值：GRBL 设置 $30，默认 1000。"
   },
   "sheet": {
     "add": "添加板材",
@@ -354,7 +371,8 @@
     "tooSmallToEngrave_other": "{{count}} 个零件太小，无法雕刻",
     "error": "错误：{{message}}",
     "cutTime": "切割时间",
-    "cutCost": "切割成本"
+    "cutCost": "切割成本",
+    "noCutSpeed": "请先设置切割速度（设置 › 切割时间与成本）再导出 G-code。"
   },
   "preview": {
     "close": "关闭 DXF 预览",

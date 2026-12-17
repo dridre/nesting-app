@@ -41,6 +41,7 @@
     function exportErrorMessage(error) {
       if (['EBUSY', 'EPERM', 'EACCES', 'EROFS'].includes(error.code)) return t('export.writeBlocked');
       if (['ENOSPC', 'EDQUOT'].includes(error.code)) return t('export.diskFull');
+      if (error.code === 'NO_CUT_SPEED') return t('export.noCutSpeed');
       return error.message || t('export.exportFailed');
     }
 
@@ -263,7 +264,12 @@
         includeSheetOutline: !!settings.includeSheetOutline,
         joinConnectedLinework: !!settings.joinConnectedLinework,
         removeSharedEdges: !!settings.removeSharedEdges,
-        exportFormat: settings.exportFormat === 'svg' ? 'svg' : 'dxf',
+        exportFormat: ['svg', 'gcode'].includes(settings.exportFormat) ? settings.exportFormat : 'dxf',
+        laser: {
+          kerfWidth: settings.kerfWidth, tabCount: settings.tabCount, tabWidth: settings.tabWidth,
+          cutSpeed: settings.cutSpeed, cutPower: settings.cutPower, engraveSpeed: settings.engraveSpeed,
+          engravePower: settings.engravePower, passes: settings.laserPasses, maxPower: settings.laserMaxPower,
+        },
         svgStyle: settings.svgStyle,
         svgStartCorner: settings.svgStartCorner,
       };
