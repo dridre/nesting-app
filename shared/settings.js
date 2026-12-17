@@ -84,6 +84,7 @@
     timeLimit: 60,
     rngSeed: 42,
     workers: 3,
+    parallelAttempts: 1,
     exportFormat: 'dxf',
     svgStyle: 'laser',
     svgStartCorner: 'top-left',
@@ -254,7 +255,8 @@
 
     normalized.timeLimit = Math.max(10, Number(normalized.timeLimit) || SETTINGS_DEFAULTS.timeLimit);
     normalized.rngSeed = Math.max(0, Math.trunc(Number(normalized.rngSeed) || SETTINGS_DEFAULTS.rngSeed));
-    normalized.workers = Math.max(1, Math.trunc(Number(normalized.workers) || SETTINGS_DEFAULTS.workers));
+    normalized.workers = Math.min(64, Math.max(1, Math.trunc(Number(normalized.workers) || SETTINGS_DEFAULTS.workers)));
+    normalized.parallelAttempts = Math.min(16, Math.max(1, Math.trunc(Number(normalized.parallelAttempts) || SETTINGS_DEFAULTS.parallelAttempts)));
     normalized.partSpacing = Math.max(0, Number(normalized.partSpacing) || 0);
     normalized.sheetMargin = Math.max(0, Number(normalized.sheetMargin) || 0);
     if (!['fixed', 'max', 'unlimited'].includes(normalized.defaultSheetWidthMode)) {
