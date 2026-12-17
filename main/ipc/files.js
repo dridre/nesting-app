@@ -54,17 +54,17 @@ function registerFileIpc({ getMainWindow, logDiagnostic }) {
         return { success: false, error: 'Only .dxf files can be opened' };
       }
 
-      const DxfParser = require('dxf-parser');
-      const parser = new DxfParser();
-      const { content, dxf } = await withSecurityScopedAccess(bookmark, async () => {
-        const stat = fs.statSync(filePath);
+      const content = await withSecurityScopedAccess(bookmark, async () => {
+        const stat = await fs.promises.stat(filePath);
         if (!stat.isFile()) throw new Error('Not a file');
         if (stat.size > MAX_DXF_BYTES) throw new Error(`DXF file is larger than ${MAX_DXF_BYTES / 1024 / 1024} MB`);
-        const text = fs.readFileSync(filePath, 'utf-8');
-        return {
-          content: text,
-          dxf: parser.parseSync(text),
-        };
+        return fs.promises.readFile(filePath, 'utf-8');
+      });
+      const dxf = await new Promise((resolve, reject) => {
+        const worker = new Worker(path.join(__dirname, '../workers/dxf-parse.js'), { workerData: content });
+        worker.once('message', resolve);
+        worker.once('error', reject);
+        worker.once('exit', code => reject(new Error(`DXF parser exited (${code})`)));
       });
       return { success: true, data: dxf, raw: content };
     } catch (err) {
