@@ -85,6 +85,10 @@
     rngSeed: 42,
     workers: 3,
     parallelAttempts: 1,
+    // Cut time and cost estimates; 0 hides them.
+    cutSpeed: 0,
+    pierceTime: 0.5,
+    machineRate: 0,
     exportFormat: 'dxf',
     svgStyle: 'laser',
     svgStartCorner: 'top-left',
@@ -261,6 +265,7 @@
       : Math.min(8, Math.max(1, Math.trunc(Number(normalized.parallelAttempts) || SETTINGS_DEFAULTS.parallelAttempts)));
     normalized.partSpacing = Math.max(0, Number(normalized.partSpacing) || 0);
     normalized.sheetMargin = Math.max(0, Number(normalized.sheetMargin) || 0);
+    for (const key of ['cutSpeed', 'pierceTime', 'machineRate']) normalized[key] = Math.max(0, Number(normalized[key]) || 0);
     if (!['fixed', 'max', 'unlimited'].includes(normalized.defaultSheetWidthMode)) {
       normalized.defaultSheetWidthMode = SETTINGS_DEFAULTS.defaultSheetWidthMode;
     }
