@@ -3697,3 +3697,7 @@ body.platform-linux .linux-menubar {
   background: currentColor;
   animation: pulse 1s ease-in-out infinite;
 }
+/* Pierce time: a per-material preset, or a typed value under "Custom". */
+.pierce-time-control { display: flex; align-items: center; gap: 8px; }
+#pierceTimeCustom[hidden] { display: none; }
+
