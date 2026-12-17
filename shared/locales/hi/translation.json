@@ -409,7 +409,10 @@
   "dialog": {
     "selectDxf": "डीएक्सएफ फ़ाइलें चुनें",
     "dxfFiles": "डीएक्सएफ फ़ाइलें",
-    "chooseExportFolder": "निर्यात फ़ोल्डर चुनें"
+    "chooseExportFolder": "निर्यात फ़ोल्डर चुनें",
+    "jobFiles": "नेस्टिंग जॉब",
+    "saveJob": "जॉब सहेजें",
+    "openJob": "जॉब खोलें"
   },
   "report": {
     "estimatedCutLength": "अनुमानित कटाई लंबाई",
@@ -554,5 +557,15 @@
     "enableCutouts": "चालू करें",
     "sheetLimit": "न्यूनतम {{count}} शीट: {{size}} के {{total}} पार्ट, प्रति शीट अधिकतम {{perSheet}}",
     "longerSheet": "{{size}} शीट के साथ {{count}}"
+  },
+  "jobs": {
+    "open": "जॉब खोलें (Ctrl+O)",
+    "save": "जॉब सहेजें (Ctrl+S)",
+    "saved": "जॉब सहेजा गया: {{name}}",
+    "opened": "जॉब खुला: {{name}}। नेस्ट करने के लिए चलाएँ।",
+    "saveFailed": "जॉब सहेजा नहीं जा सका। {{error}}",
+    "openFailed": "जॉब खोला नहीं जा सका। {{error}}",
+    "nothingToSave": "जॉब सहेजने से पहले पार्ट जोड़ें।",
+    "busy": "जॉब खोलने से पहले रन रोकें।"
   }
 }

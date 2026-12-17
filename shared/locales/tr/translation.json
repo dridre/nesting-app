@@ -409,7 +409,10 @@
   "dialog": {
     "selectDxf": "DXF Dosyalarını Seç",
     "dxfFiles": "DXF Dosyaları",
-    "chooseExportFolder": "Dışa Aktarma Klasörünü Seç"
+    "chooseExportFolder": "Dışa Aktarma Klasörünü Seç",
+    "jobFiles": "Yerleştirme işleri",
+    "saveJob": "İşi kaydet",
+    "openJob": "İşi aç"
   },
   "report": {
     "estimatedCutLength": "Tahmini kesim uzunluğu",
@@ -554,5 +557,15 @@
     "enableCutouts": "Aç",
     "sheetLimit": "En az {{count}} sac: {{size}} boyutunda {{total}} parça, sac başına en fazla {{perSheet}}",
     "longerSheet": "{{size}} sac ile {{count}}"
+  },
+  "jobs": {
+    "open": "İşi aç (Ctrl+O)",
+    "save": "İşi kaydet (Ctrl+S)",
+    "saved": "İş kaydedildi: {{name}}",
+    "opened": "İş açıldı: {{name}}. Yerleştirmek için çalıştırın.",
+    "saveFailed": "İş kaydedilemedi. {{error}}",
+    "openFailed": "İş açılamadı. {{error}}",
+    "nothingToSave": "İşi kaydetmeden önce parça ekleyin.",
+    "busy": "İş açmadan önce çalışmayı durdurun."
   }
 }

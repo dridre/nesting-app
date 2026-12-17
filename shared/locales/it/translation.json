@@ -422,7 +422,10 @@
   "dialog": {
     "selectDxf": "Seleziona file DXF",
     "dxfFiles": "File DXF",
-    "chooseExportFolder": "Scegli cartella di esportazione"
+    "chooseExportFolder": "Scegli cartella di esportazione",
+    "jobFiles": "Lavori di nesting",
+    "saveJob": "Salva lavoro",
+    "openJob": "Apri lavoro"
   },
   "report": {
     "estimatedCutLength": "Lunghezza di taglio stimata",
@@ -567,5 +570,15 @@
     "enableCutouts": "Attiva",
     "sheetLimit": "Minimo {{count}} lastre: {{total}} pezzi da {{size}}, max {{perSheet}} per lastra",
     "longerSheet": "{{count}} con una lastra da {{size}}"
+  },
+  "jobs": {
+    "open": "Apri lavoro (Ctrl+O)",
+    "save": "Salva lavoro (Ctrl+S)",
+    "saved": "Lavoro salvato: {{name}}",
+    "opened": "Lavoro aperto: {{name}}. Avvia per annidarlo.",
+    "saveFailed": "Impossibile salvare il lavoro. {{error}}",
+    "openFailed": "Impossibile aprire il lavoro. {{error}}",
+    "nothingToSave": "Aggiungi pezzi prima di salvare un lavoro.",
+    "busy": "Ferma l’esecuzione prima di aprire un lavoro."
   }
 }

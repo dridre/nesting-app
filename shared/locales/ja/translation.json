@@ -409,7 +409,10 @@
   "dialog": {
     "selectDxf": "DXF ファイルの選択",
     "dxfFiles": "DXF ファイル",
-    "chooseExportFolder": "エクスポートフォルダーの選択"
+    "chooseExportFolder": "エクスポートフォルダーの選択",
+    "jobFiles": "ネスティングジョブ",
+    "saveJob": "ジョブを保存",
+    "openJob": "ジョブを開く"
   },
   "report": {
     "estimatedCutLength": "推定切断長",
@@ -554,5 +557,15 @@
     "enableCutouts": "オンにする",
     "sheetLimit": "最少 {{count}} 枚: {{size}} の部品 {{total}} 個、1枚あたり最大 {{perSheet}} 個",
     "longerSheet": "{{size}} の板なら {{count}} 枚"
+  },
+  "jobs": {
+    "open": "ジョブを開く (Ctrl+O)",
+    "save": "ジョブを保存 (Ctrl+S)",
+    "saved": "ジョブを保存しました: {{name}}",
+    "opened": "ジョブを開きました: {{name}}。実行して配置してください。",
+    "saveFailed": "ジョブを保存できませんでした。{{error}}",
+    "openFailed": "ジョブを開けませんでした。{{error}}",
+    "nothingToSave": "ジョブを保存する前に部品を追加してください。",
+    "busy": "ジョブを開く前に実行を停止してください。"
   }
 }

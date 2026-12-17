@@ -409,7 +409,10 @@
   "dialog": {
     "selectDxf": "Select DXF Files",
     "dxfFiles": "DXF Files",
-    "chooseExportFolder": "Choose Export Folder"
+    "chooseExportFolder": "Choose Export Folder",
+    "jobFiles": "Nesting jobs",
+    "saveJob": "Save job",
+    "openJob": "Open job"
   },
   "report": {
     "estimatedCutLength": "Estimated cut length",
@@ -554,5 +557,15 @@
     "enableCutouts": "Turn on",
     "sheetLimit": "Minimum {{count}} sheets: {{total}} parts of {{size}}, max {{perSheet}} per sheet",
     "longerSheet": "{{count}} with a {{size}} sheet"
+  },
+  "jobs": {
+    "open": "Open job (Ctrl+O)",
+    "save": "Save job (Ctrl+S)",
+    "saved": "Job saved: {{name}}",
+    "opened": "Job opened: {{name}}. Run to nest it.",
+    "saveFailed": "Could not save the job. {{error}}",
+    "openFailed": "Could not open the job. {{error}}",
+    "nothingToSave": "Add parts before saving a job.",
+    "busy": "Stop the run before opening a job."
   }
 }

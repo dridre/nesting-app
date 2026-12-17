@@ -422,7 +422,10 @@
   "dialog": {
     "selectDxf": "Seleccionar archivos DXF",
     "dxfFiles": "Archivos DXF",
-    "chooseExportFolder": "Elegir carpeta de exportación"
+    "chooseExportFolder": "Elegir carpeta de exportación",
+    "jobFiles": "Trabajos de anidado",
+    "saveJob": "Guardar trabajo",
+    "openJob": "Abrir trabajo"
   },
   "report": {
     "estimatedCutLength": "Longitud de corte estimada",
@@ -567,5 +570,15 @@
     "enableCutouts": "Activar",
     "sheetLimit": "Mínimo {{count}} chapas: {{total}} piezas de {{size}}, máx. {{perSheet}} por chapa",
     "longerSheet": "{{count}} con chapa de {{size}}"
+  },
+  "jobs": {
+    "open": "Abrir trabajo (Ctrl+O)",
+    "save": "Guardar trabajo (Ctrl+S)",
+    "saved": "Trabajo guardado: {{name}}",
+    "opened": "Trabajo abierto: {{name}}. Pulsa Ejecutar para anidarlo.",
+    "saveFailed": "No se pudo guardar el trabajo. {{error}}",
+    "openFailed": "No se pudo abrir el trabajo. {{error}}",
+    "nothingToSave": "Añade piezas antes de guardar un trabajo.",
+    "busy": "Detén el anidado antes de abrir un trabajo."
   }
 }

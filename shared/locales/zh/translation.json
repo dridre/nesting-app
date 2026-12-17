@@ -409,7 +409,10 @@
   "dialog": {
     "selectDxf": "选择 DXF 文件",
     "dxfFiles": "DXF 文件",
-    "chooseExportFolder": "选择导出文件夹"
+    "chooseExportFolder": "选择导出文件夹",
+    "jobFiles": "排样任务",
+    "saveJob": "保存任务",
+    "openJob": "打开任务"
   },
   "report": {
     "estimatedCutLength": "预计切割长度",
@@ -554,5 +557,15 @@
     "enableCutouts": "开启",
     "sheetLimit": "至少 {{count}} 张板：{{total}} 个 {{size}} 零件，每张最多 {{perSheet}} 个",
     "longerSheet": "使用 {{size}} 板材需 {{count}} 张"
+  },
+  "jobs": {
+    "open": "打开任务 (Ctrl+O)",
+    "save": "保存任务 (Ctrl+S)",
+    "saved": "任务已保存：{{name}}",
+    "opened": "任务已打开：{{name}}。运行以排样。",
+    "saveFailed": "无法保存任务。{{error}}",
+    "openFailed": "无法打开任务。{{error}}",
+    "nothingToSave": "保存任务前请先添加零件。",
+    "busy": "打开任务前请先停止运行。"
   }
 }

@@ -409,7 +409,10 @@
   "dialog": {
     "selectDxf": "Pilih file DXF",
     "dxfFiles": "File DXF",
-    "chooseExportFolder": "Pilih folder ekspor"
+    "chooseExportFolder": "Pilih folder ekspor",
+    "jobFiles": "Pekerjaan nesting",
+    "saveJob": "Simpan pekerjaan",
+    "openJob": "Buka pekerjaan"
   },
   "report": {
     "estimatedCutLength": "Perkiraan panjang potong",
@@ -554,5 +557,15 @@
     "enableCutouts": "Aktifkan",
     "sheetLimit": "Minimal {{count}} lembar: {{total}} part {{size}}, maks. {{perSheet}} per lembar",
     "longerSheet": "{{count}} dengan lembar {{size}}"
+  },
+  "jobs": {
+    "open": "Buka pekerjaan (Ctrl+O)",
+    "save": "Simpan pekerjaan (Ctrl+S)",
+    "saved": "Pekerjaan disimpan: {{name}}",
+    "opened": "Pekerjaan dibuka: {{name}}. Jalankan untuk nesting.",
+    "saveFailed": "Tidak dapat menyimpan pekerjaan. {{error}}",
+    "openFailed": "Tidak dapat membuka pekerjaan. {{error}}",
+    "nothingToSave": "Tambahkan part sebelum menyimpan pekerjaan.",
+    "busy": "Hentikan proses sebelum membuka pekerjaan."
   }
 }

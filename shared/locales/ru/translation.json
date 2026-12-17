@@ -435,7 +435,10 @@
   "dialog": {
     "selectDxf": "Выберите файлы DXF",
     "dxfFiles": "DXF-файлы",
-    "chooseExportFolder": "Выберите папку экспорта"
+    "chooseExportFolder": "Выберите папку экспорта",
+    "jobFiles": "Задания раскладки",
+    "saveJob": "Сохранить задание",
+    "openJob": "Открыть задание"
   },
   "report": {
     "estimatedCutLength": "Расчётная длина реза",
@@ -580,5 +583,15 @@
     "enableCutouts": "Включить",
     "sheetLimit": "Минимум листов: {{count}} ({{total}} деталей {{size}}, не более {{perSheet}} на лист)",
     "longerSheet": "{{count}} при листе {{size}}"
+  },
+  "jobs": {
+    "open": "Открыть задание (Ctrl+O)",
+    "save": "Сохранить задание (Ctrl+S)",
+    "saved": "Задание сохранено: {{name}}",
+    "opened": "Задание открыто: {{name}}. Запустите раскладку.",
+    "saveFailed": "Не удалось сохранить задание. {{error}}",
+    "openFailed": "Не удалось открыть задание. {{error}}",
+    "nothingToSave": "Добавьте детали перед сохранением задания.",
+    "busy": "Остановите раскладку перед открытием задания."
   }
 }
