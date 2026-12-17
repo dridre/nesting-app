@@ -15,6 +15,24 @@
     const cutouts = globalScope.NestCutoutPackages;
     const preparedCutouts = new Map();
     let cutoutGeneration = 0;
+    // Prepared fills survive a restart: stored by a hash of the job key (the
+    // hole, the candidate parts and the spacing), so the same DXF opens with
+    // its holes ready and any change simply misses the cache.
+    const CUTOUT_CACHE_KEY = 'nest.cutoutCache';
+    const CUTOUT_CACHE_MAX = 256;
+    const readCutoutCache = () => {
+      try { return JSON.parse(localStorage.getItem(CUTOUT_CACHE_KEY)) || {}; } catch { return {}; }
+    };
+    const cutoutHash = async text => [...new Uint8Array(await globalScope.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))]
+      .map(byte => byte.toString(16).padStart(2, '0')).join('');
+    function storeCutout(hash, result) {
+      const cache = readCutoutCache();
+      delete cache[hash];
+      cache[hash] = result;
+      const hashes = Object.keys(cache);
+      for (const old of hashes.slice(0, Math.max(0, hashes.length - CUTOUT_CACHE_MAX))) delete cache[old];
+      try { localStorage.setItem(CUTOUT_CACHE_KEY, JSON.stringify(cache)); } catch { /* full: skip */ }
+    }
     let cutoutTimer;
     let preparingCutouts = false;
 
@@ -92,6 +110,12 @@
           if (generation !== cutoutGeneration || state.status === 'running') break;
           showCutoutsBusy(true, ` ${++done}/${total}`);
           if (preparedCutouts.has(job.key)) continue;
+          const hash = globalScope.crypto?.subtle ? await cutoutHash(job.key) : null;
+          const cached = hash && readCutoutCache()[hash];
+          if (cached) {
+            preparedCutouts.set(job.key, cached);
+            continue;
+          }
           // The native search returns nothing when a batch is too hard for its
           // budget, so retry with the larger half of the candidates.
           let items = job.request.items, result;
@@ -105,6 +129,7 @@
           // Sampling failure is only an exhausted attempt, not a geometric impossibility.
           preparedCutouts.set(job.key, result.success ? result : { placements: [] });
           if (preparedCutouts.size > 64) preparedCutouts.delete(preparedCutouts.keys().next().value);
+          if (result.success && hash) storeCutout(hash, result);
           if (!result.success) console.warn('[Cutouts] Preparation skipped:', result.error);
           if (result.unsupported) break;
         }
@@ -117,35 +142,35 @@
     window.addEventListener('nest-cutout-input-changed', scheduleCutouts);
     window.addEventListener('nest-status-changed', scheduleCutouts);
 
-    function engravingLayerIndex(settings = getCurrentNestingSettings()) {
-      const raw = settings?.engravingLayer;
-      if (raw === 'off' || raw === false || raw == null || raw === '') return null;
-      const parsed = Number.parseInt(String(raw), 10);
-      return Number.isFinite(parsed) && parsed >= 1 ? parsed : 2;
+    function engravingLayerIndex(settings = getCurrentNestingSettings(), layers = []) {
+      return globalScope.NestSettings.engravingLayerPosition(settings?.engravingLayer, layers);
     }
 
-    function batchLayerTemplateAtIndex(targetIndex, excludeFileId = null) {
-      if (!Number.isFinite(targetIndex) || targetIndex < 1) return null;
+    // The engraving layer as another loaded file has it, so every file
+    // labels on the same layer name and colour.
+    function batchLayerTemplate(settings, excludeFileId = null) {
       for (const file of state.files || []) {
         if (excludeFileId && file?.id === excludeFileId) continue;
-        const layer = Array.isArray(file?.layers) ? file.layers[targetIndex - 1] : null;
+        const layers = Array.isArray(file?.layers) ? file.layers : [];
+        const index = engravingLayerIndex(settings, layers);
+        const layer = index === null ? null : layers[index - 1];
         if (layer?.name || layer?.color) return { ...layer };
       }
       return null;
     }
 
     function synthesizeEngravingLayer(layers, settings = getCurrentNestingSettings(), excludeFileId = null) {
-      const targetIndex = engravingLayerIndex(settings);
       const sourceLayers = Array.isArray(layers) ? layers.map(layer => ({ ...layer })) : [];
+      const targetIndex = engravingLayerIndex(settings, sourceLayers);
       if (targetIndex === null) return sourceLayers;
       if (sourceLayers[targetIndex - 1]?.name) return sourceLayers;
 
-      const batchTemplate = batchLayerTemplateAtIndex(targetIndex, excludeFileId);
+      const batchTemplate = batchLayerTemplate(settings, excludeFileId);
       const fallbackColor = FALLBACK_PALETTE.length
         ? FALLBACK_PALETTE[(targetIndex - 1) % FALLBACK_PALETTE.length]
         : '#4488FF';
       sourceLayers[targetIndex - 1] = {
-        name: batchTemplate?.name || `Layer ${targetIndex}`,
+        name: batchTemplate?.name || globalScope.NestSettings.engravingLayerName(settings?.engravingLayer) || `Layer ${targetIndex}`,
         color: batchTemplate?.color || sourceLayers[targetIndex - 1]?.color || fallbackColor,
       };
       return sourceLayers.filter(Boolean);
@@ -237,7 +262,7 @@
         const shapes = (prepareOnly ? file.shapes : await ensureFileShapes(file)).filter(shape => shape.visible !== false);
         shapes.forEach(shape => {
           const extractedPoints = sanitizePolygonPoints(shape.polygonPoints);
-          const engravingIndex = engravingLayerIndex(settings);
+          const engravingIndex = engravingLayerIndex(settings, file.layers || []);
           const engravingLayer = engravingIndex === null ? null : file.layers?.[engravingIndex - 1]?.name;
           const points = globalScope.NestDxfExportMetadataService.recoverStraightContour(
             extractedPoints, shape.exportEntities || [], engravingLayer);
@@ -286,6 +311,8 @@
             ),
             cutout_holes: holeRings(eligibleHoles),
             material_holes: holeRings(materialHoles),
+            // Left out of hole preparation, whose cache key is this payload.
+            ...(file.engraveImage && !prepareOnly ? { engrave_image: { ...file.engraveImage } } : {}),
           };
           if (settings.mirrorMode === 'mirrored') {
             items[itemId] = globalScope.NestPartMirroring.mirrorItem(items[itemId]);

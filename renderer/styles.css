@@ -1016,6 +1016,14 @@ body.platform-linux .linux-menubar {
    − | + join onto the left of the number as one segmented control
    [ − | + | 6 ]. The number's own box never changes size, so it never moves. */
 .qty-stepper { position: relative; }
+/* In the parts list the − | + (or per-shape chip) take room from the name
+   while shown, instead of covering it; the number stays where it is. */
+#fileList .file-item:hover .qty-stepper,
+#fileList .qty-stepper:focus-within { margin-inline-start: 44px; }
+#fileList .file-item:hover .file-qty-open,
+#fileList .file-qty-open:focus-visible { margin-inline-start: 24px; }
+#fileList .file-item:hover .qty-stepper-control,
+#fileList .file-item:hover .file-qty-edit { box-shadow: none; }
 .qty-stepper-control {
   position: absolute;
   top: 0;
@@ -1983,8 +1991,10 @@ body.platform-linux .linux-menubar {
   box-shadow: 0 0 0 2px rgba(79,142,247,.14);
 }
 /* Settings number fields: the quantity stepper's − | + segment joined onto
-   the field's start (qty-stepper.js enhanceNumberField) replaces the
-   browser's spin arrows. */
+   the field's end (qty-stepper.js enhanceNumberField) replaces the
+   browser's spin arrows: [ 1500 mm/min   − | + ]. Every field has the same
+   minimum width, so the buttons line up down the column. */
+.input-with-unit.has-stepper { min-width: 160px; box-sizing: border-box; }
 .input-with-unit.has-stepper input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
 .input-with-unit.has-stepper input[type="number"]::-webkit-outer-spin-button,
 .input-with-unit.has-stepper input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -1993,8 +2003,9 @@ body.platform-linux .linux-menubar {
 .input-with-unit > .qty-stepper-buttons {
   display: flex;
   align-self: stretch;
+  margin-inline-start: auto;
   border: none;
-  border-inline-end: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
+  border-inline-start: 1px solid color-mix(in oklab, var(--border) 55%, transparent);
   border-radius: 0;
   background: transparent;
 }
@@ -2003,19 +2014,17 @@ body.platform-linux .linux-menubar {
   border-inline-start-color: color-mix(in oklab, var(--border) 55%, transparent);
 }
 .input-with-unit > .qty-stepper-buttons button:disabled { opacity: .35; }
-/* The value box fits its value, like the quantity stepper, so there is no
-   empty gap between − | + and the number; the value sits against its unit
-   ("0 mm") and the whole field grows as digits are typed. */
+/* The value box fits its value and starts at the field's left edge, so
+   every value lines up down the column with its unit right after it
+   ("0 mm"); the − | + segment stays pinned to the right. */
 .modal-body .input-with-unit.has-stepper input[type="number"] {
   field-sizing: content;
   width: auto;
-  /* Room for the value at its step's precision (qty-stepper.js sets
-     --value-chars), plus the left padding. */
-  min-width: calc(var(--value-chars, 1) * 1ch + 9px);
+  min-width: calc(1ch + 9px);
   max-width: calc(9ch + 9px);
   padding-left: 9px;
   padding-right: 0;
-  text-align: right;
+  text-align: left;
   font-variant-numeric: tabular-nums;
 }
 .input-with-unit.has-stepper .unit { padding-left: 4px; cursor: text; }
@@ -3716,17 +3725,18 @@ select optgroup {
 .modal-body.settings-tabs {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
-  align-items: start;
+  grid-template-rows: minmax(0, 1fr);
   padding: 0;
   flex: none;
   height: min(540px, 72vh);
+  /* The side menu stays put: only the open section scrolls. */
+  overflow: hidden;
 }
 .settings-nav {
   grid-column: 1;
   grid-row: 1;
   align-self: stretch;
-  position: sticky;
-  top: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -3747,7 +3757,7 @@ select optgroup {
 .settings-tab:hover { background: var(--surface3); color: var(--text); }
 .settings-tab[aria-selected="true"] { background: var(--accent-glow); color: var(--text); font-weight: 600; }
 .settings-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.settings-tabs .settings-section { grid-column: 2; grid-row: 1; padding: 16px 20px; }
+.settings-tabs .settings-section { grid-column: 2; grid-row: 1; padding: 16px 20px; overflow-y: auto; min-height: 0; }
 .settings-tabs .settings-section + .settings-section { border-top: 0; }
 .settings-tabs .settings-section[hidden] { display: none; }
 
@@ -3787,17 +3797,6 @@ select optgroup {
 .settings-subtitle + .setting-hint { margin: -4px 0 10px; }
 .setting-row.is-disabled label { opacity: .5; }
 .setting-row.is-disabled .input-with-unit { opacity: .5; }
-.laser-preset-search {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface2);
-  color: var(--text);
-  font: inherit;
-  font-size: 13px;
-}
-.laser-preset-search:focus { outline: none; border-color: var(--accent); }
 .laser-preset-list {
   list-style: none;
   margin: 6px 0 0;
@@ -3824,4 +3823,108 @@ select optgroup {
 .laser-preset:hover, .laser-preset:focus-visible { background: var(--surface3); outline: none; }
 .laser-preset small { color: var(--text-muted); font-size: 11.5px; }
 #laserPresetHint { margin-top: 6px; }
+#laserPresets select, #laserPresets input { flex: none; width: 260px; box-sizing: border-box; }
+.laser-preset.is-selected { background: var(--surface3); box-shadow: inset 3px 0 0 var(--accent); }
+.laser-preset.is-selected span::after { content: " ✓"; color: var(--accent); }
+@keyframes preset-flash { from { background: rgba(79,142,247,.22); } to { background: transparent; } }
+.setting-row.preset-flash { animation: preset-flash 1.6s ease-out; border-radius: var(--radius-sm); }
 #laserPresetHint.applied { color: var(--text); }
+
+#settingsModal [data-gcode-only] select { width: 160px; }
+
+/* Parts list: the picture engraved on a part (files-pane.js). Quiet until
+   the row is hovered; a part with a picture shows it as a small thumbnail. */
+.file-image {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: 6px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity .12s, background .12s, color .12s, border-color .12s;
+}
+.file-item:hover .file-image,
+.file-image:focus-visible,
+.file-image.has-image { opacity: 1; }
+.file-image:hover { background: var(--surface3); color: var(--text); border-color: var(--border); }
+.file-image:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.file-image.has-image { border-color: var(--border); background: #fff; }
+.file-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* Per-pass image directions (settings-modal.js): one select per pass. */
+.image-directions-row { align-items: flex-start; }
+.image-pass-directions { display: flex; flex-direction: column; gap: 6px; }
+
+/* Engraving picture placement (image-placement.js). */
+.image-placement-modal { width: min(680px, 100%); }
+.image-placement-body { padding: 12px 20px; }
+.image-placement-stage {
+  display: block;
+  width: 100%;
+  height: min(46vh, 400px);
+  background: var(--bg, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  touch-action: none;
+  user-select: none;
+}
+.image-placement-part { fill: var(--text-muted); fill-opacity: .12; }
+.image-placement-outline { stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
+.image-placement-picture { cursor: move; opacity: .9; }
+.image-placement-frame { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; pointer-events: none; }
+.image-placement-stem { stroke: var(--accent); stroke-width: 1; pointer-events: none; }
+.image-placement-handle,
+.image-placement-rotate { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; transition: fill .1s; }
+.image-placement-rotate { cursor: grab; }
+.image-placement-handle:hover,
+.image-placement-rotate:hover { fill: var(--accent); }
+.image-placement-stage { cursor: grab; }
+.image-placement-stage.is-over-line { cursor: copy; }
+.image-placement-stage.is-dragging,
+.image-placement-stage.is-dragging *,
+.image-placement-stage.is-panning,
+.image-placement-stage.is-panning * { cursor: grabbing; }
+.image-placement-stage-wrap { position: relative; }
+.image-placement-zoom { position: absolute; top: 8px; right: 8px; display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.image-placement-zoom button { width: 28px; height: 26px; display: flex; align-items: center; justify-content: center; padding: 0; border: none; background: transparent; color: var(--text-muted); font-size: 15px; cursor: pointer; }
+.image-placement-zoom button + button { border-inline-start: 1px solid var(--border); }
+.image-placement-zoom button:hover { background: var(--surface3); color: var(--text); }
+.image-placement-hover { stroke: #f5a524; stroke-width: 3; pointer-events: none; }
+.image-placement-dim { pointer-events: none; }
+.image-placement-dim-line { stroke: #f5a524; stroke-width: 2.5; fill: none; }
+.image-placement-dim-ext { stroke: #f5a524; stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+.image-placement-dim-measure { stroke: #f5a524; stroke-width: 1; fill: none; }
+.image-placement-dim-arrow { fill: #f5a524; }
+.image-placement-dim-label { pointer-events: all; cursor: text; }
+.image-placement-dim-label rect { fill: var(--surface); stroke: #f5a524; stroke-width: .5; vector-effect: non-scaling-stroke; }
+.image-placement-dim-label text { fill: var(--text); font-weight: 600; font-family: inherit; }
+.image-placement-dim-label:hover rect { fill: var(--surface3); }
+.image-placement-dim-empty { font-size: 12px; color: var(--text-muted); }
+.image-placement-dim-remove { width: 22px; height: 22px; padding: 0; border: none; border-radius: 4px; background: transparent; color: var(--text-muted); cursor: pointer; }
+.image-placement-dim-remove:hover { background: rgba(247,95,95,.15); color: var(--danger); }
+.image-placement-hint { margin: 10px 0 12px; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+.image-placement-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.image-placement-label { font-weight: 600; color: var(--text-muted); font-size: 12px; }
+.image-placement-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.image-placement-row label { display: inline-flex; align-items: center; gap: 6px; }
+.image-placement-row input[type=number] { width: 64px; }
+.image-placement-pair { display: inline-flex; align-items: center; gap: 8px; }
+.image-placement-row .unit { color: var(--text-muted); font-size: 12px; }
+.image-placement-check { cursor: pointer; }
+.image-placement-spacer { flex: 1; }

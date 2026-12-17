@@ -47,13 +47,16 @@ assert.ok(near(cutOuter.reduce((sum, path) => sum + perimeter(path.points), 0), 
 // the sheet outline never cut.
 const gcode = gcodeFromPaths(laserPaths(dxf, options), { bbox, cutSpeed: 600, cutPower: 80, engraveSpeed: 3000, passes: 2 });
 const lines = gcode.split('\n');
-assert.equal(lines[4], 'G21');
+assert.equal(lines[5], 'G21');
+assert.equal(lines[4], '; Laser mode: M4 (dynamic power)');
 assert.equal(lines[2], '; Cut: 600 mm/min (F), power 80% = S800 of 1000, 2 pass(es)');
 assert.equal(lines[3], '; Engrave: 3000 mm/min (F), power 20% = S200 of 1000');
 assert.ok(gcode.includes('M4 S800') && gcode.includes(' F600'));
 lines.forEach((line, i) => { if (line.startsWith('G0') && i > 5) assert.equal(lines[i - 1], 'M5', `laser on before ${line}`); });
 assert.equal(lines.filter(line => line.startsWith('M4')).length, 8);
 assert.ok(!gcode.includes('X300'));
+const constant = gcodeFromPaths(laserPaths(dxf, options), { bbox, cutSpeed: 600, mode: 'M3' });
+assert.ok(constant.includes('M3 S1000') && !/^M4/m.test(constant), 'M3 keeps power constant');
 
 const svg = svgFromPaths(laserPaths(dxf, { ...options, kerf: 0.2 }), bbox);
 assert.ok(svg.includes('stroke="#FF0000"') && svg.includes('viewBox="0 0 300 300"'));

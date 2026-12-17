@@ -145,7 +145,7 @@
   }
 
   // Gives a native number field (a Settings value with its unit) the same
-  // − | + segment, joined onto its start: [ − | + | 0   mm ]. The browser's
+  // − | + segment, joined onto its end: [ 0 mm   − | + ]. The browser's
   // own spin arrows are hidden (styles.css). The field stays the source of
   // truth: steps write its value and fire `input` and `change`, so whoever
   // reads it (Apply, live hints) sees an ordinary edit.
@@ -162,7 +162,7 @@
     buttons.innerHTML = `
       <button type="button" class="qty-stepper-dec" tabindex="-1" aria-hidden="true">${MINUS}</button>
       <button type="button" class="qty-stepper-inc" tabindex="-1" aria-hidden="true">${PLUS}</button>`;
-    box.insertBefore(buttons, box.firstChild);
+    box.append(buttons);
     const dec = buttons.querySelector('.qty-stepper-dec');
     const inc = buttons.querySelector('.qty-stepper-inc');
     const t = global.NestI18n?.t;
@@ -177,19 +177,8 @@
       return Number.isFinite(step) && step > 0 ? step : 1;
     };
 
-    // The value box fits its value, but always keeps room for the step's
-    // decimals ("0" reserves "0.5" when stepping by 0.5), so stepping
-    // doesn't make the field jump back and forth; it grows only when a
-    // whole-number digit is added (9.5 → 10).
-    function reserveWidth(value) {
-      const whole = String(Math.trunc(Math.abs(Number.isFinite(value) ? value : 0))).length + (value < 0 ? 1 : 0);
-      const places = decimals(stepSize());
-      box.style.setProperty('--value-chars', String(whole + (places ? places + 1 : 0)));
-    }
-
     function refresh() {
       const value = Number.parseFloat(input.value);
-      reserveWidth(value);
       const min = bound('min');
       const max = bound('max');
       dec.disabled = input.disabled || (min !== null && Number.isFinite(value) && value <= min);
