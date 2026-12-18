@@ -1028,4 +1028,5 @@ function registerSparrowIpc() {
 
 module.exports = {
   registerSparrowIpc,
+  resolveNativeExecutable,
 };

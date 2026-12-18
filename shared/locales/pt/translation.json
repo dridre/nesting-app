@@ -679,5 +679,32 @@
     "zoomIn": "Aproximar",
     "zoomOut": "Afastar",
     "zoomFit": "Ver a peça inteira"
+  },
+  "remnants": {
+    "library": "Biblioteca de retalhos",
+    "saveOnExport": "Guardar as sobras como retalhos ao exportar",
+    "importDxf": "Importar DXF",
+    "noContour": "Nenhum contorno encontrado em {{name}}",
+    "name": "Nome",
+    "empty": "Ainda não há retalhos.",
+    "free": "{{percent}} % livre",
+    "remove": "Eliminar retalho",
+    "confirmRemove": "Eliminar o retalho «{{name}}»?",
+    "defaultName": "Folha {{sheet}} · {{date}}",
+    "saved": "{{count}} retalhos guardados",
+    "failed": "Não foi possível atualizar os retalhos: {{message}}",
+    "use": "Usar {{name}} no próximo encaixe",
+    "useHint": "Marque para encher primeiro este retalho no próximo encaixe",
+    "tab": "Retalho: {{name}}",
+    "filling": "A encher retalhos…",
+    "usedUp": "{{count}} retalhos usados removidos",
+    "noMirrorTrials": "Não é possível usar retalhos enquanto se testam os dois lados espelhados",
+    "useShort": "Usar",
+    "useNext": "Usar no próximo encaixe",
+    "preview": "Ver em grande",
+    "askTitle": "Guardar as sobras?",
+    "keep": "Guardar",
+    "keepChosen": "Guardar selecionados",
+    "keepNone": "Não guardar"
   }
 }

@@ -14,6 +14,7 @@ const { registerExportReportIpc } = require('./main/ipc/export-report');
 const { registerFeedbackIpc } = require('./main/ipc/feedback');
 const { registerJobFilesIpc } = require('./main/ipc/job-files');
 const { registerEngraveImagesIpc } = require('./main/ipc/engrave-images');
+const { registerRemnantsIpc } = require('./main/ipc/remnants');
 
 initializeDiagnostics({
   productName: packageJson.productName || 'Kenzap Nesting',
@@ -29,5 +30,6 @@ registerExportReportIpc();
 registerFeedbackIpc();
 registerJobFilesIpc({ getMainWindow });
 registerEngraveImagesIpc({ getMainWindow });
+registerRemnantsIpc();
 
 initializeApp({ isDevMode, isDxfDebugMode });

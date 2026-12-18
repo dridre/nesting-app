@@ -666,5 +666,32 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomFit": "Show the whole part"
+  },
+  "remnants": {
+    "library": "Remnant library",
+    "saveOnExport": "Save offcuts as remnants when exporting",
+    "importDxf": "Import DXF",
+    "noContour": "No contour found in {{name}}",
+    "name": "Name",
+    "empty": "No remnants yet.",
+    "free": "{{percent}} % free",
+    "remove": "Delete remnant",
+    "confirmRemove": "Delete the remnant \"{{name}}\"?",
+    "defaultName": "Sheet {{sheet}} · {{date}}",
+    "saved": "{{count}} remnants saved",
+    "failed": "Could not update the remnants: {{message}}",
+    "use": "Use {{name}} in the next nest",
+    "useHint": "Tick to fill this remnant first in the next nest",
+    "tab": "Remnant: {{name}}",
+    "filling": "Filling remnants…",
+    "usedUp": "{{count}} used remnants removed",
+    "noMirrorTrials": "Remnants cannot be used while trying both mirror sides",
+    "useShort": "Use",
+    "useNext": "Use in the next nest",
+    "preview": "View large",
+    "askTitle": "Keep what is left?",
+    "keep": "Keep",
+    "keepChosen": "Keep selected",
+    "keepNone": "Don't keep"
   }
 }
