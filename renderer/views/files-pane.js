@@ -3,7 +3,7 @@
 (function defineFilesPane(globalScope) {
   function createFilesPane({ state, dom, schedulePersistJobState, hydrateFileShapesForList, showMessage = () => {}, onEngraveImagesChanged = () => {} }) {
     const t = globalScope.NestI18n.t;
-    const { uid, formatBytes, effectiveFileQty, totalPartCount, escapeHtml } = globalScope.NestHelpers;
+    const { uid, formatBytes, effectiveFileQty, totalPartCount, escapeHtml, quantityFromFileName } = globalScope.NestHelpers;
     state.partFitWarnings = Array.isArray(state.partFitWarnings) ? state.partFitWarnings : [];
 
     function fitWarningForFile(fileId) {
@@ -308,7 +308,9 @@
             size: f.size || 0,
             path: f.path || null,
             bookmark: f.bookmark || null,
-            qty: 1,
+            // "…-qty4.dxf" starts at 4. Parsing copies the file quantity to
+            // each sketch, so a multi-sketch file means four of every sketch.
+            qty: quantityFromFileName(f.name) || 1,
           };
           state.files.push(file);
           newlyAdded.push(file);
