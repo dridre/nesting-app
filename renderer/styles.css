@@ -3816,6 +3816,20 @@ select optgroup {
 @keyframes preset-flash { from { background: rgba(79,142,247,.22); } to { background: transparent; } }
 .setting-row.preset-flash { animation: preset-flash 1.6s ease-out; border-radius: var(--radius-sm); }
 #laserPresetHint.applied { color: var(--text); }
+.laser-preset-list li { display: flex; align-items: stretch; }
+.laser-preset-delete {
+  flex: none;
+  width: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.laser-preset-delete:hover, .laser-preset-delete:focus-visible { background: var(--surface3); color: var(--text); outline: none; }
+.laser-own-preset { margin-top: 8px; }
+.laser-own-actions { display: flex; gap: 6px; justify-content: flex-end; }
 
 #settingsModal [data-gcode-only] select { width: 160px; }
 

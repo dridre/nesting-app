@@ -524,6 +524,14 @@
             <select id="laserPresetMaterial" disabled></select>
           </div>
           <ul class="laser-preset-list" id="laserPresetList" aria-label="Presets"></ul>
+          <div class="setting-row laser-own-preset">
+            <label for="laserOwnMaterial" data-i18n="settings.laserOwnLabel">Save mine</label>
+            <input type="text" id="laserOwnMaterial" maxlength="120" placeholder="Material, e.g. MDF 3 mm" data-i18n-placeholder="settings.laserOwnMaterial" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="laser-own-actions">
+            <button type="button" class="btn-secondary btn-sm" id="laserSaveCut" data-i18n="settings.laserSaveCut">Save cutting</button>
+            <button type="button" class="btn-secondary btn-sm" id="laserSaveEngrave" data-i18n="settings.laserSaveEngrave">Save engraving</button>
+          </div>
           <div class="setting-hint" id="laserPresetHint"></div>
         </div>
 

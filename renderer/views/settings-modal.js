@@ -419,7 +419,13 @@
 
     function bind() {
       buildSettingsTabs();
-      globalScope.NestLaserPresets?.createLaserPresets({ apply: applyPresetValues }).bind();
+      globalScope.NestLaserPresets?.createLaserPresets({
+        apply: applyPresetValues,
+        read: key => {
+          const field = settingsFields.find(entry => entry.dataset.settingKey === key);
+          return field ? settingFieldValue(field) : undefined;
+        },
+      }).bind();
       // Number fields get the same − | + stepper as part quantities.
       settingsFields
         .filter(field => field.type === 'number' && field.parentElement?.classList.contains('input-with-unit'))
