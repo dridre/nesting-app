@@ -8,9 +8,24 @@ const { f, entityToSVGStr } = require('../../renderer/utils/dxf-svg');
 const LASER_COLORS = { engrave: '#0000FF', cut: '#FF0000', sheet: '#00FF00' };
 const KIND_ORDER = ['engrave', 'cut', 'sheet'];
 
-// DXF color 7 is "white on dark, black on light"; on an SVG page it must be black.
-const hex = color => Number.isInteger(color) && color !== 0xFFFFFF
-  ? `#${color.toString(16).padStart(6, '0')}` : '#000000';
+// Only literal RGB values may enter SVG attributes.
+function hex(color) {
+  if (Number.isInteger(color) && color >= 0 && color <= 0xFFFFFF) {
+    return '#' + color.toString(16).padStart(6, '0');
+  }
+  return typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color) ? color : undefined;
+}
+
+// Preserve the RGB value before the DXF writer approximates it with an ACI.
+// For an explicit ACI, let dxf-parser resolve its full palette on readback.
+function sourceColor(entity, layer) {
+  const override = hex(entity.trueColor) ?? hex(entity.color);
+  if (override) return override;
+  const aci = entity.colorNumber ?? entity.colorIndex ?? entity.aci;
+  if (aci && aci !== 256) return undefined;
+  if (layer?.sourceColor != null) return hex(layer.sourceColor);
+  return hex(layer?.trueColor) ?? hex(layer?.color);
+}
 
 // Polylines keep their bulges as true arcs; the joined cut paths are polylines.
 function polylinePath(entity, ox, maxY) {
@@ -85,18 +100,18 @@ function orderForLaser(paths, cursor) {
   return ordered;
 }
 
-// style: 'laser' (cut red, engrave blue, optimized order) or 'layers' (source colors, file order).
-// startCorner names the sheet corner the laser path starts from.
-function dxfToSvg(dxfText, bbox, { style = 'laser', startCorner = 'top-left', engravingLayers = [], sheetLayer = null } = {}) {
+// style: 'laser' (cut red, engrave blue, optimized order) or 'layers' (source
+// colors, file order). startCorner names the sheet corner the laser path starts from.
+function dxfToSvg(dxfText, bbox, { style = 'layers', startCorner = 'top-left', engravingLayers = [], sheetLayer = null, colorsByHandle } = {}) {
   const parsed = new DxfParser().parseSync(dxfText);
   const layers = parsed.tables?.layer?.layers || {};
   const engraving = new Set(engravingLayers);
   const width = Math.max(0, bbox.maxX - bbox.minX), height = Math.max(0, bbox.maxY - bbox.minY);
   let paths = (parsed.entities || []).map(entity => {
-    const box = geometry.entityBBox(entity);
-    if (!box) return null;
     const kind = entity.layer === sheetLayer ? 'sheet' : engraving.has(entity.layer) ? 'engrave' : 'cut';
-    return { entity, box, kind, ...pathEnds(entity, box) };
+    if (style !== 'laser') return { entity, kind };
+    const box = geometry.entityBBox(entity);
+    return box && { entity, box, kind, ...pathEnds(entity, box) };
   }).filter(Boolean);
   if (style === 'laser') {
     paths = orderForLaser(paths, {
@@ -105,7 +120,13 @@ function dxfToSvg(dxfText, bbox, { style = 'laser', startCorner = 'top-left', en
     });
   }
   const body = paths.map(({ entity, kind }) => {
-    const color = style === 'laser' ? LASER_COLORS[kind] : hex(entity.color ?? layers[entity.layer]?.color);
+    let color = LASER_COLORS[kind];
+    if (style !== 'laser') {
+      const original = colorsByHandle?.get(entity.handle);
+      const indexed = entity.color == null ? layers[entity.layer] : entity;
+      // Only the adaptive foreground (ACI 7) changes on a white page. Explicit white stays white.
+      color = hex(original) ?? (indexed?.colorIndex === 7 ? '#000000' : hex(indexed?.color) ?? '#000000');
+    }
     const stroke = 'stroke-width="0.1"';
     if (entity.type === 'LWPOLYLINE' || entity.type === 'POLYLINE') {
       const d = polylinePath(entity, bbox.minX, bbox.maxY);
@@ -135,4 +156,4 @@ ${body}
 `;
 }
 
-module.exports = { dxfToSvg, svgFromPaths, polylinePath, orderForLaser };
+module.exports = { dxfToSvg, svgFromPaths, polylinePath, orderForLaser, sourceColor };

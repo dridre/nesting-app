@@ -170,6 +170,7 @@
       sourceLayers[targetIndex - 1] = {
         name: batchTemplate?.name || globalScope.NestSettings.engravingLayerName(settings?.engravingLayer) || `Layer ${targetIndex}`,
         color: batchTemplate?.color || sourceLayers[targetIndex - 1]?.color || fallbackColor,
+        sourceColor: batchTemplate?.sourceColor ?? sourceLayers[targetIndex - 1]?.sourceColor,
       };
       return sourceLayers.filter(Boolean);
     }
