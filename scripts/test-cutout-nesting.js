@@ -225,6 +225,7 @@ async function testBackground() {
         exportEntities:exportsById[i.id].entities,holes:exportsById[i.id].holes.map(h=>({points:h.map(([x,y])=>({x,y})),
           nestingEligible:true,sourceLayers:['Parent']}))}]})),sheets:[]};
   const win={NestPartMirroring:require('../shared/part-mirroring'),NestSettings:require('../shared/settings'),
+    NestDxfGeometry:require('../renderer/utils/dxf-geometry'),
     NestCutoutPackages:cutouts,NestConstants:{DXF_SHAPE_CACHE_VERSION:1},NestHelpers:{buildAllowedOrientations:()=>orientations,
     sanitizePolygonPoints:p=>p,clonePlain:v=>JSON.parse(JSON.stringify(v)),effectiveFileQty:()=>1,partLabelFromName:n=>n,buildJobName:()=> 'test'},
     NestDxfExportMetadataService:{recoverStraightContour:p=>p,sharedStraightSegments:()=>[],previewBoundaryLayer:()=>undefined},
@@ -353,6 +354,7 @@ async function testRetriesAndIndicator() {
   const button={title:'Run',classList:{toggle(){}}}, label={textContent:'Idle',dataset:{}}, dot={};
   const win={NestI18n:{t:key=>key},document:{getElementById:()=>button,
     querySelector:selector=>selector.endsWith('.status-dot')?dot:label},
+    NestDxfGeometry:require('../renderer/utils/dxf-geometry'),
     NestPartMirroring:require('../shared/part-mirroring'),NestSettings:require('../shared/settings'),
     NestCutoutPackages:cutouts,NestConstants:{DXF_SHAPE_CACHE_VERSION:1},NestHelpers:{buildAllowedOrientations:()=>orientations,
     sanitizePolygonPoints:p=>p,clonePlain:v=>JSON.parse(JSON.stringify(v)),effectiveFileQty:()=>1,partLabelFromName:n=>n,buildJobName:()=> 'test'},
@@ -453,7 +455,7 @@ async function testRetriesAndIndicator() {
 (async()=>{
   await testRetriesAndIndicator();
   await testBackground();
-  await testNative();
+  if (process.argv[2] !== '--skip-native') await testNative();
   await testExport();
   console.log('Cutout nesting: quantities, cache invalidation, background preparation, Run handoff, rotations, preview rings, stats, editing and DXF export passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -264,8 +264,10 @@
           const extractedPoints = sanitizePolygonPoints(shape.polygonPoints);
           const engravingIndex = engravingLayerIndex(settings, file.layers || []);
           const engravingLayer = engravingIndex === null ? null : file.layers?.[engravingIndex - 1]?.name;
-          const points = globalScope.NestDxfExportMetadataService.recoverStraightContour(
+          const contour = globalScope.NestDxfGeometry.createNestingContour(shape.exportEntities || [], engravingLayer);
+          const recovered = globalScope.NestDxfExportMetadataService.recoverStraightContour(
             extractedPoints, shape.exportEntities || [], engravingLayer);
+          const points = contour(recovered);
           if (points.length < 3) return;
           const itemId = nextId++;
           const eligibleHoles = (shape.holes || []).filter(hole => hole.nestingEligible === true
@@ -278,8 +280,12 @@
           const materialHoles = (shape.holes || []).filter(hole =>
             !(engravingLayer !== null && hole.sourceLayers?.includes(engravingLayer))
             && (cutLayer === undefined || (hole.sourceLayers?.length === 1 && hole.sourceLayers[0] === cutLayer)));
-          const holeRings = holes => holes.map(hole => sanitizePolygonPoints(hole.points || []))
-            .filter(ring => ring.length >= 3).map(ring => ring.map(point => [point.x, point.y]));
+          // Keep the same coordinates for display, material and nesting. The
+          // layout editor distinguishes extra linework by comparing rings.
+          const rings = new Map((shape.holes || []).map(hole => [
+            hole, contour(sanitizePolygonPoints(hole.points || []), true).map(p => [p.x, p.y]),
+          ]));
+          const holeRings = (holes, min = 3) => holes.map(hole => rings.get(hole)).filter(ring => ring.length >= min);
 
           items.push({
             id: itemId,
@@ -303,12 +309,7 @@
             layers: prepareOnly ? [] : clonePlain(synthesizeEngravingLayer(file.layers || [], settings, file.id)),
             entities: prepareOnly ? [] : clonePlain(shape.exportEntities || []),
             polygon: points.map(point => [point.x, point.y]),
-            holes: clonePlain(
-              (shape.holes || [])
-                .map(hole => sanitizePolygonPoints(hole?.points || []))
-                .filter(holePoints => holePoints.length >= (settings.allowCutoutNesting ? 3 : 4))
-                .map(holePoints => holePoints.map(point => [point.x, point.y]))
-            ),
+            holes: holeRings(shape.holes || [], settings.allowCutoutNesting ? 3 : 4),
             cutout_holes: holeRings(eligibleHoles),
             material_holes: holeRings(materialHoles),
             // Left out of hole preparation, whose cache key is this payload.
