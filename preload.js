@@ -94,6 +94,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
   pickRecentJob: (position) => ipcRenderer.invoke('pick-recent-job', position),
   laserPresets: () => ipcRenderer.invoke('laser-presets'),
   chooseEngraveImage: (options) => ipcRenderer.invoke('choose-engrave-image', options),
+  lastNest: {
+    load: () => ipcRenderer.invoke('last-nest-load'),
+    save: nest => ipcRenderer.invoke('last-nest-save', nest),
+    editor: () => ipcRenderer.invoke('last-nest-editor'),
+  },
   remnants: {
     list: () => ipcRenderer.invoke('remnants-list'),
     add: remnant => ipcRenderer.invoke('remnants-add', remnant),
