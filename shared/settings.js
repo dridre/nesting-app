@@ -1,6 +1,10 @@
 'use strict';
 
 (function defineNestSettings(globalScope) {
+  const COST_CURRENCIES = [
+    'EUR', 'USD', 'GBP', 'CAD', 'AUD', 'NZD', 'SGD', 'CHF', 'CNY', 'JPY', 'INR',
+    'BRL', 'MXN', 'PLN', 'TRY', 'IDR', 'RUB', 'UAH', 'SEK', 'NOK', 'DKK', 'ZAR', 'AED', 'SAR',
+  ];
   const SKETCH_CONTOUR_METHODS = [
     'auto',
     'arrangement',
@@ -90,6 +94,7 @@
     cutSpeed: 0,
     pierceTime: 0.5,
     machineRate: 0,
+    costCurrency: '',
     exportFormat: 'dxf',
     svgStyle: 'laser',
     svgStartCorner: 'top-left',
@@ -325,7 +330,11 @@
       : Math.min(8, Math.max(1, Math.trunc(Number(normalized.parallelAttempts) || SETTINGS_DEFAULTS.parallelAttempts)));
     normalized.partSpacing = Math.max(0, Number(normalized.partSpacing) || 0);
     normalized.sheetMargin = Math.max(0, Number(normalized.sheetMargin) || 0);
-    for (const key of ['cutSpeed', 'machineRate']) normalized[key] = Math.max(0, Number(normalized[key]) || 0);
+    for (const key of ['cutSpeed', 'machineRate']) {
+      const value = Number(normalized[key]);
+      normalized[key] = Number.isFinite(value) ? Math.max(0, value) : 0;
+    }
+    if (!COST_CURRENCIES.includes(normalized.costCurrency)) normalized.costCurrency = '';
     const pierceTime = Number(normalized.pierceTime);
     normalized.pierceTime = Number.isFinite(pierceTime) && pierceTime >= 0
       ? pierceTime : SETTINGS_DEFAULTS.pierceTime;
@@ -350,6 +359,7 @@
   }
 
   const settingsApi = {
+    COST_CURRENCIES,
     SETTINGS_DEFAULTS,
     SKETCH_CONTOUR_METHODS,
     SHEET_WIDTH_PRIORITY_WEIGHTS,
