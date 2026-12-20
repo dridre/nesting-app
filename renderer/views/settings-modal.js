@@ -290,54 +290,114 @@
       if (unavailableHint) unavailableHint.hidden = !unsupported;
     }
 
-    // Each settings section becomes a tab in a side menu, so the dialog shows
-    // one section at a time instead of one long scroll.
-    function buildSettingsTabs() {
-      const body = dom.settingsModal?.querySelector?.('.modal-body');
-      const sections = Array.from(body?.querySelectorAll(':scope > .settings-section') || []);
-      if (!sections.length) return;
-      const nav = document.createElement('nav');
-      nav.className = 'settings-nav';
-      nav.setAttribute('role', 'tablist');
-      nav.setAttribute('aria-orientation', 'vertical');
-      const tabs = sections.map((section, index) => {
-        const title = section.querySelector('.settings-section-title');
-        const tab = document.createElement('button');
-        tab.type = 'button';
-        tab.className = 'settings-tab';
-        tab.id = `settingsTab${index}`;
-        tab.setAttribute('role', 'tab');
-        if (title?.dataset.i18n) tab.dataset.i18n = title.dataset.i18n;
-        tab.textContent = title?.textContent || '';
-        section.setAttribute('role', 'tabpanel');
-        section.setAttribute('aria-labelledby', tab.id);
-        tab.addEventListener('click', () => select(index));
-        nav.append(tab);
-        return tab;
+    // ── Pages and search ───────────────────────────────────────────────────
+    // The sidebar shows one page at a time; typing in the search box shows
+    // the matching rows of every page instead.
+    const modalRoot = dom.settingsModal;
+    const navItems = () => Array.from(modalRoot?.querySelectorAll?.('[data-settings-target]') || []);
+    const pages = () => Array.from(modalRoot?.querySelectorAll?.('[data-settings-page]') || []);
+    const searchField = () => document.getElementById('settingsSearch');
+    let currentPage = 'general';
+
+    function showPage(name, { focus = false } = {}) {
+      if (!pages().some(page => page.dataset.settingsPage === name)) return;
+      currentPage = name;
+      navItems().forEach(item => {
+        const on = item.dataset.settingsTarget === name;
+        item.setAttribute('aria-selected', String(on));
+        item.tabIndex = on ? 0 : -1;
+        if (on && focus) item.focus();
       });
-      function select(index) {
-        sections.forEach((section, i) => {
-          section.hidden = i !== index;
-          tabs[i].setAttribute('aria-selected', String(i === index));
-          tabs[i].tabIndex = i === index ? 0 : -1;
+      pages().forEach(page => { page.hidden = page.dataset.settingsPage !== name; });
+      const content = document.getElementById('settingsContent');
+      if (content) content.scrollTop = 0;
+    }
+
+    const searchText = node => (node?.textContent || '').toLocaleLowerCase();
+
+    function applySearch(rawQuery) {
+      const query = String(rawQuery || '').trim().toLocaleLowerCase();
+      const layout = modalRoot?.querySelector?.('.settings-layout');
+      layout?.classList.toggle('is-searching', !!query);
+      let matches = 0;
+      pages().forEach(page => {
+        const pageHit = !!query && searchText(page.querySelector('.settings-page-title')).includes(query);
+        let pageMatches = 0;
+        page.querySelectorAll('.settings-group').forEach(group => {
+          const groupHit = pageHit || (!!query && searchText(group.querySelector('.settings-group-title')).includes(query));
+          let groupMatches = 0;
+          group.querySelectorAll('.setting-row').forEach(row => {
+            const label = row.querySelector('label, .setting-label');
+            const hit = !query || groupHit || searchText(label).includes(query);
+            row.classList.toggle('is-search-miss', !hit);
+            if (hit && !row.hidden && !row.style?.display) groupMatches += 1;
+          });
+          group.classList.toggle('is-search-miss', !!query && !groupMatches);
+          pageMatches += groupMatches;
         });
-        body.scrollTop = 0;
-      }
-      nav.addEventListener('keydown', event => {
-        const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-        if (!step) return;
-        event.preventDefault();
-        const next = (tabs.indexOf(document.activeElement) + step + tabs.length) % tabs.length;
-        select(next);
-        tabs[next].focus();
+        page.classList.toggle('is-search-miss', !!query && !pageMatches);
+        matches += pageMatches;
       });
-      body.prepend(nav);
-      body.classList.add('settings-tabs');
-      select(0);
+      const empty = document.getElementById('settingsNoResults');
+      if (empty) {
+        empty.hidden = !query || matches > 0;
+        if (!empty.hidden) empty.textContent = t('settings.noResults', { query: String(rawQuery).trim() });
+      }
+      if (!query) showPage(currentPage);
+    }
+
+    function resetPage(page) {
+      if (!page) return;
+      const defaults = normalizeDialogSettings(dialogDefaults());
+      const values = collectSettingsFromDialog();
+      page.querySelectorAll('[data-setting-key]').forEach(field => {
+        const key = field.dataset.settingKey;
+        values[key] = defaults[key];
+      });
+      applySettingsToDialog(values);
+    }
+
+    function clearSearch() {
+      const field = searchField();
+      if (field) field.value = '';
+      applySearch('');
+    }
+
+    function bindPages() {
+      navItems().forEach(item => {
+        item.addEventListener('click', () => {
+          clearSearch();
+          showPage(item.dataset.settingsTarget);
+        });
+        item.addEventListener('keydown', event => {
+          const items = navItems();
+          const at = items.indexOf(item);
+          const next = {
+            ArrowDown: items[(at + 1) % items.length],
+            ArrowUp: items[(at - 1 + items.length) % items.length],
+            Home: items[0],
+            End: items[items.length - 1],
+          }[event.key];
+          if (!next) return;
+          event.preventDefault();
+          clearSearch();
+          showPage(next.dataset.settingsTarget, { focus: true });
+        });
+      });
+      const field = searchField();
+      field?.addEventListener('input', () => applySearch(field.value));
+      field?.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !field.value) return;
+        // Escape clears the search and shows the current page again.
+        event.preventDefault();
+        event.stopPropagation();
+        clearSearch();
+      });
     }
 
     function openSettingsDialog() {
       applySettingsToDialog(currentNestingSettings());
+      clearSearch();
       dom.settingsModal.classList.add('open');
     }
 
@@ -438,18 +498,17 @@
         if (!field) continue;
         applySettingFieldValue(field, value, dialogUnitSystem);
         field.nestStepper?.refresh();
-        // Flash the row so a change on this or another tab is noticed.
+        // Flash the row so a change on this or another page is noticed.
         const row = field.closest('.setting-row');
         row?.classList.remove('preset-flash');
         void row?.offsetWidth;
         row?.classList.add('preset-flash');
-        // Dropped once played, or it would replay each time the tab is shown.
+        // Dropped once played, or it would replay each time the page is shown.
         row?.addEventListener('animationend', () => row.classList.remove('preset-flash'), { once: true });
       }
     }
 
     function bind() {
-      buildSettingsTabs();
       globalScope.NestLaserPresets?.createLaserPresets({
         apply: applyPresetValues,
         read: key => {
@@ -480,13 +539,16 @@
         }
       });
       document.getElementById('sharedEdgesHintAction')?.addEventListener('click', setSpacingToZeroForSharedEdges);
+      bindPages();
       // Refresh dynamic text alongside the static data-i18n nodes.
       globalScope.addEventListener('nest-language-changed', () => {
         updateSharedEdgesAvailability();
         updatePierceLabels();
+        applySearch(searchField()?.value);
       });
       dom.openSettings.addEventListener('click', openSettingsDialog);
       dom.closeSettings.addEventListener('click', closeSettingsDialog);
+      dom.cancelSettings?.addEventListener('click', closeSettingsDialog);
       measurementSystemField?.addEventListener('change', () => {
         const valuesMm = new Map(settingsFields
           .filter(field => lengthSettingKeys.has(field.dataset.settingKey))
@@ -509,16 +571,10 @@
           console.error('[Settings] Failed to persist settings:', err);
         }
       });
-      dom.resetSettings.addEventListener('click', async () => {
-        state.settings = normalizeDialogSettings(dialogDefaults());
-        applySettingsToDialog(state.settings);
-        try {
-          await persistCurrentSettings();
-          await applyAppearanceSettings();
-          if (typeof onSettingsApplied === 'function') onSettingsApplied();
-        } catch (err) {
-          console.error('[Settings] Failed to reset settings:', err);
-        }
+      // Each page's reset puts that page's defaults in the form; nothing is
+      // saved until Apply, so Cancel still undoes it.
+      modalRoot?.querySelectorAll?.('[data-settings-reset]').forEach(button => {
+        button.addEventListener('click', () => resetPage(button.closest('[data-settings-page]')));
       });
     }
 
@@ -529,6 +585,7 @@
       persistCurrentSettings,
       applySettingsToDialog,
       open: openSettingsDialog,
+      showPage,
       close: closeSettingsDialog,
       bind,
     };
