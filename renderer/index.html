@@ -608,6 +608,13 @@
             <section class="settings-group">
               <h3 class="settings-group-title" data-i18n="settings.laserCutting">Cutting</h3>
               <div class="settings-card">
+                <div class="setting-row">
+                  <label for="laserCutSpeed" title="Average cutting speed of your machine for this material. Used to estimate cut time; 0 hides the estimate." data-i18n="settings.cutSpeed" data-i18n-title="settings.cutSpeedHelp">Cutting speed</label>
+                  <div class="input-with-unit">
+                    <input id="laserCutSpeed" type="number" value="0" min="0" step="any" data-stepper-step="100" />
+                    <span class="unit"><span data-length-unit>mm</span>/min</span>
+                  </div>
+                </div>
                 <div class="setting-row" data-gcode-only>
                   <label title="Laser power while cutting, at the cutting speed set in Cut time and cost." data-i18n-title="settings.cutPowerHelp" data-i18n="settings.cutPower">Cutting power</label>
                   <div class="input-with-unit">
@@ -643,7 +650,6 @@
                     <span class="unit" data-length-unit>mm</span>
                   </div>
                 </div>
-                <div class="setting-hint" data-i18n="settings.cutSpeedOnMachine">The cutting speed is on the Machine page.</div>
                 <div class="setting-hint" id="gcodeOnlyHint" data-i18n="settings.gcodeOnlyHint">Power, passes, engraving and machine are used when the export format is G-code (Export tab).</div>
               </div>
             </section>

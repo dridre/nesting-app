@@ -45,6 +45,14 @@
     const t = globalScope.NestI18n.t;
     const devOnlyRows = Array.from(document.querySelectorAll('[data-dev-only-setting]'));
     const workersField = settingsFields.find(field => field.dataset.settingKey === 'workers');
+    // The Laser page shows the Machine page's cutting speed too; only #cutSpeed is saved.
+    const cutSpeedField = settingsFields.find(field => field.dataset.settingKey === 'cutSpeed');
+    const cutSpeedMirror = document.getElementById('laserCutSpeed');
+    function copyCutSpeed(from, to) {
+      if (!from || !to) return;
+      to.value = from.value;
+      to.nestStepper?.refresh();
+    }
     if (workersField && navigator.hardwareConcurrency) workersField.max = String(navigator.hardwareConcurrency);
     let isDevBuild = false;
     let dialogUnitSystem = resolveMeasurementSystem(SETTINGS_DEFAULTS.measurementSystem);
@@ -84,6 +92,7 @@
         : `${value}`;
       if (field.dataset.settingKey === 'cutSpeed') {
         displayedSpeed = { system: unitSystem, text: field.value, mm: value };
+        copyCutSpeed(field, cutSpeedMirror);
       }
       if (typeof field._syncCustomSelect === 'function') field._syncCustomSelect();
     }
@@ -140,6 +149,7 @@
       settingsFields.forEach(field => {
         if (field.dataset.settingKey === 'cutSpeed') {
           field.dataset.stepperStep = dialogUnitSystem === 'imperial' ? '1' : '100';
+          if (cutSpeedMirror) cutSpeedMirror.dataset.stepperStep = field.dataset.stepperStep;
           return;
         }
         // Only the spacing fields share this step; the others keep their own.
@@ -520,6 +530,9 @@
       settingsFields
         .filter(field => field.type === 'number' && field.parentElement?.classList.contains('input-with-unit'))
         .forEach(field => globalScope.NestQtyStepper?.enhanceNumberField(field));
+      if (cutSpeedMirror) globalScope.NestQtyStepper?.enhanceNumberField(cutSpeedMirror);
+      cutSpeedMirror?.addEventListener('input', () => copyCutSpeed(cutSpeedMirror, cutSpeedField));
+      cutSpeedField?.addEventListener('input', () => copyCutSpeed(cutSpeedField, cutSpeedMirror));
       imagePassesField?.addEventListener('input', renderImageDirections);
       partSpacingField?.addEventListener('input', () => {
         updateSharedEdgesAvailability();
