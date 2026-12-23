@@ -300,7 +300,7 @@
         laser: {
           kerfWidth: settings.kerfWidth, tabCount: settings.tabCount, tabWidth: settings.tabWidth,
           cutSpeed: settings.cutSpeed, cutPower: settings.cutPower, engraveSpeed: settings.engraveSpeed,
-          engravePower: settings.engravePower, passes: settings.laserPasses, maxPower: settings.laserMaxPower,
+          engravePower: settings.engravePower, passes: settings.laserPasses, passOrder: settings.laserPassOrder, maxPower: settings.laserMaxPower,
           mode: settings.laserMode,
           image: {
             speed: settings.imageSpeed, power: settings.imagePower, linesPerMm: settings.imageLinesPerMm,

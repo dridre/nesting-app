@@ -8,12 +8,15 @@
 // The sheet outline is never cut. Part pictures (images, see
 // raster-engrave.js) are engraved first, then engraving lines, then cuts,
 // so nothing is burnt on a part that has already dropped out.
+// passOrder 'sheet' cuts every contour once, then again, so the wood cools
+// between passes and parts drop out at the end; 'part' gives each contour all
+// its passes before moving on.
 const { rasterGcode } = require('./raster-engrave');
 
 const DIRECTIONS = { 0: 'horizontal', 90: 'vertical', 45: 'diagonal /', 135: 'diagonal \\' };
 
 function gcodeFromPaths(paths, {
-  bbox, name = 'sheet', cutSpeed, cutPower = 100, engraveSpeed, engravePower = 20, passes = 1, maxPower = 1000, mode = 'M4',
+  bbox, name = 'sheet', cutSpeed, cutPower = 100, engraveSpeed, engravePower = 20, passes = 1, passOrder = 'sheet', maxPower = 1000, mode = 'M4',
   images = null,
 }) {
   const laserOn = mode === 'M3' ? 'M3' : 'M4';
@@ -25,7 +28,7 @@ function gcodeFromPaths(paths, {
     `; ${String(name).replace(/[\r\n]+/g, ' ')} - Kenzap Nesting`,
     `; ${n(bbox.maxX - bbox.minX)} x ${n(bbox.maxY - bbox.minY)} mm, origin bottom-left`,
     // Readable settings: senders show the file as is, so open it in a text editor.
-    `; Cut: ${Math.round(cutSpeed)} mm/min (F), power ${cutPower}% = S${power(cutPower)} of ${maxPower}, ${passes} pass(es)`,
+    `; Cut: ${Math.round(cutSpeed)} mm/min (F), power ${cutPower}% = S${power(cutPower)} of ${maxPower}, ${passes} pass(es)${passes > 1 ? (passOrder === 'part' ? ', all passes per contour' : ', whole sheet per pass') : ''}`,
     `; Engrave: ${Math.round(engraveSpeed)} mm/min (F), power ${engravePower}% = S${power(engravePower)} of ${maxPower}`,
     `; Laser mode: ${laserOn} (${laserOn === 'M3' ? 'constant' : 'dynamic'} power)`,
   ];
@@ -43,17 +46,19 @@ function gcodeFromPaths(paths, {
       ...images, maxPower, laserOn, point: (px, py) => `X${n(px - bbox.minX)} Y${n(py - bbox.minY)}`,
     }));
   }
-  for (const path of paths) {
-    if (path.kind === 'sheet' || path.points.length < 2) continue;
+  const drawn = paths.filter(path => path.kind !== 'sheet' && path.points.length >= 2);
+  const cuts = drawn.filter(path => path.kind !== 'engrave');
+  const runs = passOrder === 'part'
+    ? drawn.flatMap(path => Array(path.kind === 'engrave' ? 1 : passes).fill(path))
+    : [...drawn.filter(path => path.kind === 'engrave'), ...Array.from({ length: passes }, () => cuts).flat()];
+  for (const path of runs) {
     const engrave = path.kind === 'engrave';
     const speed = Math.round(engrave ? engraveSpeed : cutSpeed);
     const strength = power(engrave ? engravePower : cutPower);
     const points = path.closed ? [...path.points, path.points[0]] : path.points;
-    for (let pass = 0; pass < (engrave ? 1 : passes); pass++) {
-      lines.push(`G0 X${x(points[0])} Y${y(points[0])}`, `${laserOn} S${strength}`);
-      points.slice(1).forEach((point, i) => lines.push(`G1 X${x(point)} Y${y(point)}${i === 0 ? ` F${speed}` : ''}`));
-      lines.push('M5');
-    }
+    lines.push(`G0 X${x(points[0])} Y${y(points[0])}`, `${laserOn} S${strength}`);
+    points.slice(1).forEach((point, i) => lines.push(`G1 X${x(point)} Y${y(point)}${i === 0 ? ` F${speed}` : ''}`));
+    lines.push('M5');
   }
   lines.push('G0 X0 Y0', 'M2', '');
   return lines.join('\n');

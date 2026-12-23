@@ -107,6 +107,7 @@
     engraveSpeed: 3000,
     engravePower: 20,
     laserPasses: 1,
+    laserPassOrder: 'sheet',
     laserMaxPower: 1000,
     laserMode: 'M4',
     imageSpeed: 3000,
@@ -258,6 +259,7 @@
     normalized.laserPasses = Math.min(20, Math.max(1, Math.trunc(Number(normalized.laserPasses) || 1)));
     normalized.laserMaxPower = Math.max(1, Math.trunc(Number(normalized.laserMaxPower) || SETTINGS_DEFAULTS.laserMaxPower));
     if (!['M3', 'M4'].includes(normalized.laserMode)) normalized.laserMode = SETTINGS_DEFAULTS.laserMode;
+    if (!['sheet', 'part'].includes(normalized.laserPassOrder)) normalized.laserPassOrder = SETTINGS_DEFAULTS.laserPassOrder;
     normalized.imageSpeed = Math.max(0, Number(normalized.imageSpeed) || 0);
     normalized.imagePower = Math.min(100, Math.max(0, Number(normalized.imagePower) || 0));
     normalized.imageLinesPerMm = Math.min(20, Math.max(1, Math.round(Number(normalized.imageLinesPerMm) || SETTINGS_DEFAULTS.imageLinesPerMm)));

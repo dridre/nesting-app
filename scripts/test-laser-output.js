@@ -49,12 +49,20 @@ const gcode = gcodeFromPaths(laserPaths(dxf, options), { bbox, cutSpeed: 600, cu
 const lines = gcode.split('\n');
 assert.equal(lines[5], 'G21');
 assert.equal(lines[4], '; Laser mode: M4 (dynamic power)');
-assert.equal(lines[2], '; Cut: 600 mm/min (F), power 80% = S800 of 1000, 2 pass(es)');
+assert.equal(lines[2], '; Cut: 600 mm/min (F), power 80% = S800 of 1000, 2 pass(es), whole sheet per pass');
 assert.equal(lines[3], '; Engrave: 3000 mm/min (F), power 20% = S200 of 1000');
 assert.ok(gcode.includes('M4 S800') && gcode.includes(' F600'));
 lines.forEach((line, i) => { if (line.startsWith('G0') && i > 5) assert.equal(lines[i - 1], 'M5', `laser on before ${line}`); });
 assert.equal(lines.filter(line => line.startsWith('M4')).length, 8);
 assert.ok(!gcode.includes('X300'));
+// Pass order: by default every contour once, then again (A B C D A B C D);
+// 'part' gives each contour both passes first (A A B B C C D D).
+const starts = text => text.split('\n').filter(line => line.startsWith('G0')).slice(0, -1); // last one is the return home
+const bySheet = starts(gcode);
+const byPart = starts(gcodeFromPaths(laserPaths(dxf, options), { bbox, cutSpeed: 600, passes: 2, passOrder: 'part' }));
+assert.equal(bySheet.length, 8);
+assert.deepEqual(bySheet.slice(4), bySheet.slice(0, 4));
+assert.deepEqual(byPart, bySheet.slice(0, 4).flatMap(start => [start, start]));
 const constant = gcodeFromPaths(laserPaths(dxf, options), { bbox, cutSpeed: 600, mode: 'M3' });
 assert.ok(constant.includes('M3 S1000') && !/^M4/m.test(constant), 'M3 keeps power constant');
 

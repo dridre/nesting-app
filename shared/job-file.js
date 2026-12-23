@@ -15,7 +15,7 @@
     'sketchContourMethod', 'multiSketchDetection', 'cutSpeed', 'pierceTime', 'machineRate',
     'exportFormat', 'svgStyle', 'svgStartCorner', 'joinConnectedLinework', 'removeSharedEdges',
     'includeSheetOutline', 'engravingLayer', 'engravingStyle',
-    'kerfWidth', 'tabCount', 'tabWidth', 'cutPower', 'engraveSpeed', 'engravePower', 'laserPasses', 'laserMaxPower', 'laserMode',
+    'kerfWidth', 'tabCount', 'tabWidth', 'cutPower', 'engraveSpeed', 'engravePower', 'laserPasses', 'laserPassOrder', 'laserMaxPower', 'laserMode',
     'imageSpeed', 'imagePower', 'imageLinesPerMm', 'imageAngle', 'imageMode', 'imagePasses',
   ];
   const WIDTH_MODES = ['fixed', 'max', 'unlimited'];

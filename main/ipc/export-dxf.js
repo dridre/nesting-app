@@ -1723,6 +1723,7 @@ function processSheets({
             bbox, name: fileBase, cutSpeed: Number(laser.cutSpeed), cutPower: Number(laser.cutPower),
             engraveSpeed: Number(laser.engraveSpeed), engravePower: Number(laser.engravePower),
             passes: Math.max(1, Math.trunc(Number(laser.passes) || 1)), maxPower: Number(laser.maxPower) || 1000,
+            passOrder: laser.passOrder === 'part' ? 'part' : 'sheet',
             mode: laser.mode === 'M3' ? 'M3' : 'M4',
           });
         } else if (asSvg && svgStyle === 'laser' && (kerf > 0 || (tabCount > 0 && tabWidth > 0))) {

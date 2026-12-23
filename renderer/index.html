@@ -635,6 +635,13 @@
                     <span class="unit" data-i18n="settings.passesUnit">passes</span>
                   </div>
                 </div>
+                <div class="setting-row" data-gcode-only>
+                  <label title="One pass over the whole sheet at a time lets the wood cool between passes (less charring) and parts drop out at the end. Per part gives each outline all its passes before the next." data-i18n-title="settings.laserPassOrderHelp" data-i18n="settings.laserPassOrder">Pass order</label>
+                  <select data-setting-key="laserPassOrder">
+                    <option value="sheet" data-i18n="settings.laserPassOrderSheet">Whole sheet</option>
+                    <option value="part" data-i18n="settings.laserPassOrderPart">Part by part</option>
+                  </select>
+                </div>
                 <div class="setting-row">
                   <label title="Width of material the beam removes. Outer contours move out and holes move in by half of it, so parts keep their drawn size. 0 turns it off." data-i18n-title="settings.kerfWidthHelp" data-i18n="settings.kerfWidth">Kerf width</label>
                   <div class="input-with-unit">
