@@ -741,14 +741,7 @@
         btn.remove();
       }
 
-      // Remnant sheets carry the remnant's name, so it is clear which piece
-      // to put on the laser; the other sheets are numbered after them.
-      let sheetNumber = 0;
       existing.forEach((btn, i) => {
-        const name = state.nestResult.strips[i]?.remnant_name;
-        const text = name ? t('remnants.tab', { name }) : t('canvas.sheetNumber', { number: ++sheetNumber });
-        if (btn.textContent !== text) btn.textContent = text;
-        btn.classList.toggle('is-remnant', !!name);
         btn.classList.toggle('active', i === activeIndex);
       });
 
@@ -762,8 +755,9 @@
 
     function stripPlacementLabel(strip, sheetIndex) {
       const t = globalScope.NestI18n.t;
-      const sheetLabel = strip.remnant_name ? t('remnants.tab', { name: strip.remnant_name })
-        : t('canvas.sheetOf', { number: sheetIndex + 1, total: state.nestResult.strips.length });
+      const sheetOf = t('canvas.sheetOf', { number: sheetIndex + 1, total: state.nestResult.strips.length });
+      // A sheet on hand from a DXF is named, to find the right piece.
+      const sheetLabel = strip.stock_kind === 'dxf' && strip.stock_name ? `${sheetOf} · ${strip.stock_name}` : sheetOf;
       if (strip.is_retained_preview) return `${t('canvas.lastCompleteLayout')} · ${sheetLabel}`;
       if (strip.preview_stage === 'single_sheet_probe') return t('canvas.testingSingleSheet');
       if (strip.preview_stage === 'sheet_count_probe') {
@@ -888,7 +882,7 @@
       const running = state.status === 'running';
       const titleKey = running ? 'canvas.waitingGeometry' : 'canvas.emptyTitle';
       const hintKey = running ? 'nesting.waitingPreview'
-        : state.files?.length && state.sheets.length ? 'canvas.runToView' : 'canvas.emptyBeforeRun';
+        : state.files?.length && (state.sheets.length || state.stockSheets?.length) ? 'canvas.runToView' : 'canvas.emptyBeforeRun';
       for (const [selector, key] of [['.empty-title', titleKey], ['.empty-sub', hintKey]]) {
         const node = dom.emptyState.querySelector?.(selector);
         if (node) {

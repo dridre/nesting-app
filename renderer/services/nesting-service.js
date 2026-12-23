@@ -13,9 +13,8 @@
       syncExportButton,
       partsHistory = null,
       setPartFitWarnings = null,
-      // Fills the ticked remnants first (remnants.js): a promise, or null at
-      // once when none is ticked, so a run without remnants waits on nothing.
-      fillRemnants = () => null,
+      // Sheets on hand (views/sheet-stock.js), filled before the automatic sheet.
+      sheetStock = null,
     }) {
       const t = globalScope.NestI18n.t;
       const {
@@ -35,8 +34,8 @@
       let completedFinalizationPolls = 0;
       // Whether this run's "now optimizing" signal has been sent (run-countdown.js).
       let optimizingAnnounced = false;
-      // This run's remnant sheets, shown before the engine's sheets.
-      let remnantStrips = [];
+      // This run's sheets on hand, shown before the engine's sheets.
+      let stockStrips = [];
       const MAX_COMPLETED_FINALIZATION_POLLS = 8;
       const STOP_FINALIZATION_POLL_MS = 250;
       const MAX_STOP_FINALIZATION_POLLS = 300;
@@ -350,8 +349,8 @@
         }
         const previousCount = state.nestResult?.strips?.length || 0;
         const previousIndex = state.activeStripIndex || 0;
-        const summary = remnantStrips.length
-          ? { ...result.summary, strips: [...remnantStrips, ...result.summary.strips] } : result.summary;
+        const summary = stockStrips.length
+          ? { ...result.summary, strips: [...stockStrips, ...result.summary.strips] } : result.summary;
         state.nestResult = globalScope.NestCutoutPackages?.decorateSummary(summary, state.lastPlacementExportItems)
           || summary;
         if (result.inputPath) state.nestInputPath = result.inputPath;
@@ -434,21 +433,29 @@
       return result;
     }
 
-    // Every part went onto remnants: no engine run.
-    function finishRemnantsOnly(filled) {
+    // Everything went onto sheets on hand, or there is no automatic sheet:
+    // no engine run. notPlaced: parts left over without a sheet to go on.
+    function finishStockOnly(filled, notPlaced) {
+      activeSparrowRunId = null;
       state.nestInputPath = filled.inputPath;
       state.nestRunId = null;
-      state.nestResult = globalScope.NestCutoutPackages?.decorateSummary({ strips: remnantStrips }, state.lastPlacementExportItems)
-        || { strips: remnantStrips };
+      state.nestResult = globalScope.NestCutoutPackages?.decorateSummary({ strips: stockStrips }, state.lastPlacementExportItems)
+        || { strips: stockStrips };
+      state.activeStripIndex = 0;
       setStatus('done');
-      setNestStatsTone('');
       dom.startBtn.classList.remove('running');
       dom.startBtn.disabled = false;
       dom.stopBtn.disabled = true;
       dom.stopBtn.classList.remove('active');
       syncExportButton();
       renderTabs();
+      setNestStatsTone('');
       showNestResult(0);
+      if (notPlaced > 0) {
+        setNestStatsTone('warning');
+        dom.nestStats.textContent = t('stock.notPlaced', { count: notPlaced });
+        dom.nestStats.title = '';
+      }
     }
 
     function finishStartupCancellation() {
@@ -530,7 +537,7 @@
         if (state.status === 'running') return;
 
         const hasFiles = state.files.length > 0;
-        const hasSheets = state.sheets.length > 0;
+        const hasSheets = state.sheets.length > 0 || !!sheetStock?.sheetsInUse().length;
         if (!hasFiles && !hasSheets) {
           showStartRequirementsWarning(t('nesting.addPartsAndSheet'));
           return;
@@ -566,7 +573,7 @@
         dom.stopBtn.classList.add('active');
         state.nestResult = null;
         state.activeStripIndex = 0;
-        remnantStrips = [];
+        stockStrips = [];
         completedFinalizationPolls = 0;
         syncExportButton();
 
@@ -613,6 +620,52 @@
           const settings = exported.payload?.settings || getCurrentNestingSettings();
           const partSpacing = Number(settings.partSpacing) || 0;
           state.nestRunPartSpacing = partSpacing;
+
+          // Sheets on hand take parts first; the automatic sheet gets the rest.
+          if (sheetStock?.sheetsInUse().length && String(settings.mirrorMode) === 'both') {
+            throw new Error(t('stock.noMirrorTrials'));
+          }
+          const filling = sheetStock?.fill(exported.payload, {
+            spacing: partSpacing,
+            margin: Math.max(0, Number(settings.sheetMargin) || 0),
+            timeLimitSeconds: Number(settings.timeLimit) || 60,
+          });
+          if (filling) {
+            setNestStatsTone('');
+            dom.nestStats.textContent = t('stock.filling');
+          }
+          const filled = filling ? await filling : null;
+          if (sparrowRunAborted) { finishStartupCancellation(); return; }
+          if (filled) {
+            const hasAutomatic = !!exported.payload?.sheets?.length;
+            const source = exported.payload.items;
+            const rest = source.map(item => ({ item, demand: item.demand - (filled.used?.[item.id] || 0) }))
+              .filter(entry => entry.demand > 0);
+            const notPlaced = rest.reduce((sum, entry) => sum + entry.demand, 0);
+            if (!filled.strips?.length && !hasAutomatic) throw new Error(t('stock.noneFit'));
+            stockStrips = filled.strips || [];
+            if (stockStrips.length) {
+              // What is left, numbered again from 0 for the engine; the stock
+              // sheets name part n as offset + n (main/ipc/sheet-stock.js).
+              const offset = source.length;
+              const exportsById = state.lastPlacementExportItems || {};
+              state.lastPlacementExportItems = Object.fromEntries([
+                ...rest.map(({ item }, id) => [id, exportsById[item.id]]),
+                ...source.map(item => [offset + item.id, exportsById[item.id]]),
+              ]);
+              originalExports = state.lastPlacementExportItems;
+            }
+            if (!rest.length || !hasAutomatic) {
+              finishStockOnly(filled, hasAutomatic ? 0 : notPlaced);
+              return;
+            }
+            if (stockStrips.length) {
+              exported = { ...exported, payload: { ...exported.payload,
+                items: rest.map(({ item, demand }, id) => ({ ...item, id, demand })),
+                stock_items: source.map(item => ({ ...item, id: source.length + item.id })),
+                ...(exported.payload.cutout_exports ? { cutout_exports: state.lastPlacementExportItems } : {}) } };
+            }
+          }
           // Single multi-sheet strategy drives both the placement algorithm
           // (`multiStripMode`) and, for the legacy bucketed paths, the
           // bucket fill weight. `bucketFillWeight: null` means "omit from
@@ -650,34 +703,6 @@
             multiStripMode,
             ...(Number.isFinite(bucketFillWeight) ? { bucketFillWeight } : {}),
           };
-
-          // Ticked remnants take parts first; the engine nests the rest.
-          const filling = fillRemnants(exported.payload, partSpacing);
-          if (filling) dom.nestStats.textContent = t('remnants.filling');
-          const filled = filling && await filling;
-          if (filling && sparrowRunAborted) { finishStartupCancellation(); return; }
-          if (filled?.strips?.length) {
-            remnantStrips = filled.strips;
-            // What is left, numbered again from 0 for the engine; the remnant
-            // sheets name part n as count + n (main/ipc/remnants.js).
-            const source = exported.payload.items;
-            const rest = source.map(item => ({ item, demand: item.demand - (filled.used[item.id] || 0) }))
-              .filter(entry => entry.demand > 0);
-            const exportsById = state.lastPlacementExportItems || {};
-            state.lastPlacementExportItems = Object.fromEntries([
-              ...rest.map(({ item }, id) => [id, exportsById[item.id]]),
-              ...source.map(item => [source.length + item.id, exportsById[item.id]]),
-            ]);
-            originalExports = state.lastPlacementExportItems;
-            if (!rest.length) {
-              finishRemnantsOnly(filled);
-              return;
-            }
-            exported = { ...exported, payload: { ...exported.payload,
-              items: rest.map(({ item, demand }, id) => ({ ...item, id, demand })),
-              remnant_items: source.map(item => ({ ...item, id: source.length + item.id })),
-              ...(exported.payload.cutout_exports ? { cutout_exports: state.lastPlacementExportItems } : {}) } };
-          }
 
           const usableSheetHeight = Number(primarySheet.height) - (sheetMargin * 2);
           const usableWidth = Number.isFinite(sparrowOptions.maxStripLength)
@@ -756,6 +781,8 @@
         dom.nestStats.title = '';
         dom.stopBtn.disabled = true;
 
+        // Sheets on hand may still be filling.
+        sheetStock?.cancelFill?.();
         // Startup may still be exporting geometry or waiting for the IPC run ID.
         // The Start continuation consumes this latched request before proceeding.
         if (runId) await stopActiveRun(runId);

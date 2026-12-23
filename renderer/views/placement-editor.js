@@ -87,10 +87,10 @@
       rotationHandle.style.left = `${Math.max(viewport.left + 20, Math.min(viewport.right - 20, box.x + box.width / 2))}px`;
       rotationHandle.style.top = `${Math.max(viewport.top + 20, Math.min(viewport.bottom - 20, box.top - 26))}px`;
     }
-    // ponytail: not for jobs with remnant sheets (their placements are not in the engine's run); load them here too if that is wanted
+    // Not for jobs with sheets on hand: their placements aren't in the engine's run.
     const eligible = () => state.status === 'done' && (state.nestRunId || state.nestResult === state.restoredNest)
       && state.nestResult?.strips?.length && !state.nestResult.is_preview
-      && !state.nestResult.strips.some(strip => strip.remnant_id);
+      && !state.nestResult.strips.some(strip => strip.stock_id);
 
     function sync() {
       if (result && result !== state.nestResult) {

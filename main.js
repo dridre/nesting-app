@@ -14,7 +14,6 @@ const { registerExportReportIpc } = require('./main/ipc/export-report');
 const { registerFeedbackIpc } = require('./main/ipc/feedback');
 const { registerJobFilesIpc } = require('./main/ipc/job-files');
 const { registerEngraveImagesIpc } = require('./main/ipc/engrave-images');
-const { registerRemnantsIpc } = require('./main/ipc/remnants');
 const { registerLastNestIpc } = require('./main/ipc/last-nest');
 
 initializeDiagnostics({
@@ -31,7 +30,6 @@ registerExportReportIpc();
 registerFeedbackIpc();
 registerJobFilesIpc({ getMainWindow });
 registerEngraveImagesIpc({ getMainWindow });
-registerRemnantsIpc();
 registerLastNestIpc();
 
 initializeApp({ isDevMode, isDxfDebugMode });

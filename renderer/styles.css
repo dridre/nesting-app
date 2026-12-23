@@ -4118,43 +4118,181 @@ body.platform-win select optgroup {
 .image-placement-check { cursor: pointer; }
 .image-placement-spacer { flex: 1; }
 
-/* Remnant library (remnants.js). */
-.remnants-modal { width: min(560px, 100%); }
-.remnants-body { padding: 12px 20px 16px; }
-.remnants-import { margin-bottom: 14px; }
-.remnants-toggle[aria-pressed="true"] { background: var(--accent-glow); color: var(--accent); }
-/* The configured sheet keeps its height; the remnants scroll below it. */
-#sheetList { flex: none; padding-bottom: 2px; }
-.remnant-sheet { padding: 0 8px 0 0; }
-/* Only the thumbnail opens the large view; the name ticks the box. */
-.remnant-open { flex: none; display: flex; padding: 6px 0 6px 8px; border: none; background: none; color: inherit; cursor: zoom-in; }
-.remnant-item .remnant-open { padding: 0; }
-.remnant-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px 0 6px 8px; cursor: pointer; }
-.remnant-pick .sheet-info { flex: 1; min-width: 0; }
-.remnant-title { font-size: 13px; padding-inline-start: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.remnants-ask-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-.remnant-use { flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); cursor: pointer; }
-.remnant-use input { margin: 0; accent-color: var(--accent); }
-.remnant-use[hidden] { display: none; }
-.remnant-preview-modal { width: min(620px, 100%); }
-.remnant-preview-body { padding: 12px 20px 16px; }
-.remnant-preview-figure { display: flex; justify-content: center; color: var(--accent); }
-.remnant-preview-figure .remnant-thumb { width: min(520px, 100%); height: auto; max-height: 62vh; }
-.remnant-preview-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
-.remnant-sheet .remnant-thumb { flex: none; width: 28px; height: 28px; }
-.remnant-sheet .sheet-dims { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.remnant-sheet .sheet-material { display: block; }
-.remnant-sheet input { flex: none; margin: 0; accent-color: var(--accent); }
-.remnant-sheet:not(.is-used) .remnant-thumb { opacity: .55; }
-.remnants-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow-y: auto; }
-.remnants-empty { padding: 18px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
-.remnant-item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
-.remnant-item.is-new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
-.remnant-thumb { flex: none; color: var(--accent); }
-.remnant-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.remnant-info input { width: 100%; box-sizing: border-box; font-weight: 600; background: transparent; border: 1px solid transparent; border-radius: 5px; padding: 3px 6px; color: var(--text); font: inherit; font-size: 13px; }
-.remnant-info input:hover { border-color: var(--border); }
-.remnant-info input:focus { border-color: var(--accent); outline: none; background: var(--surface); }
-.remnant-meta { font-size: 11.5px; color: var(--text-muted); padding-inline-start: 7px; }
-.remnant-remove { flex: none; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 5px; background: transparent; color: var(--text-muted); cursor: pointer; }
-.remnant-remove:hover { background: rgba(247,95,95,.15); color: var(--danger); }
+/* ── Sheets on hand (views/sheet-stock.js, views/sheets-pane.js) ── */
+.sidebar-section-title { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; }
+.stock-material-btn {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  border-radius: 4px;
+  color: var(--text-dim);
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stock-material-btn::before { content: '· '; color: var(--text-muted); }
+.stock-material-btn::after { content: ' ▾'; font-size: 9px; color: var(--text-muted); }
+.stock-material-btn:hover, .stock-material-btn[aria-expanded="true"] { color: var(--text); }
+
+.sheet-menu {
+  position: fixed;
+  z-index: 1200;
+  min-width: 200px;
+  max-width: 280px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 32px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.15);
+  animation: partsHistoryPop 140ms ease-out;
+}
+[data-theme="light"] .sheet-menu { box-shadow: 0 10px 32px rgba(15,23,42,0.14), 0 2px 6px rgba(15,23,42,0.08); }
+.sheet-menu[hidden] { display: none; }
+.sheet-menu-heading {
+  padding: 6px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.sheet-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.sheet-menu-item svg { color: var(--text-muted); flex: 0 0 auto; } /* as the sheets on hand in the list */
+.sheet-menu-sep { height: 1px; margin: 4px 6px; background: var(--border); }
+.sheet-menu [hidden] { display: none; }
+.sheet-menu-item:hover, .sheet-menu-item:focus-visible { background: var(--surface2); outline: none; }
+.sheet-menu-item[aria-checked="true"] { color: var(--accent); }
+
+.stock-group { list-style: none; }
+.stock-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.stock-toggle:hover { background: var(--surface2); color: var(--text); }
+.stock-toggle-chevron { display: inline-flex; transition: transform .15s ease; }
+.stock-toggle[aria-expanded="true"] .stock-toggle-chevron { transform: rotate(90deg); }
+[dir="rtl"] .stock-toggle[aria-expanded="false"] .stock-toggle-chevron { transform: scaleX(-1); }
+
+.stock-item {
+  list-style: none;
+  margin-inline-start: 13px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--border);
+}
+.stock-item.is-flat { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+/* A row is the button that opens the sheet, then its count stepper. */
+.stock-item-row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  padding-inline-end: 8px;
+}
+.stock-item-row:hover { background: var(--surface2); }
+.stock-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.stock-item.is-flat .stock-item-btn { padding: 7px 8px; }
+
+.stock-item-icon { display: inline-flex; color: var(--text-muted); flex: 0 0 auto; }
+.stock-item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sheet-sep { list-style: none; height: 1px; margin: 4px 8px; background: var(--border); }
+
+.stock-fill-rest { list-style: none; }
+.stock-fill-rest-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.stock-fill-rest-btn:hover { background: var(--surface2); color: var(--text); }
+
+.btn-remove-sheet {
+  margin-inline-end: auto;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--danger);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-remove-sheet:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.btn-remove-sheet[hidden] { display: none; }
+
+.modal.modal-stock { width: min(440px, 100%); }
+.modal-body.stock-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 24px 8px; }
+.stock-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface2);
+}
+.stock-preview-figure { width: 96px; height: 72px; display: flex; align-items: center; justify-content: center; color: var(--accent); flex: 0 0 auto; }
+.stock-preview-figure svg { width: 96px; height: 72px; }
+.stock-preview-meta { font-size: 13px; color: var(--text-dim); font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.stock-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px; }
+#stockSheetDims[hidden] { display: none; }
+.export-sheet-name { color: var(--text-dim); font-size: 11px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Material set by the main sheet: shown, not editable. */
+.ob-num.is-locked,
+.ob-num.is-locked:hover,
+.ob-num.is-locked:focus-within { background: transparent; border: 1.5px dashed var(--border); box-shadow: none; cursor: default; }
+.modal-body .ob-num.is-locked input { color: var(--text-muted); cursor: default; }
