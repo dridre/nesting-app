@@ -42,7 +42,7 @@
     const sketch = shapes.length > 1
       ? String(shapes.find(shape => shape.id === meta.source_shape_id)?.name || '')
       : '';
-    return { name, sketch };
+    return { name, sketch, fileId: file?.id || null };
   }
 
   // Puts the tooltip just below-right of the cursor, flips to the other side
@@ -58,7 +58,7 @@
     return { left, top };
   }
 
-  function createPartHoverTooltip({ state, dom, isEnabled = () => true }) {
+  function createPartHoverTooltip({ state, dom, isEnabled = () => true, canReveal = () => true }) {
     let tipEl = null;
     let nameEl = null;
     let subEl = null;
@@ -96,6 +96,23 @@
       return itemIdFromHref(use.getAttribute('href') || use.getAttributeNS?.(XLINK_NS, 'href'));
     }
 
+    function currentItems() {
+      return globalScope.layoutEditorApi?.exportItemsForStrip?.(state.nestResult?.strips?.[state.activeStripIndex || 0])
+        || state.lastPlacementExportItems;
+    }
+
+    // A click on a part, not the end of a pan, shows its row in the parts
+    // list (files-pane.js).
+    let pressedAt = null;
+    function onClick(event) {
+      const start = pressedAt;
+      pressedAt = null;
+      if (!start || Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 4 || !canReveal()) return;
+      const itemId = hoveredItemId(event);
+      const part = itemId === null ? null : describePart(state, itemId, currentItems());
+      if (part?.fileId) globalScope.dispatchEvent(new CustomEvent('nest-reveal-part', { detail: { fileId: part.fileId } }));
+    }
+
     function onMouseMove(event) {
       if (!isEnabled() || dom.viewport.classList.contains('dragging')) {
         hide();
@@ -107,8 +124,7 @@
         return;
       }
 
-      const items = globalScope.layoutEditorApi?.exportItemsForStrip?.(state.nestResult?.strips?.[state.activeStripIndex || 0])
-        || state.lastPlacementExportItems;
+      const items = currentItems();
       if (itemId !== activeItemId || items !== activeItems) {
         const part = describePart(state, itemId, items);
         if (!part) {
@@ -141,7 +157,11 @@
         if (!dom.viewport || !dom.svgContainer) return;
         dom.viewport.addEventListener('mousemove', onMouseMove);
         dom.viewport.addEventListener('mouseleave', hide);
-        dom.viewport.addEventListener('mousedown', hide);
+        dom.viewport.addEventListener('mousedown', event => {
+          hide();
+          pressedAt = event?.button === 0 ? [event.clientX, event.clientY] : null;
+        });
+        dom.viewport.addEventListener('click', onClick);
         dom.viewport.addEventListener('wheel', hide, { passive: true });
         dom.viewport.addEventListener('scroll', hide, { passive: true });
         globalScope.addEventListener('blur', hide);

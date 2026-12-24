@@ -382,7 +382,9 @@
     "editShapeQuantities": "Edit quantities per shape",
     "multiply": "Repeat order: multiply all quantities",
     "multiplyBy": "Multiply all quantities by",
-    "multiplyApply": "Apply"
+    "multiplyApply": "Apply",
+    "groupIdentical": "Group identical parts",
+    "groupConfirm": "Group the identical parts? {{count}} rows become {{rows}}, with their quantities added up."
   },
   "canvas": {
     "sheets": "Sheets",
@@ -718,7 +720,12 @@
     "removeDimension": "Remove dimension",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "zoomFit": "Show the whole part"
+    "zoomFit": "Show the whole part",
+    "picture": "Picture…",
+    "line": "Line…",
+    "lineName": "Line",
+    "copyToSame": "Copy to identical parts ({{count}})",
+    "removeAll": "Remove all"
   },
   "stock": {
     "dropHint": "Drop to add as a sheet",

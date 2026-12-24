@@ -13,6 +13,8 @@
       buildJobName,
     } = globalScope.NestHelpers;
     const cutouts = globalScope.NestCutoutPackages;
+    // A list; sessions saved before lists had one picture.
+    const engraveImagesOf = file => (Array.isArray(file?.engraveImages) ? file.engraveImages : file?.engraveImage ? [file.engraveImage] : []);
     const preparedCutouts = new Map();
     let cutoutGeneration = 0;
     // Prepared fills survive a restart: stored by a hash of the job key (the
@@ -330,7 +332,7 @@
             cutout_holes: holeRings(eligibleHoles),
             material_holes: holeRings(materialHoles),
             // Left out of hole preparation, whose cache key is this payload.
-            ...(file.engraveImage && !prepareOnly ? { engrave_image: { ...file.engraveImage } } : {}),
+            ...(!prepareOnly && engraveImagesOf(file).length ? { engrave_images: engraveImagesOf(file).map(image => ({ ...image })) } : {}),
           };
           if (settings.mirrorMode === 'mirrored') {
             items[itemId] = globalScope.NestPartMirroring.mirrorItem(items[itemId]);

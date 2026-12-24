@@ -8,7 +8,7 @@ const { expandPlacements } = require('../../shared/cutout-packages');
 const { dxfToSvg, svgFromPaths, orderForLaser, sourceColor } = require('../utils/dxf-to-svg');
 const { laserPaths } = require('../utils/laser-paths');
 const { gcodeFromPaths } = require('../utils/gcode');
-const { imageRect } = require('../../shared/engrave-image');
+const { imageRect, imagesOf } = require('../../shared/engrave-image');
 const {
   layoutEngravingLabel,
   DEFAULT_LAYOUT: ENGRAVING_LAYOUT_DEFAULTS,
@@ -611,7 +611,15 @@ function processSheets({
       // A part's picture at about one pixel per engraved dot, as BGRA pixels.
       // Read from disk once per export; a missing file stops the export.
       const pictures = new Map();
-      function picturePixels(file, polygon, linesPerMm, placement, mirrored) {
+      function picturePixels(file, polygon, linesPerMm, placement, mirrored, line = false) {
+        // A line (engrave-images.js) is solid black: no file to read.
+        if (line) {
+          const rect = imageRect(polygon, 100, 2, placement, mirrored);
+          if (!rect) return null;
+          const width = Math.max(1, Math.min(8000, Math.ceil(rect.w * linesPerMm)));
+          const height = Math.max(1, Math.min(8000, Math.ceil(rect.h * linesPerMm)));
+          return { width, height, data: Buffer.alloc(width * height * 4).map((byte, i) => (i % 4 === 3 ? 255 : 0)) };
+        }
         let image = pictures.get(file);
         if (!image) {
           image = require('electron').nativeImage.createFromPath(file);
@@ -1586,7 +1594,7 @@ function processSheets({
             engravingLayer,
             svgColor: asSvg && sourceColor({}, labelLayer),
             label: labelForItem(item),
-            image: item.export?.engrave_image || null,
+            images: imagesOf(item.export),
             materialHoles: Array.isArray(item.export?.material_holes) ? item.export.material_holes : [],
             mirrored: !!item.export?.mirrored,
           });
@@ -1700,7 +1708,8 @@ function processSheets({
         };
         let output = dxf;
         if (asGcode) {
-          const pictured = engravings.filter(engraving => engraving.image?.path);
+          const pictured = engravings.flatMap(engraving => engraving.images
+            .filter(image => image?.path || image?.line).map(image => ({ ...engraving, image })));
           const imageSettings = laser.image || {};
           const linesPerMm = Math.min(20, Math.max(1, Number(imageSettings.linesPerMm) || 10));
           const images = pictured.length ? {
@@ -1708,7 +1717,7 @@ function processSheets({
             linesPerMm,
             parts: pictured.map(engraving => ({
               pixels: picturePixels(engraving.image.path, engraving.sourcePolygon, linesPerMm,
-                engraving.image.placement, engraving.mirrored),
+                engraving.image.placement, engraving.mirrored, engraving.image.line === true),
               placement: engraving.image.placement,
               polygon: engraving.sourcePolygon,
               holes: engraving.materialHoles,

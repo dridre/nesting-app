@@ -70,10 +70,11 @@ const state = {
     4: { source_file_id: 'f1', source_file: 'C:\\jobs\\Elsewhere.DXF' },
   },
 };
-assert.deepEqual({ ...describePart(state, 0) }, { name: 'Plate A.DXF', sketch: '' }, 'single-sketch files show no sketch line');
-assert.deepEqual({ ...describePart(state, 1) }, { name: 'Bracket.dxf', sketch: 'Sketch 2' }, 'multi-sketch files name the sketch');
+assert.deepEqual({ ...describePart(state, 0) }, { name: 'Plate A.DXF', sketch: '', fileId: 'f1' }, 'single-sketch files show no sketch line');
+assert.deepEqual({ ...describePart(state, 1) }, { name: 'Bracket.dxf', sketch: 'Sketch 2', fileId: 'f2' }, 'multi-sketch files name the sketch');
 assert.equal(describePart(state, 2).sketch, 'Sketch 1', 'falls back to name lookup when the file id is stale');
 assert.equal(describePart(state, 3).name, 'Fallback.DXF', 'falls back to the path basename');
+assert.equal(describePart(state, 3).fileId, null, 'no row to show for a part whose file is gone');
 assert.equal(describePart(state, 4).name, 'Plate A.DXF', 'a resolvable file supplies its own name');
 assert.equal(describePart(state, 99), null, 'unknown item');
 assert.equal(describePart({ files: [] }, 0), null, 'no run yet');

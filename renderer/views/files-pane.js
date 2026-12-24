@@ -58,6 +58,92 @@
       return visible.length === 1 ? visible[0] : null;
     }
 
+    // Parts drawn the same under different file names, though turned or
+    // mirrored in their DXF (shared/part-match.js): one visible shape each.
+    // shortcut: outlines and holes only, not what is drawn to engrave inside. Compare the engraving too if parts differ only there.
+    function ringsOf(file) {
+      const shape = steppableShape(file);
+      if (!(shape?.polygonPoints?.length >= 3)) return null;
+      return [shape.polygonPoints, ...(shape.holes || []).map(hole => hole.points || [])]
+        .map(ring => ring.map(point => [Number(point.x), Number(point.y)]));
+    }
+
+    // Comparing is costly on curved parts: kept per pair of parsed shapes.
+    const fits = new WeakMap();
+    function fitBetween(a, b) {
+      const shapeA = steppableShape(a);
+      const shapeB = steppableShape(b);
+      if (!shapeA || !shapeB) return null;
+      if (!fits.has(shapeA)) fits.set(shapeA, new WeakMap());
+      const known = fits.get(shapeA);
+      if (!known.has(shapeB)) {
+        const ringsA = ringsOf(a);
+        const ringsB = ringsOf(b);
+        known.set(shapeB, ringsA && ringsB ? globalScope.NestPartMatch.match(ringsA, ringsB) : null);
+      }
+      return known.get(shapeB);
+    }
+
+    const boxOf = rings => rings[0].reduce((box, [x, y]) => ({
+      minX: Math.min(box.minX, x), minY: Math.min(box.minY, y), maxX: Math.max(box.maxX, x), maxY: Math.max(box.maxY, y),
+    }), { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity });
+
+    // A part's pictures and lines (a single picture in older sessions).
+    const imagesOf = file => globalScope.NestEngraveImage.imagesOf(file, 'engraveImages', 'engraveImage');
+
+    // A's pictures and lines for B, each in the same spot of the part.
+    function imagesFor(from, to) {
+      const fit = fitBetween(from, to);
+      return imagesOf(from).map(original => {
+        const image = JSON.parse(JSON.stringify(original));
+        if (image.placement && fit) image.placement = globalScope.NestPartMatch.movePlacement(image.placement, fit, boxOf(ringsOf(from)), boxOf(ringsOf(to)));
+        return image;
+      });
+    }
+
+    // Groups of two or more identical parts, each in list order.
+    function identicalGroups() {
+      const groups = [];
+      state.files.filter(file => ringsOf(file)).forEach(file => {
+        const group = groups.find(([first]) => fitBetween(first, file));
+        if (group) group.push(file);
+        else groups.push([file]);
+      });
+      return groups.filter(group => group.length > 1);
+    }
+
+    function identicalTo(file) {
+      return identicalGroups().find(group => group.includes(file))?.filter(other => other !== file) || [];
+    }
+
+    // Each group becomes its first row, with the quantities added up (and a
+    // picture from another row when the first has none).
+    function groupIdentical() {
+      const groups = identicalGroups();
+      if (!groups.length) return;
+      const rows = groups.reduce((sum, group) => sum + group.length, 0);
+      if (!globalScope.confirm(t('parts.groupConfirm', { count: rows, rows: groups.length }))) return;
+      const merged = new Map();
+      for (const [keep, ...rest] of groups) {
+        steppableShape(keep).qty = [keep, ...rest].reduce((sum, file) => sum + Math.max(1, parseInt(steppableShape(file).qty || 1, 10)), 0);
+        keep.qty = effectiveFileQty(keep);
+        const pictured = rest.find(file => imagesOf(file).length);
+        if (!imagesOf(keep).length && pictured) setEngraveImages(keep, imagesFor(pictured, keep));
+        rest.forEach(file => merged.set(file.id, keep));
+      }
+      state.files = state.files.filter(file => !merged.has(file.id));
+      // Parts already laid out point at the row they now belong to, so a click
+      // on one still finds it (part-hover-tooltip.js) until the next run.
+      const exports = Object.values(state.lastPlacementExportItems || {});
+      for (const item of [...exports, ...exports.flatMap(host => (host?.cutout_children || []).map(child => child?.export))]) {
+        const keep = merged.get(item?.source_file_id);
+        if (keep) Object.assign(item, { source_file_id: keep.id, source_name: keep.name });
+      }
+      renderFiles();
+      schedulePersistJobState();
+      notifyQtyChanged();
+    }
+
     // Quantity edits fire often (holding + repeats every 70 ms), so the
     // cutout preparation they invalidate is told once things settle. The
     // parts-changed event is cheap and goes out at once, so the out-of-date
@@ -133,12 +219,13 @@
       });
     }
 
-    // Picture engraved on this part in G-code exports (shared/engrave-image.js).
-    // The button shows the picture once there is one.
+    // Pictures and lines engraved on this part in G-code exports
+    // (shared/engrave-image.js). The button shows the first one, and how many.
     const PREVIEW_URL = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/;
     function engraveImageButton(file) {
-      const image = file.engraveImage;
-      const title = image ? t('images.partHas', { name: image.name }) : t('images.add');
+      const images = imagesOf(file);
+      const image = images[0];
+      const title = image ? t('images.partHas', { name: images.map(entry => entry.name).join(', ') }) : t('images.add');
       const inner = image && PREVIEW_URL.test(image.preview || '')
         ? `<img src="${image.preview}" alt="">`
         : `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -146,41 +233,67 @@
               <circle cx="5" cy="5.8" r="1.1" fill="currentColor"/>
               <path d="M2 10.5l3.2-3 2.3 2 2-1.6 2.5 2.4" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
             </svg>`;
-      return `<button type="button" class="file-image${image ? ' has-image' : ''}" title="${escapeHtml(title)}" aria-label="${escapeHtml(`${title}: ${file.name}`)}">${inner}</button>`;
+      const count = images.length > 1 ? `<span class="file-image-count">${images.length}</span>` : '';
+      return `<button type="button" class="file-image${image ? ' has-image' : ''}" title="${escapeHtml(title)}" aria-label="${escapeHtml(`${title}: ${file.name}`)}">${inner}${count}</button>`;
+    }
+
+    function setEngraveImages(file, images) {
+      file.engraveImages = images;
+      delete file.engraveImage;
+      // The layout on screen and its export use the parts as last nested:
+      // they get the pictures too, so no new run is needed.
+      const exports = Object.values(state.lastPlacementExportItems || {});
+      // Parts nested in another part's holes travel inside that part.
+      for (const item of [...exports, ...exports.flatMap(host => (host?.cutout_children || []).map(child => child?.export))]) {
+        if (item?.source_file_id !== file.id) continue;
+        delete item.engrave_image;
+        if (images.length) item.engrave_images = images.map(image => ({ ...image }));
+        else delete item.engrave_images;
+      }
     }
 
     async function chooseEngraveImage(file, button) {
       if (!window.electronAPI?.chooseEngraveImage) return;
       const rect = button.getBoundingClientRect();
-      const result = await window.electronAPI.chooseEngraveImage({ hasImage: !!file.engraveImage, x: rect.left, y: rect.bottom + 4 });
+      const same = identicalTo(file);
+      const images = imagesOf(file);
+      const result = await window.electronAPI.chooseEngraveImage({ images: images.map(image => image.name), identical: same.length, x: rect.left, y: rect.bottom + 4 });
       if (!result) return;
       if (result.error) {
         showMessage('warning', result.error);
         return;
       }
-      let image = result.remove ? null : result.place ? { ...file.engraveImage } : result.image;
+      const done = () => {
+        renderFiles();
+        schedulePersistJobState();
+        onEngraveImagesChanged();
+      };
+      // The same pictures and lines, in the same places, on every identical part.
+      if (result.copy) {
+        same.forEach(other => setEngraveImages(other, imagesFor(file, other)));
+        return done();
+      }
+      if (result.removeAll || Number.isInteger(result.remove)) {
+        setEngraveImages(file, result.removeAll ? [] : images.filter((_, index) => index !== result.remove));
+        return done();
+      }
+      // Place… edits one of them; a new picture or line is added.
+      const editing = Number.isInteger(result.place) && images[result.place] ? result.place : -1;
+      let image = editing >= 0 ? { ...images[editing] } : result.image;
+      if (!image) return;
       // A new picture, or Place…, opens the placement screen on the part's
       // largest shape; cancelling it keeps the part as it was.
       const shape = (file.shapes || []).filter(entry => entry.visible !== false && entry.polygonPoints?.length >= 3)
         .reduce((a, b) => (!a || b.bbox?.w * b.bbox?.h > a.bbox?.w * a.bbox?.h ? b : a), null);
-      if (image && shape && globalScope.NestImagePlacement) {
+      // A new line starts 2 mm thick across most of the part.
+      if (image?.line && shape && !image.placement) image = { ...image, placement: { dx: 0, dy: 0, w: Math.max(1, (shape.bbox?.w || 50) * 0.8), h: 2 } };
+      if (shape && globalScope.NestImagePlacement) {
         const placement = await globalScope.NestImagePlacement.open({ shape, image });
         if (!placement) return;
         image = { ...image, placement };
       }
-      file.engraveImage = image;
-      // The layout on screen and its export use the parts as last nested:
-      // they get the picture too, so no new run is needed.
-      const exports = Object.values(state.lastPlacementExportItems || {});
-      // Parts nested in another part's holes travel inside that part.
-      for (const item of [...exports, ...exports.flatMap(host => (host?.cutout_children || []).map(child => child?.export))]) {
-        if (item?.source_file_id !== file.id) continue;
-        if (file.engraveImage) item.engrave_image = { ...file.engraveImage };
-        else delete item.engrave_image;
-      }
-      renderFiles();
-      schedulePersistJobState();
-      onEngraveImagesChanged();
+      setEngraveImages(file, editing >= 0 ? images.map((entry, index) => (index === editing ? image : entry)) : [...images, image]);
+      done();
     }
 
     // Rebuilds the DXF files sidebar so it matches current state.
@@ -196,6 +309,8 @@
       if (dom.clearFilesBtn) dom.clearFilesBtn.disabled = state.files.length === 0;
       const multiplyBtn = document.getElementById('multiplyQtyBtn');
       if (multiplyBtn) multiplyBtn.disabled = state.files.length === 0;
+      const groupBtn = document.getElementById('groupIdenticalBtn');
+      if (groupBtn) groupBtn.hidden = !identicalGroups().length;
       state.files.forEach(f => {
         const fitWarning = fitWarningForFile(f.id);
         const shapeCount = Array.isArray(f.shapes)
@@ -380,8 +495,21 @@
 
     // Wires the Clear-all button and the Add-file button to their respective actions.
     // In Electron the Add-file button opens the native file picker; in the browser it loads three demo files.
+    // A click on a part in the layout shows its row (part-hover-tooltip.js).
+    function revealPart(fileId) {
+      const row = [...dom.fileList.querySelectorAll('.file-item')].find(li => li.dataset.fileId === fileId);
+      if (!row) return;
+      setActiveRow(row);
+      row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      row.classList.remove('is-revealed');
+      void row.offsetWidth; // restarts the flash on a second click
+      row.classList.add('is-revealed');
+    }
+
     function bind() {
       bindMultiply();
+      document.getElementById('groupIdenticalBtn')?.addEventListener('click', groupIdentical);
+      globalScope.addEventListener('nest-reveal-part', event => revealPart(event.detail?.fileId));
       dom.clearFilesBtn?.addEventListener('click', () => {
         if (!state.files.length) return;
         state.files = [];

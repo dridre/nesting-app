@@ -382,7 +382,9 @@
     "editShapeQuantities": "Mengen pro Kontur bearbeiten",
     "multiply": "Auftrag wiederholen: alle Mengen multiplizieren",
     "multiplyBy": "Alle Mengen multiplizieren mit",
-    "multiplyApply": "Anwenden"
+    "multiplyApply": "Anwenden",
+    "groupIdentical": "Gleiche Teile zusammenfassen",
+    "groupConfirm": "Gleiche Teile zusammenfassen? Aus {{count}} Zeilen werden {{rows}}, die Mengen werden addiert."
   },
   "canvas": {
     "sheets": "Tafeln",
@@ -718,7 +720,12 @@
     "removeDimension": "Bemaßung entfernen",
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
-    "zoomFit": "Ganzes Teil anzeigen"
+    "zoomFit": "Ganzes Teil anzeigen",
+    "picture": "Bild…",
+    "line": "Linie…",
+    "lineName": "Linie",
+    "copyToSame": "Auf gleiche Teile kopieren ({{count}})",
+    "removeAll": "Alle entfernen"
   },
   "stock": {
     "dropHint": "Ablegen, um als Blech hinzuzufügen",

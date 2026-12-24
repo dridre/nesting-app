@@ -382,7 +382,9 @@
     "editShapeQuantities": "按轮廓编辑数量",
     "multiply": "重复订单：所有数量乘以倍数",
     "multiplyBy": "所有数量乘以",
-    "multiplyApply": "应用"
+    "multiplyApply": "应用",
+    "groupIdentical": "合并相同零件",
+    "groupConfirm": "合并相同零件？{{count}} 行将变为 {{rows}} 行，数量相加。"
   },
   "canvas": {
     "sheets": "板材",
@@ -718,7 +720,12 @@
     "removeDimension": "删除尺寸",
     "zoomIn": "放大",
     "zoomOut": "缩小",
-    "zoomFit": "显示整个零件"
+    "zoomFit": "显示整个零件",
+    "picture": "图片…",
+    "line": "线条…",
+    "lineName": "线条",
+    "copyToSame": "复制到相同零件（{{count}}）",
+    "removeAll": "全部移除"
   },
   "stock": {
     "dropHint": "松开以添加为板材",

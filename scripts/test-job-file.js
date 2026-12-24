@@ -63,17 +63,20 @@ const { validate } = require('../main/utils/cutout-validate');
 assert.doesNotThrow(() => validate(request, fit));
 assert.throws(() => validate(request, overlap), /collide/);
 
-// A part picture survives the round trip; a broken one is dropped.
+// A part's pictures survive the round trip; a broken one is dropped.
 const picture = { path: 'C:/img/logo.png', name: 'logo.png', width: 400, height: 200, preview: 'data:image/png;base64,iVBORw0KGgo=', placement: { dx: -3, dy: 4.5, w: 40, h: 12, rotation: 30, dims: [{ ring: 0, seg: 3 }, { ring: 1, seg: 0 }] } };
-const pictured = readJobDocument(JSON.parse(JSON.stringify(createJobDocument({ files: [{ id: 'p', name: 'p.dxf', engraveImage: picture }], sheets: [] }, settings))));
-assert.deepEqual(pictured.files[0].engraveImage, picture);
+const roundTrip = images => readJobDocument(JSON.parse(JSON.stringify(createJobDocument({ files: [{ id: 'p', name: 'p.dxf', engraveImages: images }], sheets: [] }, settings)))).files[0].engraveImages;
+assert.deepEqual(roundTrip([picture]), [picture]);
+// A job saved with one picture (before lists) opens with it.
+assert.deepEqual(readJobDocument(JSON.parse(JSON.stringify(createJobDocument({ files: [{ id: 'p', name: 'p.dxf', engraveImage: picture }], sheets: [] }, settings)))).files[0].engraveImages, [picture]);
 for (const broken of [{ ...picture, preview: 'javascript:alert(1)' }, { ...picture, width: 0 }, { ...picture, path: '' }, 'logo.png']) {
-  const doc2 = JSON.parse(JSON.stringify(createJobDocument({ files: [{ id: 'p', name: 'p.dxf', engraveImage: broken }], sheets: [] }, settings)));
-  assert.equal(readJobDocument(doc2).files[0].engraveImage, null);
+  assert.deepEqual(roundTrip([broken, picture]), [picture]);
 }
+// A line has no file; any path it is given is not kept.
+const line = { line: true, name: 'Line', width: 100, height: 2, preview: 'data:image/png;base64,iVBORw0KGgo=', placement: { dx: 0, dy: -20, w: 80, h: 2 } };
+assert.deepEqual(roundTrip([picture, { ...line, path: 'C:/x.png' }, line]), [picture, line, line]);
 // A bad placement is dropped (the picture fits the part again).
-const unplaced = readJobDocument(JSON.parse(JSON.stringify(createJobDocument({ files: [{ id: 'p', name: 'p.dxf', engraveImage: { ...picture, placement: { dx: 'x', dy: 0, w: -1 } } }], sheets: [] }, settings))));
-assert.equal(unplaced.files[0].engraveImage.placement, undefined);
+assert.equal(roundTrip([{ ...picture, placement: { dx: 'x', dy: 0, w: -1 } }])[0].placement, undefined);
 assert.throws(() => readJobDocument({ app: 'other' }), /Not a nesting job/);
 assert.throws(() => readJobDocument({ ...doc, version: 2 }), /Unsupported/);
 assert.throws(() => readJobDocument(null), /Not a nesting job/);

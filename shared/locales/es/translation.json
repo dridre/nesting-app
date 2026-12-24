@@ -388,7 +388,9 @@
     "editShapeQuantities": "Editar cantidades por contorno",
     "multiply": "Repetir pedido: multiplicar todas las cantidades",
     "multiplyBy": "Multiplicar todas las cantidades por",
-    "multiplyApply": "Aplicar"
+    "multiplyApply": "Aplicar",
+    "groupIdentical": "Agrupar piezas iguales",
+    "groupConfirm": "¿Agrupar las piezas iguales? {{count}} filas pasan a {{rows}} y se suman sus cantidades."
   },
   "canvas": {
     "sheets": "Hojas",
@@ -731,7 +733,12 @@
     "removeDimension": "Quitar cota",
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
-    "zoomFit": "Ver toda la pieza"
+    "zoomFit": "Ver toda la pieza",
+    "picture": "Imagen…",
+    "line": "Línea…",
+    "lineName": "Línea",
+    "copyToSame": "Copiar a las piezas iguales ({{count}})",
+    "removeAll": "Quitar todas"
   },
   "stock": {
     "dropHint": "Suelta para añadir como lámina",

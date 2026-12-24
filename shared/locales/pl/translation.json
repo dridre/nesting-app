@@ -394,7 +394,9 @@
     "editShapeQuantities": "Edytuj liczby dla konturów",
     "multiply": "Powtórz zamówienie: pomnóż wszystkie ilości",
     "multiplyBy": "Pomnóż wszystkie ilości przez",
-    "multiplyApply": "Zastosuj"
+    "multiplyApply": "Zastosuj",
+    "groupIdentical": "Grupuj identyczne części",
+    "groupConfirm": "Zgrupować identyczne części? {{count}} wierszy zmieni się w {{rows}}, a ilości zostaną zsumowane."
   },
   "canvas": {
     "sheets": "Arkusze",
@@ -744,7 +746,12 @@
     "removeDimension": "Usuń wymiar",
     "zoomIn": "Powiększ",
     "zoomOut": "Pomniejsz",
-    "zoomFit": "Pokaż cały detal"
+    "zoomFit": "Pokaż cały detal",
+    "picture": "Obraz…",
+    "line": "Linia…",
+    "lineName": "Linia",
+    "copyToSame": "Kopiuj na identyczne części ({{count}})",
+    "removeAll": "Usuń wszystkie"
   },
   "stock": {
     "dropHint": "Upuść, aby dodać jako arkusz",

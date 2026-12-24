@@ -125,6 +125,20 @@ function saveLastNest() {
   }, 300);
 }
 
+// Pictures and lines live on the parts list: the laid-out parts take them
+// from there, as they may have changed since the layout was saved.
+function syncLayoutImages() {
+  const exports = Object.values(state.lastPlacementExportItems || {});
+  for (const item of [...exports, ...exports.flatMap(host => (host?.cutout_children || []).map(child => child?.export))]) {
+    if (!item) continue;
+    const file = state.files.find(entry => entry.id === item.source_file_id) || state.files.find(entry => entry.name === item.source_name);
+    const images = file ? window.NestEngraveImage.imagesOf(file, 'engraveImages', 'engraveImage') : [];
+    delete item.engrave_image;
+    if (images.length) item.engrave_images = images.map(image => ({ ...image }));
+    else delete item.engrave_images;
+  }
+}
+
 async function restoreLastNest() {
   const nest = (await window.electronAPI?.lastNest?.load().catch(() => null))?.nest;
   if (!nest) return;
@@ -133,6 +147,7 @@ async function restoreLastNest() {
   state.restoredNest = nest.result;
   state.nestInputPath = nest.inputPath;
   state.lastPlacementExportItems = nest.exportItems;
+  syncLayoutImages();
   state.activeStripIndex = Math.min(Math.max(0, nest.activeStripIndex || 0), nest.result.strips.length - 1);
   state.nestPartsSignature = nest.partsSignature;
   state.nestPartCount = nest.partCount;
@@ -461,6 +476,7 @@ const filesPaneApi = window.NestFilesPane.createFilesPane({
   // A part's picture changed: redraw the sheet with it, keeping the view.
   onEngraveImagesChanged() {
     if (state.nestResult && state.sheets.length) canvasViewApi.showNestResult(state.activeStripIndex || 0, { preserveView: true });
+    saveLastNest(); // the kept layout carries them after a restart
   },
 });
 
@@ -547,6 +563,7 @@ const partHoverTooltipApi = window.NestPartHoverTooltip.createPartHoverTooltip({
   state,
   dom,
   isEnabled: () => measureToolApi.isShowCursorCoords() && !measureToolApi.isActive(),
+  canReveal: () => !measureToolApi.isActive() && !window.layoutEditorApi?.isActive(),
 });
 partHoverTooltipApi.init();
 

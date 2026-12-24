@@ -382,7 +382,9 @@
     "editShapeQuantities": "輪郭ごとに数量を編集",
     "multiply": "注文を繰り返す: すべての数量を掛ける",
     "multiplyBy": "すべての数量に掛ける数",
-    "multiplyApply": "適用"
+    "multiplyApply": "適用",
+    "groupIdentical": "同じ部品をまとめる",
+    "groupConfirm": "同じ部品をまとめますか？{{count}} 行が {{rows}} 行になり、数量が合計されます。"
   },
   "canvas": {
     "sheets": "シート",
@@ -718,7 +720,12 @@
     "removeDimension": "寸法を削除",
     "zoomIn": "拡大",
     "zoomOut": "縮小",
-    "zoomFit": "パーツ全体を表示"
+    "zoomFit": "パーツ全体を表示",
+    "picture": "画像…",
+    "line": "線…",
+    "lineName": "線",
+    "copyToSame": "同じ部品にコピー（{{count}}）",
+    "removeAll": "すべて削除"
   },
   "stock": {
     "dropHint": "ドロップしてシートとして追加",

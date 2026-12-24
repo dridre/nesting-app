@@ -55,25 +55,35 @@
     return { x: minX + (boxW - w) / 2, y: minY + (boxH - h) / 2, w, h, cx: minX + boxW / 2, cy: minY + boxH / 2, rotation: 0 };
   }
 
+  // A part's pictures and lines: the list, or the single picture that jobs,
+  // sessions and layouts saved before lists had. files: engraveImages /
+  // engraveImage; export items: engrave_images / engrave_image.
+  function imagesOf(holder, list = 'engrave_images', single = 'engrave_image') {
+    if (Array.isArray(holder?.[list])) return holder[list].filter(Boolean);
+    return holder?.[single] ? [holder[single]] : [];
+  }
+
   // Preview markup for a part definition drawn y up (the sheet views flip the
   // whole sheet), so the picture is flipped back to read the right way.
   // A mirrored part shows its picture mirrored, as it will be engraved.
   // clipPath: the part's own path data, so the picture stops at its edges.
   function svgImage(exportItem, id, clipPath) {
-    const image = exportItem?.engrave_image;
-    const preview = String(image?.preview || '');
-    if (!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(preview)) return '';
-    const rect = imageRect(exportItem.polygon, Number(image.width), Number(image.height), image.placement, exportItem.mirrored);
-    if (!rect) return '';
+    const pictures = imagesOf(exportItem).map(image => {
+      const preview = String(image?.preview || '');
+      if (!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(preview)) return '';
+      const rect = imageRect(exportItem.polygon, Number(image.width), Number(image.height), image.placement, exportItem.mirrored);
+      if (!rect) return '';
+      const x = exportItem.mirrored ? -(rect.x + rect.w) : rect.x;
+      const transform = exportItem.mirrored ? 'scale(-1 -1)' : 'scale(1 -1)';
+      const turn = rect.rotation ? ` transform="rotate(${rect.rotation} ${rect.cx} ${rect.cy})"` : '';
+      return `<g${turn}><image href="${preview}" x="${x}" y="${-(rect.y + rect.h)}" width="${rect.w}" height="${rect.h}"`
+        + ` transform="${transform}" preserveAspectRatio="none" opacity="0.85"/></g>`;
+    }).join('');
+    if (!pictures) return '';
     const clipId = `engrave_clip_${String(id).replace(/[^\w-]/g, '')}`;
-    const x = exportItem.mirrored ? -(rect.x + rect.w) : rect.x;
-    const transform = exportItem.mirrored ? 'scale(-1 -1)' : 'scale(1 -1)';
     const clip = clipPath ? `<clipPath id="${clipId}"><path d="${clipPath}" clip-rule="evenodd"/></clipPath>` : '';
-    // The clip sits on a wrapper: on the image it would be flipped with it.
-    const turn = rect.rotation ? ` transform="rotate(${rect.rotation} ${rect.cx} ${rect.cy})"` : '';
-    return `${clip}<g${clip ? ` clip-path="url(#${clipId})"` : ''} data-engrave-image="true" pointer-events="none"><g${turn}>`
-      + `<image href="${preview}" x="${x}" y="${-(rect.y + rect.h)}" width="${rect.w}" height="${rect.h}"`
-      + ` transform="${transform}" preserveAspectRatio="none" opacity="0.85"/></g></g>`;
+    // The clip sits on a wrapper: on the images it would be flipped with them.
+    return `${clip}<g${clip ? ` clip-path="url(#${clipId})"` : ''} data-engrave-image="true" pointer-events="none">${pictures}</g>`;
   }
 
   // The part's own picture plus those of the parts nested in its holes
@@ -90,7 +100,7 @@
     return svgImage(exportItem, id, clipPath) + children.join('');
   }
 
-  const api = { imageRect, validPlacement, svgImage, svgImages };
+  const api = { imageRect, validPlacement, imagesOf, svgImage, svgImages };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   globalScope.NestEngraveImage = api;
 })(typeof window !== 'undefined' ? window : globalThis);

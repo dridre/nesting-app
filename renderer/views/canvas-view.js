@@ -101,7 +101,8 @@
       };
       return svg.replace(/(<g id="item_(\d+)">\s*<path[^>]*?\bd="([^"]*)"[^>]*\/>)/g, (match, head, id, d) => {
         const item = items[id];
-        if (!(item?.engrave_image || item?.cutout_children?.some(child => child?.export?.engrave_image)) || !Array.isArray(item.polygon)) return match;
+        const pictured = holder => (Array.isArray(holder?.engrave_images) ? holder.engrave_images.length > 0 : !!holder?.engrave_image);
+        if (!(pictured(item) || item?.cutout_children?.some(child => pictured(child?.export))) || !Array.isArray(item.polygon)) return match;
         // Same guard as the holes: only on a path drawn where the outline is.
         const pathBox = bounds((d.match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []).map(Number));
         const outlineBox = bounds(item.polygon.flat().map(Number));

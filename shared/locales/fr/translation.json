@@ -388,7 +388,9 @@
     "editShapeQuantities": "Modifier les quantités par contour",
     "multiply": "Répéter la commande : multiplier toutes les quantités",
     "multiplyBy": "Multiplier toutes les quantités par",
-    "multiplyApply": "Appliquer"
+    "multiplyApply": "Appliquer",
+    "groupIdentical": "Regrouper les pièces identiques",
+    "groupConfirm": "Regrouper les pièces identiques ? {{count}} lignes deviennent {{rows}} et leurs quantités s’additionnent."
   },
   "canvas": {
     "sheets": "Tôles",
@@ -731,7 +733,12 @@
     "removeDimension": "Supprimer la cote",
     "zoomIn": "Zoom avant",
     "zoomOut": "Zoom arrière",
-    "zoomFit": "Voir toute la pièce"
+    "zoomFit": "Voir toute la pièce",
+    "picture": "Image…",
+    "line": "Ligne…",
+    "lineName": "Ligne",
+    "copyToSame": "Copier sur les pièces identiques ({{count}})",
+    "removeAll": "Tout retirer"
   },
   "stock": {
     "dropHint": "Déposez pour ajouter comme tôle",

@@ -382,7 +382,9 @@
     "editShapeQuantities": "Edit jumlah per kontur",
     "multiply": "Ulangi pesanan: kalikan semua jumlah",
     "multiplyBy": "Kalikan semua jumlah dengan",
-    "multiplyApply": "Terapkan"
+    "multiplyApply": "Terapkan",
+    "groupIdentical": "Kelompokkan bagian yang sama",
+    "groupConfirm": "Kelompokkan bagian yang sama? {{count}} baris menjadi {{rows}} dan jumlahnya dijumlahkan."
   },
   "canvas": {
     "sheets": "Lembar",
@@ -718,7 +720,12 @@
     "removeDimension": "Hapus dimensi",
     "zoomIn": "Perbesar",
     "zoomOut": "Perkecil",
-    "zoomFit": "Tampilkan seluruh komponen"
+    "zoomFit": "Tampilkan seluruh komponen",
+    "picture": "Gambar…",
+    "line": "Garis…",
+    "lineName": "Garis",
+    "copyToSame": "Salin ke bagian yang sama ({{count}})",
+    "removeAll": "Hapus semua"
   },
   "stock": {
     "dropHint": "Lepas untuk menambahkan sebagai lembar",

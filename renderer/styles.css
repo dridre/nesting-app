@@ -4296,3 +4296,15 @@ body.platform-win select optgroup {
 .ob-num.is-locked:hover,
 .ob-num.is-locked:focus-within { background: transparent; border: 1.5px dashed var(--border); box-shadow: none; cursor: default; }
 .modal-body .ob-num.is-locked input { color: var(--text-muted); cursor: default; }
+
+/* A part clicked in the layout flashes its row (files-pane.js). */
+.file-item.is-revealed { animation: part-revealed 1.8s ease-out; }
+@keyframes part-revealed {
+  from { background: var(--accent-glow); box-shadow: inset 3px 0 0 var(--accent); }
+  to { background: transparent; box-shadow: inset 3px 0 0 transparent; }
+}
+#groupIdenticalBtn[hidden] { display: none; }
+
+/* How many pictures and lines a part has (files-pane.js). */
+.file-image { position: relative; }
+.file-image-count { position: absolute; right: -1px; bottom: -1px; min-width: 12px; height: 12px; padding: 0 2px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; line-height: 12px; text-align: center; }

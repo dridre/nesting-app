@@ -382,7 +382,9 @@
     "editShapeQuantities": "Kontur başına miktarları düzenle",
     "multiply": "Siparişi tekrarla: tüm miktarları çarp",
     "multiplyBy": "Tüm miktarları şununla çarp",
-    "multiplyApply": "Uygula"
+    "multiplyApply": "Uygula",
+    "groupIdentical": "Aynı parçaları grupla",
+    "groupConfirm": "Aynı parçalar gruplansın mı? {{count}} satır {{rows}} satıra iner, adetler toplanır."
   },
   "canvas": {
     "sheets": "Levhalar",
@@ -718,7 +720,12 @@
     "removeDimension": "Ölçüyü kaldır",
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
-    "zoomFit": "Tüm parçayı göster"
+    "zoomFit": "Tüm parçayı göster",
+    "picture": "Resim…",
+    "line": "Çizgi…",
+    "lineName": "Çizgi",
+    "copyToSame": "Aynı parçalara kopyala ({{count}})",
+    "removeAll": "Tümünü kaldır"
   },
   "stock": {
     "dropHint": "Sac olarak eklemek için bırakın",

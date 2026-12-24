@@ -124,7 +124,8 @@
     const place = saved ? { rotation: 0, ...saved, h: saved.h || saved.w * natural } : fitted();
     delete place.dims;
     const fields = Object.fromEntries([...overlay.querySelectorAll('[data-field]')].map(node => [node.dataset.field, node]));
-    fields.keepRatio.checked = Math.abs(place.h / place.w - natural) < 1e-3;
+    // A line keeps its thickness when its length changes.
+    fields.keepRatio.checked = !image.line && Math.abs(place.h / place.w - natural) < 1e-3;
     const dimList = get('.image-placement-dim-list');
 
     // ---- Dimensions: from a part line to the picture's nearest point. ----

@@ -406,7 +406,9 @@
     "editShapeQuantities": "تعديل الكميات لكل كفاف",
     "multiply": "تكرار الطلب: ضرب جميع الكميات",
     "multiplyBy": "ضرب جميع الكميات في",
-    "multiplyApply": "تطبيق"
+    "multiplyApply": "تطبيق",
+    "groupIdentical": "تجميع القطع المتطابقة",
+    "groupConfirm": "هل تريد تجميع القطع المتطابقة؟ تصبح {{count}} صفوف {{rows}} وتُجمع كمياتها."
   },
   "canvas": {
     "sheets": "الصفائح",
@@ -770,7 +772,12 @@
     "removeDimension": "إزالة البُعد",
     "zoomIn": "تكبير",
     "zoomOut": "تصغير",
-    "zoomFit": "عرض القطعة كاملة"
+    "zoomFit": "عرض القطعة كاملة",
+    "picture": "صورة…",
+    "line": "خط…",
+    "lineName": "خط",
+    "copyToSame": "نسخ إلى القطع المتطابقة ({{count}})",
+    "removeAll": "إزالة الكل"
   },
   "stock": {
     "dropHint": "أفلت للإضافة كلوح",

@@ -51,16 +51,17 @@
   // A part's engraving picture: where it is and a small PNG preview.
   function engraveImageOf(image) {
     if (!image || typeof image !== 'object') return null;
-    const file = text(image.path, 4096);
+    const line = image.line === true; // a solid line: no file (engrave-images.js)
+    const file = line ? '' : text(image.path, 4096);
     const preview = text(image.preview, 2 * 1024 * 1024);
     const width = Math.trunc(Number(image.width));
     const height = Math.trunc(Number(image.height));
-    if (!file || !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(preview)
+    if ((!file && !line) || !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(preview)
         || !(width > 0 && width <= 100000 && height > 0 && height <= 100000)) return null;
     const engraveImage = globalScope.NestEngraveImage
       || (typeof require === 'function' ? require('./engrave-image') : null);
     const placement = engraveImage?.validPlacement(image.placement) || null;
-    return { path: file, name: text(image.name, 255) || 'image.png', width, height, preview, ...(placement ? { placement } : {}) };
+    return { ...(line ? { line } : { path: file }), name: text(image.name, 255) || 'image.png', width, height, preview, ...(placement ? { placement } : {}) };
   }
 
   function readJobDocument(doc) {
@@ -84,7 +85,9 @@
         _sketchContourMethod: text(file._sketchContourMethod, 64) || null,
         _shapeCacheVersion: Number.isFinite(file._shapeCacheVersion) ? file._shapeCacheVersion : null,
         dxfUnits: file.dxfUnits && typeof file.dxfUnits === 'object' ? { ...file.dxfUnits } : null,
-        engraveImage: engraveImageOf(file.engraveImage),
+        // A list now; older jobs had one picture.
+        engraveImages: (Array.isArray(file.engraveImages) ? file.engraveImages : file.engraveImage ? [file.engraveImage] : [])
+          .slice(0, 50).map(engraveImageOf).filter(Boolean),
       })),
       sheets: sheets.filter(sheet => sheet && typeof sheet === 'object').map(sheet => ({
         id: text(sheet.id, 128) || null,
