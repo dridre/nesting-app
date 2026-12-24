@@ -42,9 +42,11 @@ function gcodeFromPaths(paths, {
   }
   lines.push('G21', 'G90', 'M5');
   if (images?.parts?.length) {
-    lines.push(...rasterGcode(images.parts, {
+    // One by one: a big picture is millions of lines, too many to spread
+    // into push() as arguments (Maximum call stack size exceeded).
+    for (const line of rasterGcode(images.parts, {
       ...images, maxPower, laserOn, point: (px, py) => `X${n(px - bbox.minX)} Y${n(py - bbox.minY)}`,
-    }));
+    })) lines.push(line);
   }
   const drawn = paths.filter(path => path.kind !== 'sheet' && path.points.length >= 2);
   const cuts = drawn.filter(path => path.kind !== 'engrave');

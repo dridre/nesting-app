@@ -69,4 +69,15 @@ assert.ok(constant.includes('M3 S1000') && !/^M4/m.test(constant), 'M3 keeps pow
 const svg = svgFromPaths(laserPaths(dxf, { ...options, kerf: 0.2 }), bbox);
 assert.ok(svg.includes('stroke="#FF0000"') && svg.includes('viewBox="0 0 300 300"'));
 
+// A big picture is hundreds of thousands of raster lines: no stack overflow.
+{
+  const width = 700;
+  const height = 700;
+  const data = Buffer.alloc(width * height * 4);
+  for (let i = 0; i < width * height; i++) data.fill((i * 2654435761) % 251, i * 4, i * 4 + 3).writeUInt8(255, i * 4 + 3);
+  const big = gcodeFromPaths([], { bbox, cutSpeed: 600, images: { speed: 2000, power: 30, linesPerMm: 10, mode: 'grayscale', passes: 1, angles: [0],
+    parts: [{ pixels: { width, height, data }, placement: { dx: 0, dy: 0, w: 70, h: 70 }, polygon: [[0, 0], [80, 0], [80, 80], [0, 80]], holes: [], mirrored: false, rotation: 0, tx: 10, ty: 10 }] } });
+  assert.ok(big.split('\n').length > 200000, 'every raster line is written');
+}
+
 console.log('laser output tests passed');
